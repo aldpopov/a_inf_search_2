@@ -1,18 +1,14 @@
 CXX = g++
-CXXFLAGS = -O2 -std=c++17 -Wall -Wextra
+CXXFLAGS = -O2 -std=c++17 -Wall -Wextra -I../../common
+VPATH = ../../common
 OBJS = main.o tokenizer.o porter.o
 
 boolean_search: $(OBJS)
 	$(CXX) $(CXXFLAGS) -o $@ $(OBJS)
 
-main.o: main.cpp index_reader.hpp query.hpp binformat.hpp dynarray.hpp sort.hpp tokenizer.hpp porter.hpp
-	$(CXX) $(CXXFLAGS) -c main.cpp
-
+main.o: main.cpp tokenizer.hpp porter.hpp index_reader.hpp query.hpp
 tokenizer.o: tokenizer.cpp tokenizer.hpp
-	$(CXX) $(CXXFLAGS) -c tokenizer.cpp
-
 porter.o: porter.cpp porter.hpp
-	$(CXX) $(CXXFLAGS) -c porter.cpp
 
 clean:
 	rm -f $(OBJS) boolean_search
