@@ -1,0 +1,12 @@
+{
+  "documents": 42965,
+  "terms": 1199614,
+  "avg_term_length": 8.00576,
+  "input_bytes": 768338644,
+  "elapsed_ms": 260676,
+  "ms_per_document": 6.06718,
+  "speed_kb_per_sec": 2878.4,
+  "index_path": "/mnt/d/a_inf_search_2/4/results/index.bidx",
+  "flags_stemmed": true,
+  "sort": "quicksort"
+}

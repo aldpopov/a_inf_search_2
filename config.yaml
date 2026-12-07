@@ -1,0 +1,65 @@
+db:
+  uri: "mongodb://localhost:27017"
+  name: "cs_corpus"
+
+logic:
+  delay: 0.8
+  user_agent: "IR-Lab-LW1/1.0 (project; contact: stud2003@gmail.com)"
+  request_timeout: 15
+  max_retries: 3
+  idle_sleep_seconds: 30
+  recrawl:
+    enabled: true
+    interval_days: 14
+    batch_size: 50
+    check_every_seconds: 3600
+
+sources:
+  - name: wikipedia_cs
+    type: wikipedia_category
+    api_url: "https://en.wikipedia.org/w/api.php"
+    base_url: "https://en.wikipedia.org/wiki/"
+    content_selector: "#mw-content-text"
+    root_categories:
+      - "Algorithms"
+      - "Data structures"
+      - "C (programming language)"
+      - "C++"
+      - "Python (programming language)"
+      - "Operating systems"
+      - "Compiler construction"
+      - "SQL"
+      - "Databases"
+    max_category_depth: 3
+    min_words: 1400
+
+  - name: geeksforgeeks
+    type: sitemap
+    sitemap_index_url: "https://www.geeksforgeeks.org/sitemap_index_new.xml"
+    content_selector: "article"
+    url_include_patterns:
+      - "/dsa/"
+      - "/c/"
+      - "/cpp/"
+      - "/python/"
+      - "/data-structures/"
+      - "/algorithms/"
+      - "/maths/"
+      - "/sql/"
+      - "/dbms/"
+      - "/operating-systems/"
+      - "/computer-science-fundamentals/"
+      - "/compiler-design/"
+    min_words: 1400
+
+  - name: programiz
+    type: sitemap
+    sitemap_index_url: "https://www.programiz.com/sitemap.xml"
+    content_selector: "article"
+    url_include_patterns:
+      - "/c-programming/"
+      - "/cpp-programming/"
+      - "/python-programming/"
+      - "/dsa/"
+      - "/sql/"
+    min_words: 1400

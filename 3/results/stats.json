@@ -1,0 +1,54 @@
+{
+  "documents": 1,
+  "input_bytes": 769069049,
+  "token_count": 122583793,
+  "avg_token_length": 4.58269,
+  "unique_terms": 940577,
+  "unique_stems": 854206,
+  "elapsed_ms": 32744.3,
+  "speed_kb_per_sec": 22936.7,
+  "zipf_c": 30971718.862370662,
+  "zipf_s": 1.124190582127732,
+  "top10": [
+    {
+      "term": "the",
+      "freq": 5378548
+    },
+    {
+      "term": "of",
+      "freq": 2418200
+    },
+    {
+      "term": "a",
+      "freq": 1990845
+    },
+    {
+      "term": "and",
+      "freq": 1968780
+    },
+    {
+      "term": "to",
+      "freq": 1890289
+    },
+    {
+      "term": "1",
+      "freq": 1685774
+    },
+    {
+      "term": "in",
+      "freq": 1495925
+    },
+    {
+      "term": "2",
+      "freq": 1431917
+    },
+    {
+      "term": "i",
+      "freq": 1212017
+    },
+    {
+      "term": "is",
+      "freq": 1155900
+    }
+  ]
+}

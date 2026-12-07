@@ -1,0 +1,7 @@
+{
+  "documents": 42965,
+  "total_text_chars": 761351198,
+  "avg_chars_per_doc": 17720.26528569766,
+  "texts_file": "3\\corpus\\texts.txt",
+  "docs_dir": "3\\corpus\\docs"
+}

@@ -1,0 +1,3155 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" prefix="og: https://ogp.me/ns#">
+  <head>
+    <meta charset="utf-8" />
+<script>(function (d, w) {
+  var end = 1793923199000, h = d.documentElement, c = 'pgz-banner-pending', k = 'pgzBannerAbsentUntil';
+  var t, done = false;
+  if (Date.now() >= end || w.innerWidth < 992) return;
+  try { if ((+localStorage.getItem(k) || 0) > Date.now()) return; } catch (e) {}
+  w.__pgzBannerEnd = end;
+  h.classList.add(c);
+  var isBanner = function (e) {
+    var s = e.target;
+    return s && s.tagName === 'SCRIPT' && /\/banner\.js(\?|$)/.test(s.src);
+  };
+  var settle = function (absent) {
+    done = true;
+    clearTimeout(t);
+    h.classList.remove(c);
+    if (w.innerWidth < 992) return;
+    try { absent ? localStorage.setItem(k, Date.now() + 864e5) : localStorage.removeItem(k); } catch (e) {}
+  };
+  d.addEventListener('readystatechange', function () {
+    if (d.readyState === 'interactive' && !done) t = setTimeout(function () { settle(true); }, 5000);
+  });
+  d.addEventListener('error', function (e) { if (isBanner(e)) settle(true); }, true);
+  d.addEventListener('load', function (e) {
+    if (!isBanner(e)) return;
+    var check = function () { settle(!d.getElementById('pgz-banner')); };
+    d.readyState === 'loading' ? d.addEventListener('DOMContentLoaded', check) : check();
+  }, true);
+})(document, window);</script>
+<link rel="preload" href="/themes/custom/programiz/dist/fonts/euclidcirculara-regular.woff2" as="font" type="font/woff2" crossorigin="anonymous" />
+<link rel="preload" href="/themes/custom/programiz/dist/fonts/euclidcirculara-medium.woff2" as="font" type="font/woff2" crossorigin="anonymous" />
+<meta name="description" content="C++ allows us to allocate the memory of a variable or an array in run time. This is known as dynamic memory allocation. In this tutorial, we will learn to manage memory effectively in C++ using new and delete operations with the help of examples." />
+<link rel="canonical" href="https://www.programiz.com/cpp-programming/memory-management" />
+<meta property="og:site_name" content="Programiz" />
+<meta property="og:type" content="article" />
+<meta property="og:url" content="https://www.programiz.com/cpp-programming/memory-management" />
+<meta property="og:title" content="C++ Memory Management | Programiz" />
+<meta property="og:description" content="In this tutorial, we will learn to manage memory effectively in C++ using new and delete operations with the help of examples." />
+<meta property="og:image" content="https://www.programiz.com/sites/default/files/pc_logo.svg" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:description" content="In this tutorial, we will learn to manage memory effectively in C++ using new and delete operations with the help of examples." />
+<meta name="twitter:title" content="C++ Memory Management" />
+<meta name="twitter:image" content="https://www.programiz.com/sites/default/files/pc_logo.svg" />
+<link rel="preconnect" href="https://securepubads.g.doubleclick.net">
+<link rel="dns-prefetch" href="https://securepubads.g.doubleclick.net">
+<link rel="preconnect" href="https://fms.360yield.com">
+<link rel="dns-prefetch" href="https://fms.360yield.com">
+<link rel="preconnect" href="https://cdn.confiant-integrations.net">
+<link rel="dns-prefetch" href="https://cdn.confiant-integrations.net">
+<link rel="preconnect" href="https://c.amazon-adsystem.com">
+<link rel="dns-prefetch" href="https://c.amazon-adsystem.com"><script>
+  var url = window.location.href;
+  window.googletag = window.googletag || {cmd: []};
+  window.googletag.cmd.push(function() {
+      switch (true) {
+          case url.includes("/python-programming/numpy"):
+              window.googletag.pubads().setTargeting('prog_lang', 'numpy');
+              break;
+          case url.includes("/sql"):
+              window.googletag.pubads().setTargeting('prog_lang', 'sql');
+              break;
+          case url.includes("/c-programming"):
+              window.googletag.pubads().setTargeting('prog_lang', 'c_programming');
+              break;
+          case url.includes("/cpp-programming"):
+              window.googletag.pubads().setTargeting('prog_lang', 'c_plus_plus');
+              break;
+          case url.includes("/csharp-programming"):
+              window.googletag.pubads().setTargeting('prog_lang', 'c_sharp_lang');
+              break;
+          case url.includes("/dsa"):
+              window.googletag.pubads().setTargeting('prog_lang', 'dsa');
+              break;
+          case url.includes("/java-programming"):
+              window.googletag.pubads().setTargeting('prog_lang', 'java');
+              break;
+          case url.includes("/javascript"):
+              window.googletag.pubads().setTargeting('prog_lang', 'javascript');
+              break;
+          case url.includes("/kotlin-programming"):
+              window.googletag.pubads().setTargeting('prog_lang', 'kotlin');
+              break;
+          case url.includes("/python-programming"):
+              window.googletag.pubads().setTargeting('prog_lang', 'python');
+              break;
+          case url.includes("/swift-programming"):
+              window.googletag.pubads().setTargeting('prog_lang', 'swift');
+              break;
+          case url.includes("/typescript"):
+              window.googletag.pubads().setTargeting('prog_lang', 'typescript');
+              break;
+      }
+      
+      window.googletag.pubads().enableAsyncRendering();
+      window.googletag.pubads().disableInitialLoad();
+  });
+  
+  const injectPgScript = (src, isAsync, onLoadCallback, target) => {
+    if (!src) return;
+    const script = document.createElement("script");
+    script.src = src;
+    if (isAsync) script.async = isAsync;
+    if (onLoadCallback) script.onload = onLoadCallback;
+
+    (target || document.head).appendChild(script);
+  };
+
+  const initiatePgAds = () => {
+    !!window.__tcfapi && window.__tcfapi("addEventListener", 2, (tcData, success) => {
+      if (success && (tcData.eventStatus === "useractioncomplete" || tcData.eventStatus === "tcloaded" || tcData.gdprApplies === false)) {
+        if (!window._initAds) {
+          window._initAds = true;
+
+          injectPgScript("//fms.360yield.com/ow/bundles/live/pubgalaxy/publishers/Programizcomnew.min.js", true);
+          injectPgScript("//pagead2.googlesyndication.com/pagead/js/adsbygoogle.js", true);
+          injectPgScript("//btloader.com/tag?o=5184339635601408&upapi=true", true);
+          injectPgScript("//srvb1.com/o.js?uid=3de5c6e969bcbef63f8b7a59", true, null, document.body);
+        }
+      }
+    });
+  };
+
+  injectPgScript("https://securepubads.g.doubleclick.net/tag/js/gpt.js?network-code=8095840", true, () => {
+    window.googlefc = window.googlefc || {
+      callbackQueue: []
+    };
+    window.googlefc.callbackQueue.push({
+      "CONSENT_API_READY": () => initiatePgAds()
+    });
+  });
+</script><style>.pub-ad{z-index:0;clear:both;position:relative;text-align:center}.pub-ad::before{content:'ADVERTISEMENTS';display:block;position:absolute;top:-20px;left:0;right:0;height:20px;font-size:9px;line-height:20px;letter-spacing:1px;color:#bcbfc5}</style><style>.adSpinner {display: none;}</style><script>
+  (function (d) {
+    if (!(window.__pgzBannerEnd > Date.now())) return;
+    var s = d.createElement('script');
+    s.src = 'https://storage.googleapis.com/programiz-pro-banner/banner.js';
+    s.defer = true;
+    s.setAttribute('data-utm_source', 'programiz_com');
+    d.head.appendChild(s);
+  })(document);
+</script><meta name="Generator" content="Drupal 11 (https://www.drupal.org)" />
+<meta name="MobileOptimized" content="width" />
+<meta name="HandheldFriendly" content="true" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<script type="application/ld+json">{
+    "@context": "https://schema.org",
+    "@graph": [
+        {
+            "@type": "TechArticle",
+            "@id": "https://www.programiz.com/cpp-programming/memory-management",
+            "headline": "C++ Memory Management",
+            "description": "In this tutorial, we will learn to manage memory effectively in C++ using new and delete operations with the help of examples.",
+            "image": {
+                "@type": "ImageObject",
+                "representativeOfPage": "True",
+                "url": "https://www.programiz.com/sites/default/files/pc_logo.svg"
+            },
+            "datePublished": "2015-01-15T02:47:11+00:00",
+            "dateModified": "2024-04-25T16:48:11+00:00",
+            "author": {
+                "@type": "Organization",
+                "name": "Programiz",
+                "url": "https://www.programiz.com/"
+            },
+            "publisher": {
+                "@type": "Organization",
+                "name": "Programiz",
+                "url": "https://www.programiz.com/",
+                "logo": {
+                    "@type": "ImageObject",
+                    "url": "https://www.programiz.com/sites/default/files/pc_logo.svg",
+                    "width": "84",
+                    "height": "28"
+                }
+            }
+        }
+    ]
+}</script>
+<link rel="icon" href="/sites/default/files/favicon.png" type="image/png" />
+<link rel="alternate" type="application/rss+xml" title="C++ feed" href="https://www.programiz.com/cpp-programming/rss.xml" />
+
+    <title>C++ Memory Management (With Examples)</title>
+    <link rel="stylesheet" media="all" href="/sites/default/files/css/css_sADiNH4tzvUU296D1jjg_hdUVvLA6fj0YLq9_Agwr7k.css?delta=0&amp;language=en&amp;theme=programiz&amp;include=eJxli0EOwjAMBD8U4jc57RKC4iayHVr6eqAgLr3MrkaaibtPN6bEhjA1Bc06Otfo2JwVfFFY2RG6tqwsZadcW-Ia7GkO-YY-dDEvFfR_4VGwGh2M0ubxVivStanQbyPfeTtJVAgWjwIzzufogxdSOEbu" />
+<link rel="stylesheet" media="all" href="/sites/default/files/css/css_m6XhEUXnHCkJ25_vmnb0oIDEoZWOuCz2ApmhmqTBvqc.css?delta=1&amp;language=en&amp;theme=programiz&amp;include=eJxli0EOwjAMBD8U4jc57RKC4iayHVr6eqAgLr3MrkaaibtPN6bEhjA1Bc06Otfo2JwVfFFY2RG6tqwsZadcW-Ia7GkO-YY-dDEvFfR_4VGwGh2M0ubxVivStanQbyPfeTtJVAgWjwIzzufogxdSOEbu" />
+
+    <script type="application/json" data-drupal-selector="drupal-settings-json">{"path":{"baseUrl":"\/","pathPrefix":"","currentPath":"node\/254","currentPathIsAdmin":false,"isFront":false,"currentLanguage":"en"},"pluralDelimiter":"\u0003","gtag":{"tagId":"","consentMode":false,"otherIds":[],"events":[],"additionalConfigInfo":[]},"suppressDeprecationErrors":true,"ajaxPageState":{"libraries":"eJxljmsOgzAMgy_UtUdCAbzSqaUsCeNx-pWBhsb-OM5nRXFDgzYduZoEpskM1_I4ULSKWYlBN4aE9chCr-C-pI_nCF7sPXMyPmcfUSl554tcd0sPmn9hMgNnz5TC6nzMNcUTVEyKSrry253WyCKKtNfUkXvREOG-zrwCJnEftSm3Y0ET6q2fO-be4woRkdCrTRAh_3-0yRu5w3GJ","theme":"programiz","theme_token":null},"ajaxTrustedUrl":{"form_action_p_pvdeGsVG5zNF_XLGPTvYSKCf43t8qZYSwcfZl2uzM":true,"\/cpp-programming\/memory-management?ajax_form=1":true},"gtm":{"tagId":null,"settings":{"data_layer":"dataLayer","include_environment":false},"tagIds":["GTM-TKXT7MH"]},"programizRateShare":{"imagesPath":"\/modules\/custom\/programiz_rate_share\/images\/","voteUrlsEndpoints":{"254":"\/programiz-rate-share\/254\/vote-urls"}},"webform":{"xss":{"allowedTags":[""]}},"ajax":{"edit-actions-submit":{"callback":"::submitAjaxForm","event":"click","effect":"fade","speed":500,"progress":{"type":"throbber","message":""},"disable-refocus":true,"url":"\/cpp-programming\/memory-management?ajax_form=1","httpMethod":"POST","dialogType":"ajax","submit":{"_triggering_element_name":"op","_triggering_element_value":"Submit Feedback"}}},"user":{"uid":0,"permissionsHash":"76adf1a0567d685afb4597159568c9ff38ab8c250f688cc0205cf4f092e2344a"}}</script>
+<script src="/sites/default/files/js/js_7CToSoLtniBDdYA55PeAczPnJpS0BqU3pL7AzZ3syWY.js?scope=header&amp;delta=0&amp;language=en&amp;theme=programiz&amp;include=eJxljmsKwzAMgy8UkiMFd6huihNvjssep1_Lysq6P7L8gZAuakilOayRxPm2wJ5xVKuBVVmQnTjxKuc_0kyPX1jD1ZSNanklFh1IDpCNHLlPtNYdNvhirXsRpK8LdwzbgLTfT9EZQlDRPFb0Tvwf2uQN_EtV4g"></script>
+<script src="/modules/contrib/google_tag/js/gtag.js?tni3dj"></script>
+<script src="/modules/contrib/google_tag/js/gtm.js?tni3dj"></script>
+
+  </head>
+  <body>
+    <a href="#main-content" class="visually-hidden focusable">
+      Skip to main content
+    </a>
+    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TKXT7MH"
+                  height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+
+      <div class="dialog-off-canvas-main-canvas" data-off-canvas-main-canvas>
+    <div class="main--backdrop"></div>
+
+<main class="soft-bg ">
+
+  <header class="main-nav d-flex flex-column justify-content-center">
+    
+    <nav>
+      <div class="container flex-1">
+        <div class="d-flex align-items-center p-relative">
+          <button type="button" class="main-nav__menu-btn d-lg-none d-flex" aria-label="Menu">
+            <svg class="programiz-icon">
+              <use xlink:href="/themes/custom/programiz/assets/feather-sprite.svg#menu"></use>
+            </svg>
+          </button>
+
+          <div class="brand">
+            <a href="/" title="Programiz">
+              <img class="d-lg-none" src="/sites/default/files/sp_logo.svg" width="28" height="28" alt="Programiz">
+              <img class="d-none d-lg-block" src="/sites/default/files/pc_logo.svg" width="84" height="28" alt="Programiz">
+            </a>
+          </div>
+
+                      <div class="navigation d-none d-lg-flex align-items-center">
+                <div>
+    <div id="block-programiz-static-delta181">
+  
+    
+      
+            <div><a class="navigation__node" href="#" title="Programming Examples" id="navigation-examples">
+  <span class="navigation__node__label"> Online Compilers</span>
+  <svg class="programiz-icon programiz-icon--smallest navigation__node__icon">
+    <use xlink:href="/themes/custom/programiz/assets/feather-sprite.svg#chevron-down" xmlns:xlink="http://www.w3.org/1999/xlink" />
+  </svg>
+</a>
+
+<a class="navigation__node" href="#" title="Programming Tutorials" id="navigation-tutorials"><span class="navigation__node__label">Tutorials</span>
+  <svg class="programiz-icon programiz-icon--smallest navigation__node__icon">
+    <use xlink:href="/themes/custom/programiz/assets/feather-sprite.svg#chevron-down" xmlns:xlink="http://www.w3.org/1999/xlink" />
+  </svg>
+</a></div>
+      
+  </div>
+
+  </div>
+
+            </div>
+          
+                        <div>
+    <div id="block-programiz-header-search">
+  
+    
+      <form class="search-api-page-block-form-simplest-programming-tutorials-f search-api-page-block-form search-form search-block-form container-inline" role="search" data-drupal-selector="search-api-page-block-form-simplest-programming-tutorials-f" action="/cpp-programming/memory-management" method="post" id="search-api-page-block-form-simplest-programming-tutorials-f" accept-charset="UTF-8">
+  <input autocomplete="off" data-drupal-selector="form-mmmw4kwhfppdwx-85rnwxjocn8kka-l8iiko21fdzts" type="hidden" name="form_build_id" value="form-mmMw4KwhFppdWX_85RNwxJoCn8kka_l8IIkO21fdZTs" />
+<input data-drupal-selector="edit-search-api-page-block-form-simplest-programming-tutorials-f" type="hidden" name="form_id" value="search_api_page_block_form_simplest_programming_tutorials_f" />
+<div class="search-input search-api-page-search-form-simplest-programming-tutorials-f js-form-wrapper form-wrapper" data-drupal-selector="edit-search-input-wrapper" id="edit-search-input-wrapper"><div data-drupal-selector="edit-actions" class="form-actions js-form-wrapper form-wrapper" id="edit-actions"><input class="search-form__submit search-input__form-submit button js-form-submit form-submit" hidden="hidden" data-drupal-selector="edit-submit" type="submit" id="edit-submit" name="op" value="Search" />
+</div>
+<button type="button" class="search-input__clear btn" aria-label="Clear search"><svg class="programiz-icon"><use xlink:href="/themes/custom/programiz/assets/feather-sprite.svg#x"></use></svg></button><button type="button" class="btn btn--clear c-default" aria-label="Open search"><svg class="programiz-icon programiz-icon--small search-input__icon"><use xlink:href="/themes/custom/programiz/assets/feather-sprite.svg#search"></use></svg></button><div class="js-form-item form-item form-type-search js-form-type-search form-item-keys js-form-item-keys form-no-label">
+      <label for="edit-keys" class="visually-hidden">Search</label>
+        <input title="Enter the terms you wish to search for." class="search-input__control form-search" placeholder="Search tutorials &amp; examples" data-drupal-selector="edit-keys" type="search" id="edit-keys" name="keys" value="" size="15" maxlength="128" />
+
+        </div>
+</div>
+
+</form>
+
+  </div>
+<div id="block-programiz-nav-pro-cta">
+  
+    
+      <div class="get-app-link-wrapper animated get-app-link-wrapper--closed-state" style="display: flex;">
+  <a class="get-app-link" href="https://programiz.pro/learn/master-cpp" target="_blank" rel="nofollow" title="Try Programiz PRO">
+    <p class="app-link-items app-text app-link-items--closed-state"><span>Try </span><span>Programiz </span>PRO</p>
+  </a>
+</div>
+
+  </div>
+
+  </div>
+
+                  </div>
+      </div>
+
+            <div class="main-nav__progress-bar-wrapper">
+        <div class="progress-bar"></div>
+      </div>
+    </nav>
+  </header>
+
+  <div class="sub-menu--backdrop"></div>
+        <div>
+    <div id="block-programiz-nav-tutorials-submenu">
+  
+    
+      <div class="sub-menu sub-menu--sp sub-menu--sp--tutorial-examples sub-menu__mobile-head-wrap">
+  <div class="sub-menu__wrap">
+    <div class="sub-menu__head">
+      <div class="sub-menu__tab">
+        <div class="sub-menu__tab__head">
+                      <button class="sub-menu__tab__node sub-menu__tab__node--index d-none">Course Index</button>
+                    <button class="sub-menu__tab__node sub-menu__tab__node--courses">Compilers</button>
+          <button class="sub-menu__tab__node sub-menu__tab__node--explore">Tutorials</button>
+        </div>
+                  <div class="sub-menu__tab__body sub-menu__tab__body--index d-none"></div>
+                <div class="sub-menu__tab__body sub-menu__tab__body--courses d-none"></div>
+        <div class="sub-menu__tab__body sub-menu__tab__body--explore">
+                      <button type="button" title="Python" class="sub-menu__tab__list-node" data-language="python">Python</button>
+                      <button type="button" title="JavaScript" class="sub-menu__tab__list-node" data-language="javascript">JavaScript</button>
+                      <button type="button" title="TypeScript" class="sub-menu__tab__list-node" data-language="typescript">TypeScript</button>
+                      <button type="button" title="SQL" class="sub-menu__tab__list-node" data-language="sql">SQL</button>
+                      <button type="button" title="HTML" class="sub-menu__tab__list-node" data-language="html">HTML</button>
+                      <button type="button" title="CSS" class="sub-menu__tab__list-node" data-language="css">CSS</button>
+                      <button type="button" title="C" class="sub-menu__tab__list-node" data-language="c">C</button>
+                      <button type="button" title="C++" class="sub-menu__tab__list-node sub-menu__tab__list-node--active" data-language="cpp">C++</button>
+                      <button type="button" title="Java" class="sub-menu__tab__list-node" data-language="java">Java</button>
+                      <button type="button" title="R" class="sub-menu__tab__list-node" data-language="r">R</button>
+                      <button type="button" title="Ruby" class="sub-menu__tab__list-node" data-language="ruby">Ruby</button>
+                      <button type="button" title="RUST" class="sub-menu__tab__list-node" data-language="rust">RUST</button>
+                      <button type="button" title="Golang" class="sub-menu__tab__list-node" data-language="golang">Golang</button>
+                      <button type="button" title="Kotlin" class="sub-menu__tab__list-node" data-language="kotlin">Kotlin</button>
+                      <button type="button" title="Swift" class="sub-menu__tab__list-node" data-language="swift">Swift</button>
+                      <button type="button" title="C#" class="sub-menu__tab__list-node" data-language="csharp">C#</button>
+                      <button type="button" title="DSA" class="sub-menu__tab__list-node" data-language="dsa">DSA</button>
+                  </div>
+      </div>
+
+      <button type="button" class="btn btn--skeleton menu-hide-trigger" aria-label="Close menu">
+        <svg class="programiz-icon">
+          <use xlink:href="/themes/custom/programiz/assets/feather-sprite.svg#x"></use>
+        </svg>
+      </button>
+    </div>
+
+    <div class="tabbed-content tabbed-content--no-border">
+              <div class="tabbed-content__right tabbed-content__right--index d-none"></div>
+      
+      <div class="tabbed-content__right tabbed-content__right--courses">
+        <div class="sub-menu__contents sub-menu--mobile sub-menu__contents--courses px-6x" id="m-courses">
+          <div class="sub-menu__links">
+            <div class="sub-menu__links__column sub-menu__links__column--left">
+              <div class="sub-menu__link">
+                <div class="nav-compiler__wrap--mobile">
+                                      <a href="/python-programming/online-compiler/" title="Online Python Compiler" class="nav-compiler__col">
+                      <span class="programiz-icon-wrapper">
+                        <svg class="programiz-icon">
+                          <use xlink:href="/themes/custom/programiz/assets/language-logo-sprite.svg#python"></use>
+                        </svg>
+                      </span>
+                      <span class="compiler-text">Online Python</span>
+                      <svg class="programiz-icon__nav-compiler programiz-icon--small ml-auto">
+                        <use xlink:href="/themes/custom/programiz/assets/feather-sprite.svg#arrow-right"></use>
+                      </svg>
+                    </a>
+                                      <a href="/javascript/online-compiler/" title="Online JavaScript Compiler" class="nav-compiler__col">
+                      <span class="programiz-icon-wrapper">
+                        <svg class="programiz-icon">
+                          <use xlink:href="/themes/custom/programiz/assets/language-logo-sprite.svg#js"></use>
+                        </svg>
+                      </span>
+                      <span class="compiler-text">Online JavaScript</span>
+                      <svg class="programiz-icon__nav-compiler programiz-icon--small ml-auto">
+                        <use xlink:href="/themes/custom/programiz/assets/feather-sprite.svg#arrow-right"></use>
+                      </svg>
+                    </a>
+                                      <a href="/sql/online-compiler" title="Online SQL Compiler" class="nav-compiler__col">
+                      <span class="programiz-icon-wrapper">
+                        <svg class="programiz-icon">
+                          <use xlink:href="/themes/custom/programiz/assets/language-logo-sprite.svg#database"></use>
+                        </svg>
+                      </span>
+                      <span class="compiler-text">Online SQL</span>
+                      <svg class="programiz-icon__nav-compiler programiz-icon--small ml-auto">
+                        <use xlink:href="/themes/custom/programiz/assets/feather-sprite.svg#arrow-right"></use>
+                      </svg>
+                    </a>
+                                      <a href="/java-programming/online-compiler/" title="Online Java Compiler" class="nav-compiler__col">
+                      <span class="programiz-icon-wrapper">
+                        <svg class="programiz-icon">
+                          <use xlink:href="/themes/custom/programiz/assets/language-logo-sprite.svg#java"></use>
+                        </svg>
+                      </span>
+                      <span class="compiler-text">Online Java</span>
+                      <svg class="programiz-icon__nav-compiler programiz-icon--small ml-auto">
+                        <use xlink:href="/themes/custom/programiz/assets/feather-sprite.svg#arrow-right"></use>
+                      </svg>
+                    </a>
+                                      <a href="/html/online-compiler" title="Online HTML Compiler" class="nav-compiler__col">
+                      <span class="programiz-icon-wrapper">
+                        <svg class="programiz-icon">
+                          <use xlink:href="/themes/custom/programiz/assets/language-logo-sprite.svg#html"></use>
+                        </svg>
+                      </span>
+                      <span class="compiler-text">Online HTML</span>
+                      <svg class="programiz-icon__nav-compiler programiz-icon--small ml-auto">
+                        <use xlink:href="/themes/custom/programiz/assets/feather-sprite.svg#arrow-right"></use>
+                      </svg>
+                    </a>
+                                      <a href="/c-programming/online-compiler/" title="Online C Compiler" class="nav-compiler__col">
+                      <span class="programiz-icon-wrapper">
+                        <svg class="programiz-icon">
+                          <use xlink:href="/themes/custom/programiz/assets/language-logo-sprite.svg#c"></use>
+                        </svg>
+                      </span>
+                      <span class="compiler-text">Online C</span>
+                      <svg class="programiz-icon__nav-compiler programiz-icon--small ml-auto">
+                        <use xlink:href="/themes/custom/programiz/assets/feather-sprite.svg#arrow-right"></use>
+                      </svg>
+                    </a>
+                                      <a href="/cpp-programming/online-compiler/" title="Online C++ Compiler" class="nav-compiler__col">
+                      <span class="programiz-icon-wrapper">
+                        <svg class="programiz-icon">
+                          <use xlink:href="/themes/custom/programiz/assets/language-logo-sprite.svg#cpp"></use>
+                        </svg>
+                      </span>
+                      <span class="compiler-text">Online C++</span>
+                      <svg class="programiz-icon__nav-compiler programiz-icon--small ml-auto">
+                        <use xlink:href="/themes/custom/programiz/assets/feather-sprite.svg#arrow-right"></use>
+                      </svg>
+                    </a>
+                                      <a href="/csharp-programming/online-compiler/" title="Online C# Compiler" class="nav-compiler__col">
+                      <span class="programiz-icon-wrapper">
+                        <svg class="programiz-icon">
+                          <use xlink:href="/themes/custom/programiz/assets/language-logo-sprite.svg#c-sharp"></use>
+                        </svg>
+                      </span>
+                      <span class="compiler-text">Online C#</span>
+                      <svg class="programiz-icon__nav-compiler programiz-icon--small ml-auto">
+                        <use xlink:href="/themes/custom/programiz/assets/feather-sprite.svg#arrow-right"></use>
+                      </svg>
+                    </a>
+                                      <a href="/php/online-compiler/" title="Online PHP Compiler" class="nav-compiler__col">
+                      <span class="programiz-icon-wrapper">
+                        <svg class="programiz-icon">
+                          <use xlink:href="/themes/custom/programiz/assets/language-logo-sprite.svg#php"></use>
+                        </svg>
+                      </span>
+                      <span class="compiler-text">Online PHP</span>
+                      <svg class="programiz-icon__nav-compiler programiz-icon--small ml-auto">
+                        <use xlink:href="/themes/custom/programiz/assets/feather-sprite.svg#arrow-right"></use>
+                      </svg>
+                    </a>
+                                      <a href="/swift/online-compiler/" title="Online Swift Compiler" class="nav-compiler__col">
+                      <span class="programiz-icon-wrapper">
+                        <svg class="programiz-icon">
+                          <use xlink:href="/themes/custom/programiz/assets/language-logo-sprite.svg#swift"></use>
+                        </svg>
+                      </span>
+                      <span class="compiler-text">Online Swift</span>
+                      <svg class="programiz-icon__nav-compiler programiz-icon--small ml-auto">
+                        <use xlink:href="/themes/custom/programiz/assets/feather-sprite.svg#arrow-right"></use>
+                      </svg>
+                    </a>
+                                      <a href="/kotlin-programming/online-compiler/" title="Online Kotlin Compiler" class="nav-compiler__col">
+                      <span class="programiz-icon-wrapper">
+                        <svg class="programiz-icon">
+                          <use xlink:href="/themes/custom/programiz/assets/language-logo-sprite.svg#kotlin"></use>
+                        </svg>
+                      </span>
+                      <span class="compiler-text">Online Kotlin</span>
+                      <svg class="programiz-icon__nav-compiler programiz-icon--small ml-auto">
+                        <use xlink:href="/themes/custom/programiz/assets/feather-sprite.svg#arrow-right"></use>
+                      </svg>
+                    </a>
+                                      <a href="/typescript/online-compiler/" title="Online TypeScript Compiler" class="nav-compiler__col">
+                      <span class="programiz-icon-wrapper">
+                        <svg class="programiz-icon">
+                          <use xlink:href="/themes/custom/programiz/assets/language-logo-sprite.svg#typescript"></use>
+                        </svg>
+                      </span>
+                      <span class="compiler-text">Online TypeScript</span>
+                      <svg class="programiz-icon__nav-compiler programiz-icon--small ml-auto">
+                        <use xlink:href="/themes/custom/programiz/assets/feather-sprite.svg#arrow-right"></use>
+                      </svg>
+                    </a>
+                                      <a href="/golang/online-compiler/" title="Online Go Compiler" class="nav-compiler__col">
+                      <span class="programiz-icon-wrapper">
+                        <svg class="programiz-icon">
+                          <use xlink:href="/themes/custom/programiz/assets/language-logo-sprite.svg#go"></use>
+                        </svg>
+                      </span>
+                      <span class="compiler-text">Online Go</span>
+                      <svg class="programiz-icon__nav-compiler programiz-icon--small ml-auto">
+                        <use xlink:href="/themes/custom/programiz/assets/feather-sprite.svg#arrow-right"></use>
+                      </svg>
+                    </a>
+                                      <a href="/rust/online-compiler/" title="Online Rust Compiler" class="nav-compiler__col">
+                      <span class="programiz-icon-wrapper">
+                        <svg class="programiz-icon">
+                          <use xlink:href="/themes/custom/programiz/assets/language-logo-sprite.svg#rust"></use>
+                        </svg>
+                      </span>
+                      <span class="compiler-text">Online Rust</span>
+                      <svg class="programiz-icon__nav-compiler programiz-icon--small ml-auto">
+                        <use xlink:href="/themes/custom/programiz/assets/feather-sprite.svg#arrow-right"></use>
+                      </svg>
+                    </a>
+                                      <a href="/scala/online-compiler/" title="Online Scala Compiler" class="nav-compiler__col">
+                      <span class="programiz-icon-wrapper">
+                        <svg class="programiz-icon">
+                          <use xlink:href="/themes/custom/programiz/assets/language-logo-sprite.svg#scala"></use>
+                        </svg>
+                      </span>
+                      <span class="compiler-text">Online Scala</span>
+                      <svg class="programiz-icon__nav-compiler programiz-icon--small ml-auto">
+                        <use xlink:href="/themes/custom/programiz/assets/feather-sprite.svg#arrow-right"></use>
+                      </svg>
+                    </a>
+                                      <a href="/dart/online-compiler/" title="Online Dart Compiler" class="nav-compiler__col">
+                      <span class="programiz-icon-wrapper">
+                        <svg class="programiz-icon">
+                          <use xlink:href="/themes/custom/programiz/assets/language-logo-sprite.svg#dart"></use>
+                        </svg>
+                      </span>
+                      <span class="compiler-text">Online Dart</span>
+                      <svg class="programiz-icon__nav-compiler programiz-icon--small ml-auto">
+                        <use xlink:href="/themes/custom/programiz/assets/feather-sprite.svg#arrow-right"></use>
+                      </svg>
+                    </a>
+                                      <a href="/r/online-compiler/" title="Online R Compiler" class="nav-compiler__col">
+                      <span class="programiz-icon-wrapper">
+                        <svg class="programiz-icon">
+                          <use xlink:href="/themes/custom/programiz/assets/language-logo-sprite.svg#r"></use>
+                        </svg>
+                      </span>
+                      <span class="compiler-text">Online R</span>
+                      <svg class="programiz-icon__nav-compiler programiz-icon--small ml-auto">
+                        <use xlink:href="/themes/custom/programiz/assets/feather-sprite.svg#arrow-right"></use>
+                      </svg>
+                    </a>
+                                      <a href="/ruby/online-compiler/" title="Online Ruby Compiler" class="nav-compiler__col">
+                      <span class="programiz-icon-wrapper">
+                        <svg class="programiz-icon">
+                          <use xlink:href="/themes/custom/programiz/assets/language-logo-sprite.svg#ruby"></use>
+                        </svg>
+                      </span>
+                      <span class="compiler-text">Online Ruby</span>
+                      <svg class="programiz-icon__nav-compiler programiz-icon--small ml-auto">
+                        <use xlink:href="/themes/custom/programiz/assets/feather-sprite.svg#arrow-right"></use>
+                      </svg>
+                    </a>
+                                  </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="tabbed-content__right tabbed-content__right--explore">
+                <div class="sub-menu__contents sub-menu--mobile sub-menu__contents--cpp" id="m-cpp">
+          <div class="sub-menu__links">
+                          <div class="sub-menu__links__column sub-menu__links__column--left">
+                <h4 class="sub-menu__links__column__title">Popular Tutorials</h4>
+                <div class="sub-menu__link">
+                                      <div class="sub-menu__link__row">
+                      <div class="sub-menu__link__column">
+                        <a title="C++ if...else Statement" href="/cpp-programming/if-else" class="sub-menu__link__column">C++ if...else Statement</a>
+                      </div>
+                    </div>
+                                      <div class="sub-menu__link__row">
+                      <div class="sub-menu__link__column">
+                        <a title="C++ for Loop" href="/cpp-programming/for-loop" class="sub-menu__link__column">C++ for Loop</a>
+                      </div>
+                    </div>
+                                      <div class="sub-menu__link__row">
+                      <div class="sub-menu__link__column">
+                        <a title="Arrays in C++" href="/cpp-programming/arrays" class="sub-menu__link__column">Arrays in C++</a>
+                      </div>
+                    </div>
+                                      <div class="sub-menu__link__row">
+                      <div class="sub-menu__link__column">
+                        <a title="Strings in C++" href="/cpp-programming/strings" class="sub-menu__link__column">Strings in C++</a>
+                      </div>
+                    </div>
+                                      <div class="sub-menu__link__row">
+                      <div class="sub-menu__link__column">
+                        <a title="C++ Class &amp; Objects" href="/cpp-programming/object-class" class="sub-menu__link__column">C++ Class &amp; Objects</a>
+                      </div>
+                    </div>
+                                  </div>
+                <a title="C++ Tutorials" href="/cpp-programming" class="d-flex align-items-center font-weight-500">
+                  Start Learning C++
+                  <svg class="programiz-icon programiz-icon--small ml-2x">
+                    <use xlink:href="/themes/custom/programiz/assets/feather-sprite.svg#arrow-right"></use>
+                  </svg>
+                </a>
+              </div>
+            
+            
+                          <div class="sub-menu__links__column sub-menu__links__column--right">
+                <h4 class="sub-menu__links__column__title">Reference Materials</h4>
+                <div class="sub-menu__link">
+                                      <div class="sub-menu__link__row">
+                      <a href="/cpp-programming/library-function/iostream" title="iostream" class="btn btn--gray btn--small btn--block d-flex align-items-center">
+                        iostream
+                        <svg class="programiz-icon programiz-icon--small ml-auto">
+                          <use xlink:href="/themes/custom/programiz/assets/feather-sprite.svg#arrow-right"></use>
+                        </svg>
+                      </a>
+                    </div>
+                                      <div class="sub-menu__link__row">
+                      <a href="/cpp-programming/library-function/cmath" title="cmath" class="btn btn--gray btn--small btn--block d-flex align-items-center">
+                        cmath
+                        <svg class="programiz-icon programiz-icon--small ml-auto">
+                          <use xlink:href="/themes/custom/programiz/assets/feather-sprite.svg#arrow-right"></use>
+                        </svg>
+                      </a>
+                    </div>
+                                      <div class="sub-menu__link__row">
+                      <a href="/cpp-programming/library-function/cstring" title="cstring" class="btn btn--gray btn--small btn--block d-flex align-items-center">
+                        cstring
+                        <svg class="programiz-icon programiz-icon--small ml-auto">
+                          <use xlink:href="/themes/custom/programiz/assets/feather-sprite.svg#arrow-right"></use>
+                        </svg>
+                      </a>
+                    </div>
+                                      <div class="sub-menu__link__row">
+                      <a href="/cpp-programming/library-function/ctime" title="ctime" class="btn btn--gray btn--small btn--block d-flex align-items-center">
+                        ctime
+                        <svg class="programiz-icon programiz-icon--small ml-auto">
+                          <use xlink:href="/themes/custom/programiz/assets/feather-sprite.svg#arrow-right"></use>
+                        </svg>
+                      </a>
+                    </div>
+                                    <a title="C++ References" href="/cpp-programming/library-function" class="d-flex align-items-center font-weight-500">
+                    View all
+                    <svg class="programiz-icon programiz-icon--small ml-2x">
+                      <use xlink:href="/themes/custom/programiz/assets/feather-sprite.svg#arrow-right"></use>
+                    </svg>
+                  </a>
+                </div>
+              </div>
+                      </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="sub-menu sub-menu--pc sub-menu--pc--pro">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-sm-10">
+        <div class="sub-menu__wrap">
+          <div class="tabbed-content tabbed-content--no-border">
+            <div class="tabbed-content__left tabbed-content__left--small">
+              <div class="tabbed-link-container">
+                                  <div class="tabbed-link">
+                    <button type="button" class="d-flex tabbed-link__node tabbed-link__node--active" data-type="courses">
+                      <span>Learn</span>
+                    </button>
+                  </div>
+                                  <div class="tabbed-link">
+                    <button type="button" class="d-flex tabbed-link__node" data-type="practices">
+                      <span>Practice</span>
+                    </button>
+                  </div>
+                                  <div class="tabbed-link">
+                    <button type="button" class="d-flex tabbed-link__node" data-type="challenges">
+                      <span>Compete</span>
+                    </button>
+                  </div>
+                              </div>
+            </div>
+
+                          <div class="tabbed-content__right">
+                <div class="sub-menu__contents sub-menu__contents--courses" id="t-courses">
+                  <div class="sub-menu__cta mb-0x" style="flex-wrap: nowrap;">
+                    <div style="flex-grow: 1;">
+                      <h4>Certification Courses</h4>
+                      <p class="mb-4x">Created with over a decade of experience and thousands of feedback.</p>
+                    </div>
+                    <button type="button" class="btn btn--skeleton" aria-label="Close menu">
+                      <svg class="programiz-icon">
+                        <use xlink:href="/themes/custom/programiz/assets/feather-sprite.svg#x"></use>
+                      </svg>
+                    </button>
+                  </div>
+                  <div class="sub-menu__links">
+                    <div class="sub-menu__links__column sub-menu__links__column--left">
+                      <div class="sub-menu__link">
+                                                  <div class="sub-menu__link__row">
+                            <div class="sub-menu__link__column">
+                              <a title="Learn Python" href="https://programiz.pro/learn/master-python" class="btn btn--gray btn--small btn--block d-flex align-items-center">
+                                Learn Python
+                                <svg class="programiz-icon programiz-icon--small ml-auto">
+                                  <use xlink:href="/themes/custom/programiz/assets/feather-sprite.svg#arrow-right"></use>
+                                </svg>
+                              </a>
+                            </div>
+                          </div>
+                                                  <div class="sub-menu__link__row">
+                            <div class="sub-menu__link__column">
+                              <a title="Learn HTML" href="https://programiz.pro/course/learn-html" class="btn btn--gray btn--small btn--block d-flex align-items-center">
+                                Learn HTML
+                                <svg class="programiz-icon programiz-icon--small ml-auto">
+                                  <use xlink:href="/themes/custom/programiz/assets/feather-sprite.svg#arrow-right"></use>
+                                </svg>
+                              </a>
+                            </div>
+                          </div>
+                                                  <div class="sub-menu__link__row">
+                            <div class="sub-menu__link__column">
+                              <a title="Learn JavaScript" href="https://programiz.pro/learn/master-javascript" class="btn btn--gray btn--small btn--block d-flex align-items-center">
+                                Learn JavaScript
+                                <svg class="programiz-icon programiz-icon--small ml-auto">
+                                  <use xlink:href="/themes/custom/programiz/assets/feather-sprite.svg#arrow-right"></use>
+                                </svg>
+                              </a>
+                            </div>
+                          </div>
+                                                  <div class="sub-menu__link__row">
+                            <div class="sub-menu__link__column">
+                              <a title="Learn SQL" href="https://programiz.pro/course/learn-sql-basics" class="btn btn--gray btn--small btn--block d-flex align-items-center">
+                                Learn SQL
+                                <svg class="programiz-icon programiz-icon--small ml-auto">
+                                  <use xlink:href="/themes/custom/programiz/assets/feather-sprite.svg#arrow-right"></use>
+                                </svg>
+                              </a>
+                            </div>
+                          </div>
+                                                  <div class="sub-menu__link__row">
+                            <div class="sub-menu__link__column">
+                              <a title="Learn DSA" href="https://programiz.pro/course/dsa-with-python" class="btn btn--gray btn--small btn--block d-flex align-items-center">
+                                Learn DSA
+                                <svg class="programiz-icon programiz-icon--small ml-auto">
+                                  <use xlink:href="/themes/custom/programiz/assets/feather-sprite.svg#arrow-right"></use>
+                                </svg>
+                              </a>
+                            </div>
+                          </div>
+                                                  <div class="sub-menu__link__row">
+                            <div class="sub-menu__link__column">
+                              <a title="Learn C" href="https://programiz.pro/learn/master-c-programming" class="btn btn--gray btn--small btn--block d-flex align-items-center">
+                                Learn C
+                                <svg class="programiz-icon programiz-icon--small ml-auto">
+                                  <use xlink:href="/themes/custom/programiz/assets/feather-sprite.svg#arrow-right"></use>
+                                </svg>
+                              </a>
+                            </div>
+                          </div>
+                                                  <div class="sub-menu__link__row">
+                            <div class="sub-menu__link__column">
+                              <a title="Learn C++" href="https://programiz.pro/learn/master-cpp" class="btn btn--gray btn--small btn--block d-flex align-items-center">
+                                Learn C++
+                                <svg class="programiz-icon programiz-icon--small ml-auto">
+                                  <use xlink:href="/themes/custom/programiz/assets/feather-sprite.svg#arrow-right"></use>
+                                </svg>
+                              </a>
+                            </div>
+                          </div>
+                                                  <div class="sub-menu__link__row">
+                            <div class="sub-menu__link__column">
+                              <a title="Learn Java" href="https://programiz.pro/learn/master-java" class="btn btn--gray btn--small btn--block d-flex align-items-center">
+                                Learn Java
+                                <svg class="programiz-icon programiz-icon--small ml-auto">
+                                  <use xlink:href="/themes/custom/programiz/assets/feather-sprite.svg#arrow-right"></use>
+                                </svg>
+                              </a>
+                            </div>
+                          </div>
+                                              </div>
+                      <a title="View all Courses on PRO" href="https://programiz.pro/courses" class="d-flex align-items-center font-weight-500">
+                        View all Courses on
+                        <img src="/themes/custom/programiz/assets/programiz-pro-mini-logo.svg" alt="Programiz Pro Logo" class="ml-1x" style="width: 32px;" />
+                        <svg class="programiz-icon programiz-icon--small ml-2x">
+                          <use xlink:href="/themes/custom/programiz/assets/feather-sprite.svg#arrow-right"></use>
+                        </svg>
+                      </a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+                      </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="sub-menu sub-menu--pc sub-menu--pc--tutorial">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-sm-10">
+        <div class="sub-menu__wrap">
+          <div class="tabbed-content tabbed-content--no-border">
+            <div class="tabbed-content__left tabbed-content__left--small">
+              <div class="tabbed-link-container">
+                                                      <div class="tabbed-link">
+                      <button type="button" title="Python" class="d-flex tabbed-link__node" data-language="python">
+                        <span>Python</span>
+                      </button>
+                    </div>
+                                                                        <div class="tabbed-link">
+                      <button type="button" title="JavaScript" class="d-flex tabbed-link__node" data-language="javascript">
+                        <span>JavaScript</span>
+                      </button>
+                    </div>
+                                                                        <div class="tabbed-link">
+                      <button type="button" title="TypeScript" class="d-flex tabbed-link__node" data-language="typescript">
+                        <span>TypeScript</span>
+                      </button>
+                    </div>
+                                                                        <div class="tabbed-link">
+                      <button type="button" title="SQL" class="d-flex tabbed-link__node" data-language="sql">
+                        <span>SQL</span>
+                      </button>
+                    </div>
+                                                                        <div class="tabbed-link">
+                      <button type="button" title="HTML" class="d-flex tabbed-link__node" data-language="html">
+                        <span>HTML</span>
+                      </button>
+                    </div>
+                                                                        <div class="tabbed-link">
+                      <button type="button" title="CSS" class="d-flex tabbed-link__node" data-language="css">
+                        <span>CSS</span>
+                      </button>
+                    </div>
+                                                                        <div class="tabbed-link">
+                      <button type="button" title="C" class="d-flex tabbed-link__node" data-language="c">
+                        <span>C</span>
+                      </button>
+                    </div>
+                                                                        <div class="tabbed-link">
+                      <button type="button" title="C++" class="d-flex tabbed-link__node tabbed-link__node--active" data-language="cpp">
+                        <span>C++</span>
+                      </button>
+                    </div>
+                                                                        <div class="tabbed-link">
+                      <button type="button" title="Java" class="d-flex tabbed-link__node" data-language="java">
+                        <span>Java</span>
+                      </button>
+                    </div>
+                                                                                                                                                                                                                                                                                                                                  <div class="tabbed-link">
+                  <button type="button" title="More languages" class="d-flex tabbed-link__node" data-language="more-language">
+                    <span>More languages</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <div class="tabbed-content__right">
+              <div class="sub-menu__contents sub-menu__contents--cpp" id="t-cpp">
+                
+                <div class="sub-menu__links">
+                                      <div class="sub-menu__links__column sub-menu__links__column--left">
+                      <h4 class="sub-menu__links__column__title">Popular Tutorials</h4>
+                      <div class="sub-menu__link">
+                                                  <div class="sub-menu__link__row">
+                            <div class="sub-menu__link__column">
+                              <a title="C++ if...else Statement" href="/cpp-programming/if-else" class="sub-menu__link__column">C++ if...else Statement</a>
+                            </div>
+                          </div>
+                                                  <div class="sub-menu__link__row">
+                            <div class="sub-menu__link__column">
+                              <a title="C++ for Loop" href="/cpp-programming/for-loop" class="sub-menu__link__column">C++ for Loop</a>
+                            </div>
+                          </div>
+                                                  <div class="sub-menu__link__row">
+                            <div class="sub-menu__link__column">
+                              <a title="Arrays in C++" href="/cpp-programming/arrays" class="sub-menu__link__column">Arrays in C++</a>
+                            </div>
+                          </div>
+                                                  <div class="sub-menu__link__row">
+                            <div class="sub-menu__link__column">
+                              <a title="Strings in C++" href="/cpp-programming/strings" class="sub-menu__link__column">Strings in C++</a>
+                            </div>
+                          </div>
+                                                  <div class="sub-menu__link__row">
+                            <div class="sub-menu__link__column">
+                              <a title="C++ Class &amp; Objects" href="/cpp-programming/object-class" class="sub-menu__link__column">C++ Class &amp; Objects</a>
+                            </div>
+                          </div>
+                                              </div>
+                      <a title="C++ tutorials" href="/cpp-programming" class="d-flex align-items-center font-weight-500 d-lg-none">
+                        Start Learning C++
+                        <svg class="programiz-icon programiz-icon--small ml-2x">
+                          <use xlink:href="/themes/custom/programiz/assets/feather-sprite.svg#arrow-right"></use>
+                        </svg>
+                      </a>
+                      <a title="All C++ tutorials" href="/cpp-programming" class="d-flex align-items-center font-weight-600 article-font-size sub-menu-all-tutorials-link">
+                        <span>All C++ Tutorials</span>
+                        <svg class="programiz-icon programiz-icon--medium">
+                          <use xlink:href="/themes/custom/programiz/assets/feather-sprite.svg#arrow-right"></use>
+                        </svg>
+                      </a>
+                    </div>
+                  
+                                      <div class="sub-menu__links__column sub-menu__links__column--right">
+                      <h4 class="sub-menu__links__column__title">Reference Materials</h4>
+                      <div class="sub-menu__link">
+                                                  <div class="sub-menu__link__row">
+                            <a title="iostream" href="/cpp-programming/library-function/iostream" class="btn btn--gray btn--small btn--block d-flex align-items-center">
+                              iostream
+                              <svg class="programiz-icon programiz-icon--small ml-auto">
+                                <use xlink:href="/themes/custom/programiz/assets/feather-sprite.svg#arrow-right"></use>
+                              </svg>
+                            </a>
+                          </div>
+                                                  <div class="sub-menu__link__row">
+                            <a title="cmath" href="/cpp-programming/library-function/cmath" class="btn btn--gray btn--small btn--block d-flex align-items-center">
+                              cmath
+                              <svg class="programiz-icon programiz-icon--small ml-auto">
+                                <use xlink:href="/themes/custom/programiz/assets/feather-sprite.svg#arrow-right"></use>
+                              </svg>
+                            </a>
+                          </div>
+                                                  <div class="sub-menu__link__row">
+                            <a title="cstring" href="/cpp-programming/library-function/cstring" class="btn btn--gray btn--small btn--block d-flex align-items-center">
+                              cstring
+                              <svg class="programiz-icon programiz-icon--small ml-auto">
+                                <use xlink:href="/themes/custom/programiz/assets/feather-sprite.svg#arrow-right"></use>
+                              </svg>
+                            </a>
+                          </div>
+                                                  <div class="sub-menu__link__row">
+                            <a title="ctime" href="/cpp-programming/library-function/ctime" class="btn btn--gray btn--small btn--block d-flex align-items-center">
+                              ctime
+                              <svg class="programiz-icon programiz-icon--small ml-auto">
+                                <use xlink:href="/themes/custom/programiz/assets/feather-sprite.svg#arrow-right"></use>
+                              </svg>
+                            </a>
+                          </div>
+                                              </div>
+                      <a title="C++ References" href="/cpp-programming/library-function" class="d-flex align-items-center font-weight-500">
+                        View all
+                        <svg class="programiz-icon programiz-icon--small ml-2x">
+                          <use xlink:href="/themes/custom/programiz/assets/feather-sprite.svg#arrow-right"></use>
+                        </svg>
+                      </a>
+                    </div>
+                                                        <button type="button" class="btn btn--skeleton" aria-label="Close menu">
+                      <svg class="programiz-icon">
+                        <use xlink:href="/themes/custom/programiz/assets/feather-sprite.svg#x"></use>
+                      </svg>
+                    </button>
+                                  </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+  </div>
+
+  </div>
+
+  
+        <div>
+    <div id="block-programiz-nav-examples-submenu">
+  
+    
+      <div class="sub-menu sub-menu--pc sub-menu--pc--examples">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-sm-10">
+        <div class="sub-menu__wrap">
+          <div class="tabbed-content tabbed-content--no-border">
+            <div class="nav-compiler__wrap">
+                              <a href="/python-programming/online-compiler/" title="Online Python Compiler" class="nav-compiler__col">
+                  <span class="programiz-icon-wrapper">
+                    <svg class="programiz-icon">
+                      <use xlink:href="/themes/custom/programiz/assets/language-logo-sprite.svg#python"></use>
+                    </svg>
+                  </span>
+                  <span class="compiler-text">Python<span class="visually-hidden"> online compiler</span></span>
+                </a>
+                              <a href="/javascript/online-compiler/" title="Online JavaScript Compiler" class="nav-compiler__col">
+                  <span class="programiz-icon-wrapper">
+                    <svg class="programiz-icon">
+                      <use xlink:href="/themes/custom/programiz/assets/language-logo-sprite.svg#js"></use>
+                    </svg>
+                  </span>
+                  <span class="compiler-text">JavaScript<span class="visually-hidden"> online compiler</span></span>
+                </a>
+                              <a href="/sql/online-compiler" title="Online SQL Compiler" class="nav-compiler__col">
+                  <span class="programiz-icon-wrapper">
+                    <svg class="programiz-icon">
+                      <use xlink:href="/themes/custom/programiz/assets/language-logo-sprite.svg#database"></use>
+                    </svg>
+                  </span>
+                  <span class="compiler-text">SQL<span class="visually-hidden"> online compiler</span></span>
+                </a>
+                              <a href="/java-programming/online-compiler/" title="Online Java Compiler" class="nav-compiler__col">
+                  <span class="programiz-icon-wrapper">
+                    <svg class="programiz-icon">
+                      <use xlink:href="/themes/custom/programiz/assets/language-logo-sprite.svg#java"></use>
+                    </svg>
+                  </span>
+                  <span class="compiler-text">Java<span class="visually-hidden"> online compiler</span></span>
+                </a>
+                              <a href="/html/online-compiler" title="Online HTML Compiler" class="nav-compiler__col">
+                  <span class="programiz-icon-wrapper">
+                    <svg class="programiz-icon">
+                      <use xlink:href="/themes/custom/programiz/assets/language-logo-sprite.svg#html"></use>
+                    </svg>
+                  </span>
+                  <span class="compiler-text">HTML<span class="visually-hidden"> online compiler</span></span>
+                </a>
+                              <a href="/c-programming/online-compiler/" title="Online C Compiler" class="nav-compiler__col">
+                  <span class="programiz-icon-wrapper">
+                    <svg class="programiz-icon">
+                      <use xlink:href="/themes/custom/programiz/assets/language-logo-sprite.svg#c"></use>
+                    </svg>
+                  </span>
+                  <span class="compiler-text">C<span class="visually-hidden"> online compiler</span></span>
+                </a>
+                              <a href="/cpp-programming/online-compiler/" title="Online C++ Compiler" class="nav-compiler__col">
+                  <span class="programiz-icon-wrapper">
+                    <svg class="programiz-icon">
+                      <use xlink:href="/themes/custom/programiz/assets/language-logo-sprite.svg#cpp"></use>
+                    </svg>
+                  </span>
+                  <span class="compiler-text">C++<span class="visually-hidden"> online compiler</span></span>
+                </a>
+                              <a href="/csharp-programming/online-compiler/" title="Online C# Compiler" class="nav-compiler__col">
+                  <span class="programiz-icon-wrapper">
+                    <svg class="programiz-icon">
+                      <use xlink:href="/themes/custom/programiz/assets/language-logo-sprite.svg#c-sharp"></use>
+                    </svg>
+                  </span>
+                  <span class="compiler-text">C#<span class="visually-hidden"> online compiler</span></span>
+                </a>
+                              <a href="/php/online-compiler/" title="Online PHP Compiler" class="nav-compiler__col">
+                  <span class="programiz-icon-wrapper">
+                    <svg class="programiz-icon">
+                      <use xlink:href="/themes/custom/programiz/assets/language-logo-sprite.svg#php"></use>
+                    </svg>
+                  </span>
+                  <span class="compiler-text">PHP<span class="visually-hidden"> online compiler</span></span>
+                </a>
+                              <a href="/swift/online-compiler/" title="Online Swift Compiler" class="nav-compiler__col">
+                  <span class="programiz-icon-wrapper">
+                    <svg class="programiz-icon">
+                      <use xlink:href="/themes/custom/programiz/assets/language-logo-sprite.svg#swift"></use>
+                    </svg>
+                  </span>
+                  <span class="compiler-text">Swift<span class="visually-hidden"> online compiler</span></span>
+                </a>
+                              <a href="/kotlin-programming/online-compiler/" title="Online Kotlin Compiler" class="nav-compiler__col">
+                  <span class="programiz-icon-wrapper">
+                    <svg class="programiz-icon">
+                      <use xlink:href="/themes/custom/programiz/assets/language-logo-sprite.svg#kotlin"></use>
+                    </svg>
+                  </span>
+                  <span class="compiler-text">Kotlin<span class="visually-hidden"> online compiler</span></span>
+                </a>
+                              <a href="/typescript/online-compiler/" title="Online TypeScript Compiler" class="nav-compiler__col">
+                  <span class="programiz-icon-wrapper">
+                    <svg class="programiz-icon">
+                      <use xlink:href="/themes/custom/programiz/assets/language-logo-sprite.svg#typescript"></use>
+                    </svg>
+                  </span>
+                  <span class="compiler-text">TypeScript<span class="visually-hidden"> online compiler</span></span>
+                </a>
+                              <a href="/golang/online-compiler/" title="Online Go Compiler" class="nav-compiler__col">
+                  <span class="programiz-icon-wrapper">
+                    <svg class="programiz-icon">
+                      <use xlink:href="/themes/custom/programiz/assets/language-logo-sprite.svg#go"></use>
+                    </svg>
+                  </span>
+                  <span class="compiler-text">Go<span class="visually-hidden"> online compiler</span></span>
+                </a>
+                              <a href="/rust/online-compiler/" title="Online Rust Compiler" class="nav-compiler__col">
+                  <span class="programiz-icon-wrapper">
+                    <svg class="programiz-icon">
+                      <use xlink:href="/themes/custom/programiz/assets/language-logo-sprite.svg#rust"></use>
+                    </svg>
+                  </span>
+                  <span class="compiler-text">Rust<span class="visually-hidden"> online compiler</span></span>
+                </a>
+                              <a href="/scala/online-compiler/" title="Online Scala Compiler" class="nav-compiler__col">
+                  <span class="programiz-icon-wrapper">
+                    <svg class="programiz-icon">
+                      <use xlink:href="/themes/custom/programiz/assets/language-logo-sprite.svg#scala"></use>
+                    </svg>
+                  </span>
+                  <span class="compiler-text">Scala<span class="visually-hidden"> online compiler</span></span>
+                </a>
+                              <a href="/dart/online-compiler/" title="Online Dart Compiler" class="nav-compiler__col">
+                  <span class="programiz-icon-wrapper">
+                    <svg class="programiz-icon">
+                      <use xlink:href="/themes/custom/programiz/assets/language-logo-sprite.svg#dart"></use>
+                    </svg>
+                  </span>
+                  <span class="compiler-text">Dart<span class="visually-hidden"> online compiler</span></span>
+                </a>
+                              <a href="/r/online-compiler/" title="Online R Compiler" class="nav-compiler__col">
+                  <span class="programiz-icon-wrapper">
+                    <svg class="programiz-icon">
+                      <use xlink:href="/themes/custom/programiz/assets/language-logo-sprite.svg#r"></use>
+                    </svg>
+                  </span>
+                  <span class="compiler-text">R<span class="visually-hidden"> online compiler</span></span>
+                </a>
+                              <a href="/ruby/online-compiler/" title="Online Ruby Compiler" class="nav-compiler__col">
+                  <span class="programiz-icon-wrapper">
+                    <svg class="programiz-icon">
+                      <use xlink:href="/themes/custom/programiz/assets/language-logo-sprite.svg#ruby"></use>
+                    </svg>
+                  </span>
+                  <span class="compiler-text">Ruby<span class="visually-hidden"> online compiler</span></span>
+                </a>
+                          </div>
+            <button type="button" class="btn btn--skeleton btn--nav-close" aria-label="Close menu">
+              <svg class="programiz-icon">
+                <use xlink:href="/themes/custom/programiz/assets/feather-sprite.svg#x"></use>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+  </div>
+
+  </div>
+
+  
+  <a id="main-content" tabindex="-1"></a>
+  <div class="contents">
+    <div class="container">
+
+      <div class="row">
+        <div class="col-sm-12 d-md-flex">
+
+                      <aside class="left-bar left-bar--large-r-margin d-none d-lg-block">
+                <div>
+    <div id="block-programiz-coursetoc-cpp-196">
+  
+    
+      <div class="menu-with-accordion mb-10x mobile-sidebar-tab">
+  <ul class="topmenu">
+              <li>
+        <h3>Introduction to C++</h3>
+        <ul>
+                      <li>
+              <a href="/cpp-programming/getting-started" title="Getting Started With C++">
+                <span class="progress-list__single__icon-wrap">
+                  <svg class="programiz-icon progress-list__single__icon">
+                    <use xlink:href="/themes/custom/programiz/assets/feather-sprite.svg#check-small"></use>
+                  </svg>
+                </span>
+                Getting Started With C++
+              </a>
+            </li>
+                      <li>
+              <a href="/cpp-programming/first-program" title="Your First C++ Program">
+                <span class="progress-list__single__icon-wrap">
+                  <svg class="programiz-icon progress-list__single__icon">
+                    <use xlink:href="/themes/custom/programiz/assets/feather-sprite.svg#check-small"></use>
+                  </svg>
+                </span>
+                Your First C++ Program
+              </a>
+            </li>
+                      <li>
+              <a href="/cpp-programming/comments" title="C++ Comments">
+                <span class="progress-list__single__icon-wrap">
+                  <svg class="programiz-icon progress-list__single__icon">
+                    <use xlink:href="/themes/custom/programiz/assets/feather-sprite.svg#check-small"></use>
+                  </svg>
+                </span>
+                C++ Comments
+              </a>
+            </li>
+                  </ul>
+      </li>
+          <li>
+        <h3>C++ Fundamentals</h3>
+        <ul>
+                      <li>
+              <a href="/cpp-programming/keywords-identifiers" title="C++ Keywords and Identifiers">
+                <span class="progress-list__single__icon-wrap">
+                  <svg class="programiz-icon progress-list__single__icon">
+                    <use xlink:href="/themes/custom/programiz/assets/feather-sprite.svg#check-small"></use>
+                  </svg>
+                </span>
+                C++ Keywords and Identifiers
+              </a>
+            </li>
+                      <li>
+              <a href="/cpp-programming/variables-literals" title="C++ Variables, Literals and Constants">
+                <span class="progress-list__single__icon-wrap">
+                  <svg class="programiz-icon progress-list__single__icon">
+                    <use xlink:href="/themes/custom/programiz/assets/feather-sprite.svg#check-small"></use>
+                  </svg>
+                </span>
+                C++ Variables, Literals and Constants
+              </a>
+            </li>
+                      <li>
+              <a href="/cpp-programming/data-types" title="C++ Data Types">
+                <span class="progress-list__single__icon-wrap">
+                  <svg class="programiz-icon progress-list__single__icon">
+                    <use xlink:href="/themes/custom/programiz/assets/feather-sprite.svg#check-small"></use>
+                  </svg>
+                </span>
+                C++ Data Types
+              </a>
+            </li>
+                      <li>
+              <a href="/cpp-programming/type-modifiers" title="C++ Type Modifiers">
+                <span class="progress-list__single__icon-wrap">
+                  <svg class="programiz-icon progress-list__single__icon">
+                    <use xlink:href="/themes/custom/programiz/assets/feather-sprite.svg#check-small"></use>
+                  </svg>
+                </span>
+                C++ Type Modifiers
+              </a>
+            </li>
+                      <li>
+              <a href="/cpp-programming/constants" title="C++ Constants">
+                <span class="progress-list__single__icon-wrap">
+                  <svg class="programiz-icon progress-list__single__icon">
+                    <use xlink:href="/themes/custom/programiz/assets/feather-sprite.svg#check-small"></use>
+                  </svg>
+                </span>
+                C++ Constants
+              </a>
+            </li>
+                      <li>
+              <a href="/cpp-programming/input-output" title="C++ Basic Input/Output">
+                <span class="progress-list__single__icon-wrap">
+                  <svg class="programiz-icon progress-list__single__icon">
+                    <use xlink:href="/themes/custom/programiz/assets/feather-sprite.svg#check-small"></use>
+                  </svg>
+                </span>
+                C++ Basic Input/Output
+              </a>
+            </li>
+                      <li>
+              <a href="/cpp-programming/operators" title="C++ Operators">
+                <span class="progress-list__single__icon-wrap">
+                  <svg class="programiz-icon progress-list__single__icon">
+                    <use xlink:href="/themes/custom/programiz/assets/feather-sprite.svg#check-small"></use>
+                  </svg>
+                </span>
+                C++ Operators
+              </a>
+            </li>
+                  </ul>
+      </li>
+          <li>
+        <h3>Flow Control</h3>
+        <ul>
+                      <li>
+              <a href="/cpp-programming/relational-logical-operators" title="C++ Relational and Logical Operators">
+                <span class="progress-list__single__icon-wrap">
+                  <svg class="programiz-icon progress-list__single__icon">
+                    <use xlink:href="/themes/custom/programiz/assets/feather-sprite.svg#check-small"></use>
+                  </svg>
+                </span>
+                C++ Relational and Logical Operators
+              </a>
+            </li>
+                      <li>
+              <a href="/cpp-programming/if-else" title="C++ if, if...else and Nested if...else">
+                <span class="progress-list__single__icon-wrap">
+                  <svg class="programiz-icon progress-list__single__icon">
+                    <use xlink:href="/themes/custom/programiz/assets/feather-sprite.svg#check-small"></use>
+                  </svg>
+                </span>
+                C++ if, if...else and Nested if...else
+              </a>
+            </li>
+                      <li>
+              <a href="/cpp-programming/for-loop" title="C++ for Loop">
+                <span class="progress-list__single__icon-wrap">
+                  <svg class="programiz-icon progress-list__single__icon">
+                    <use xlink:href="/themes/custom/programiz/assets/feather-sprite.svg#check-small"></use>
+                  </svg>
+                </span>
+                C++ for Loop
+              </a>
+            </li>
+                      <li>
+              <a href="/cpp-programming/do-while-loop" title="C++ while and do...while Loop">
+                <span class="progress-list__single__icon-wrap">
+                  <svg class="programiz-icon progress-list__single__icon">
+                    <use xlink:href="/themes/custom/programiz/assets/feather-sprite.svg#check-small"></use>
+                  </svg>
+                </span>
+                C++ while and do...while Loop
+              </a>
+            </li>
+                      <li>
+              <a href="/cpp-programming/break-statement" title="C++ break Statement">
+                <span class="progress-list__single__icon-wrap">
+                  <svg class="programiz-icon progress-list__single__icon">
+                    <use xlink:href="/themes/custom/programiz/assets/feather-sprite.svg#check-small"></use>
+                  </svg>
+                </span>
+                C++ break Statement
+              </a>
+            </li>
+                      <li>
+              <a href="/cpp-programming/continue-statement" title="C++ continue Statement">
+                <span class="progress-list__single__icon-wrap">
+                  <svg class="programiz-icon progress-list__single__icon">
+                    <use xlink:href="/themes/custom/programiz/assets/feather-sprite.svg#check-small"></use>
+                  </svg>
+                </span>
+                C++ continue Statement
+              </a>
+            </li>
+                      <li>
+              <a href="/cpp-programming/goto" title="C++ goto Statement">
+                <span class="progress-list__single__icon-wrap">
+                  <svg class="programiz-icon progress-list__single__icon">
+                    <use xlink:href="/themes/custom/programiz/assets/feather-sprite.svg#check-small"></use>
+                  </svg>
+                </span>
+                C++ goto Statement
+              </a>
+            </li>
+                      <li>
+              <a href="/cpp-programming/switch-case" title="C++ switch..case Statement">
+                <span class="progress-list__single__icon-wrap">
+                  <svg class="programiz-icon progress-list__single__icon">
+                    <use xlink:href="/themes/custom/programiz/assets/feather-sprite.svg#check-small"></use>
+                  </svg>
+                </span>
+                C++ switch..case Statement
+              </a>
+            </li>
+                      <li>
+              <a href="/cpp-programming/ternary-operator" title="C++ Ternary Operator">
+                <span class="progress-list__single__icon-wrap">
+                  <svg class="programiz-icon progress-list__single__icon">
+                    <use xlink:href="/themes/custom/programiz/assets/feather-sprite.svg#check-small"></use>
+                  </svg>
+                </span>
+                C++ Ternary Operator
+              </a>
+            </li>
+                  </ul>
+      </li>
+          <li>
+        <h3>Functions</h3>
+        <ul>
+                      <li>
+              <a href="/cpp-programming/function" title="C++ Functions">
+                <span class="progress-list__single__icon-wrap">
+                  <svg class="programiz-icon progress-list__single__icon">
+                    <use xlink:href="/themes/custom/programiz/assets/feather-sprite.svg#check-small"></use>
+                  </svg>
+                </span>
+                C++ Functions
+              </a>
+            </li>
+                      <li>
+              <a href="/cpp-programming/default-argument" title="C++ Programming Default Arguments">
+                <span class="progress-list__single__icon-wrap">
+                  <svg class="programiz-icon progress-list__single__icon">
+                    <use xlink:href="/themes/custom/programiz/assets/feather-sprite.svg#check-small"></use>
+                  </svg>
+                </span>
+                C++ Programming Default Arguments
+              </a>
+            </li>
+                      <li>
+              <a href="/cpp-programming/function-overloading" title="C++ Function Overloading">
+                <span class="progress-list__single__icon-wrap">
+                  <svg class="programiz-icon progress-list__single__icon">
+                    <use xlink:href="/themes/custom/programiz/assets/feather-sprite.svg#check-small"></use>
+                  </svg>
+                </span>
+                C++ Function Overloading
+              </a>
+            </li>
+                      <li>
+              <a href="/cpp-programming/inline-function" title="C++ Inline Functions">
+                <span class="progress-list__single__icon-wrap">
+                  <svg class="programiz-icon progress-list__single__icon">
+                    <use xlink:href="/themes/custom/programiz/assets/feather-sprite.svg#check-small"></use>
+                  </svg>
+                </span>
+                C++ Inline Functions
+              </a>
+            </li>
+                      <li>
+              <a href="/cpp-programming/recursion" title="C++ Recursion">
+                <span class="progress-list__single__icon-wrap">
+                  <svg class="programiz-icon progress-list__single__icon">
+                    <use xlink:href="/themes/custom/programiz/assets/feather-sprite.svg#check-small"></use>
+                  </svg>
+                </span>
+                C++ Recursion
+              </a>
+            </li>
+                  </ul>
+      </li>
+          <li>
+        <h3>Arrays and Strings</h3>
+        <ul>
+                      <li>
+              <a href="/cpp-programming/arrays" title="C++ Arrays">
+                <span class="progress-list__single__icon-wrap">
+                  <svg class="programiz-icon progress-list__single__icon">
+                    <use xlink:href="/themes/custom/programiz/assets/feather-sprite.svg#check-small"></use>
+                  </svg>
+                </span>
+                C++ Arrays
+              </a>
+            </li>
+                      <li>
+              <a href="/cpp-programming/passing-arrays-function" title="C++ Array to Function">
+                <span class="progress-list__single__icon-wrap">
+                  <svg class="programiz-icon progress-list__single__icon">
+                    <use xlink:href="/themes/custom/programiz/assets/feather-sprite.svg#check-small"></use>
+                  </svg>
+                </span>
+                C++ Array to Function
+              </a>
+            </li>
+                      <li>
+              <a href="/cpp-programming/multidimensional-arrays" title="C++ Multidimensional Arrays">
+                <span class="progress-list__single__icon-wrap">
+                  <svg class="programiz-icon progress-list__single__icon">
+                    <use xlink:href="/themes/custom/programiz/assets/feather-sprite.svg#check-small"></use>
+                  </svg>
+                </span>
+                C++ Multidimensional Arrays
+              </a>
+            </li>
+                      <li>
+              <a href="/cpp-programming/strings" title="C++ String">
+                <span class="progress-list__single__icon-wrap">
+                  <svg class="programiz-icon progress-list__single__icon">
+                    <use xlink:href="/themes/custom/programiz/assets/feather-sprite.svg#check-small"></use>
+                  </svg>
+                </span>
+                C++ String
+              </a>
+            </li>
+                      <li>
+              <a href="/cpp-programming/string-class" title="C++ String Class">
+                <span class="progress-list__single__icon-wrap">
+                  <svg class="programiz-icon progress-list__single__icon">
+                    <use xlink:href="/themes/custom/programiz/assets/feather-sprite.svg#check-small"></use>
+                  </svg>
+                </span>
+                C++ String Class
+              </a>
+            </li>
+                  </ul>
+      </li>
+          <li>
+        <h3 class="show-accordion--header">Pointers and References</h3>
+        <ul class="show-accordion" data-visible="true">
+                      <li>
+              <a href="/cpp-programming/pointers" title="C++ Pointers">
+                <span class="progress-list__single__icon-wrap">
+                  <svg class="programiz-icon progress-list__single__icon">
+                    <use xlink:href="/themes/custom/programiz/assets/feather-sprite.svg#check-small"></use>
+                  </svg>
+                </span>
+                C++ Pointers
+              </a>
+            </li>
+                      <li>
+              <a href="/cpp-programming/pointers-arrays" title="C++ Pointers and Arrays">
+                <span class="progress-list__single__icon-wrap">
+                  <svg class="programiz-icon progress-list__single__icon">
+                    <use xlink:href="/themes/custom/programiz/assets/feather-sprite.svg#check-small"></use>
+                  </svg>
+                </span>
+                C++ Pointers and Arrays
+              </a>
+            </li>
+                      <li>
+              <a href="/cpp-programming/references" title="C++ References: Using Pointers">
+                <span class="progress-list__single__icon-wrap">
+                  <svg class="programiz-icon progress-list__single__icon">
+                    <use xlink:href="/themes/custom/programiz/assets/feather-sprite.svg#check-small"></use>
+                  </svg>
+                </span>
+                C++ References: Using Pointers
+              </a>
+            </li>
+                      <li>
+              <a href="/cpp-programming/pointers-function" title="C++ Call by Reference: Using pointers">
+                <span class="progress-list__single__icon-wrap">
+                  <svg class="programiz-icon progress-list__single__icon">
+                    <use xlink:href="/themes/custom/programiz/assets/feather-sprite.svg#check-small"></use>
+                  </svg>
+                </span>
+                C++ Call by Reference: Using pointers
+              </a>
+            </li>
+                      <li>
+              <a href="/cpp-programming/memory-management" title="C++ Memory Management: new and delete">
+                <span class="progress-list__single__icon-wrap">
+                  <svg class="programiz-icon progress-list__single__icon">
+                    <use xlink:href="/themes/custom/programiz/assets/feather-sprite.svg#check-small"></use>
+                  </svg>
+                </span>
+                C++ Memory Management: new and delete
+              </a>
+            </li>
+                  </ul>
+      </li>
+          <li>
+        <h3>Structures and Enumerations</h3>
+        <ul>
+                      <li>
+              <a href="/cpp-programming/structure" title="C++ Structures">
+                <span class="progress-list__single__icon-wrap">
+                  <svg class="programiz-icon progress-list__single__icon">
+                    <use xlink:href="/themes/custom/programiz/assets/feather-sprite.svg#check-small"></use>
+                  </svg>
+                </span>
+                C++ Structures
+              </a>
+            </li>
+                      <li>
+              <a href="/cpp-programming/structure-function" title="C++ Structure and Function">
+                <span class="progress-list__single__icon-wrap">
+                  <svg class="programiz-icon progress-list__single__icon">
+                    <use xlink:href="/themes/custom/programiz/assets/feather-sprite.svg#check-small"></use>
+                  </svg>
+                </span>
+                C++ Structure and Function
+              </a>
+            </li>
+                      <li>
+              <a href="/cpp-programming/structure-pointer" title="C++ Pointers to Structure">
+                <span class="progress-list__single__icon-wrap">
+                  <svg class="programiz-icon progress-list__single__icon">
+                    <use xlink:href="/themes/custom/programiz/assets/feather-sprite.svg#check-small"></use>
+                  </svg>
+                </span>
+                C++ Pointers to Structure
+              </a>
+            </li>
+                      <li>
+              <a href="/cpp-programming/enumeration" title="C++ Enumeration">
+                <span class="progress-list__single__icon-wrap">
+                  <svg class="programiz-icon progress-list__single__icon">
+                    <use xlink:href="/themes/custom/programiz/assets/feather-sprite.svg#check-small"></use>
+                  </svg>
+                </span>
+                C++ Enumeration
+              </a>
+            </li>
+                  </ul>
+      </li>
+          <li>
+        <h3>Object Oriented Programming</h3>
+        <ul>
+                      <li>
+              <a href="/cpp-programming/object-class" title="C++ Classes and Objects">
+                <span class="progress-list__single__icon-wrap">
+                  <svg class="programiz-icon progress-list__single__icon">
+                    <use xlink:href="/themes/custom/programiz/assets/feather-sprite.svg#check-small"></use>
+                  </svg>
+                </span>
+                C++ Classes and Objects
+              </a>
+            </li>
+                      <li>
+              <a href="/cpp-programming/constructors" title="C++ Constructors">
+                <span class="progress-list__single__icon-wrap">
+                  <svg class="programiz-icon progress-list__single__icon">
+                    <use xlink:href="/themes/custom/programiz/assets/feather-sprite.svg#check-small"></use>
+                  </svg>
+                </span>
+                C++ Constructors
+              </a>
+            </li>
+                      <li>
+              <a href="/cpp-programming/constructor-overloading" title="C++ Constructor Overloading">
+                <span class="progress-list__single__icon-wrap">
+                  <svg class="programiz-icon progress-list__single__icon">
+                    <use xlink:href="/themes/custom/programiz/assets/feather-sprite.svg#check-small"></use>
+                  </svg>
+                </span>
+                C++ Constructor Overloading
+              </a>
+            </li>
+                      <li>
+              <a href="/cpp-programming/destructors" title="C++ Destructors">
+                <span class="progress-list__single__icon-wrap">
+                  <svg class="programiz-icon progress-list__single__icon">
+                    <use xlink:href="/themes/custom/programiz/assets/feather-sprite.svg#check-small"></use>
+                  </svg>
+                </span>
+                C++ Destructors
+              </a>
+            </li>
+                      <li>
+              <a href="/cpp-programming/access-modifiers" title="C++ Access Modifiers">
+                <span class="progress-list__single__icon-wrap">
+                  <svg class="programiz-icon progress-list__single__icon">
+                    <use xlink:href="/themes/custom/programiz/assets/feather-sprite.svg#check-small"></use>
+                  </svg>
+                </span>
+                C++ Access Modifiers
+              </a>
+            </li>
+                      <li>
+              <a href="/cpp-programming/encapsulation" title="C++ Encapsulation">
+                <span class="progress-list__single__icon-wrap">
+                  <svg class="programiz-icon progress-list__single__icon">
+                    <use xlink:href="/themes/custom/programiz/assets/feather-sprite.svg#check-small"></use>
+                  </svg>
+                </span>
+                C++ Encapsulation
+              </a>
+            </li>
+                      <li>
+              <a href="/cpp-programming/friend-function-class" title="C++ friend Function and friend Classes">
+                <span class="progress-list__single__icon-wrap">
+                  <svg class="programiz-icon progress-list__single__icon">
+                    <use xlink:href="/themes/custom/programiz/assets/feather-sprite.svg#check-small"></use>
+                  </svg>
+                </span>
+                C++ friend Function and friend Classes
+              </a>
+            </li>
+                  </ul>
+      </li>
+          <li>
+        <h3>Inheritance &amp; Polymorphism</h3>
+        <ul>
+                      <li>
+              <a href="/cpp-programming/inheritance" title="C++ Inheritance">
+                <span class="progress-list__single__icon-wrap">
+                  <svg class="programiz-icon progress-list__single__icon">
+                    <use xlink:href="/themes/custom/programiz/assets/feather-sprite.svg#check-small"></use>
+                  </svg>
+                </span>
+                C++ Inheritance
+              </a>
+            </li>
+                      <li>
+              <a href="/cpp-programming/public-protected-private-inheritance" title="C++ Public, Protected and Private Inheritance">
+                <span class="progress-list__single__icon-wrap">
+                  <svg class="programiz-icon progress-list__single__icon">
+                    <use xlink:href="/themes/custom/programiz/assets/feather-sprite.svg#check-small"></use>
+                  </svg>
+                </span>
+                C++ Public, Protected and Private Inheritance
+              </a>
+            </li>
+                      <li>
+              <a href="/cpp-programming/multilevel-multiple-inheritance" title="C++ Multiple, Multilevel and Hierarchical Inheritance">
+                <span class="progress-list__single__icon-wrap">
+                  <svg class="programiz-icon progress-list__single__icon">
+                    <use xlink:href="/themes/custom/programiz/assets/feather-sprite.svg#check-small"></use>
+                  </svg>
+                </span>
+                C++ Multiple, Multilevel and Hierarchical Inheritance
+              </a>
+            </li>
+                      <li>
+              <a href="/cpp-programming/function-overriding" title="C++ Function Overriding">
+                <span class="progress-list__single__icon-wrap">
+                  <svg class="programiz-icon progress-list__single__icon">
+                    <use xlink:href="/themes/custom/programiz/assets/feather-sprite.svg#check-small"></use>
+                  </svg>
+                </span>
+                C++ Function Overriding
+              </a>
+            </li>
+                      <li>
+              <a href="/cpp-programming/virtual-functions" title="C++ Virtual Functions">
+                <span class="progress-list__single__icon-wrap">
+                  <svg class="programiz-icon progress-list__single__icon">
+                    <use xlink:href="/themes/custom/programiz/assets/feather-sprite.svg#check-small"></use>
+                  </svg>
+                </span>
+                C++ Virtual Functions
+              </a>
+            </li>
+                      <li>
+              <a href="/cpp-programming/pure-virtual-funtion" title="C++ Abstract Class and Pure Virtual Function">
+                <span class="progress-list__single__icon-wrap">
+                  <svg class="programiz-icon progress-list__single__icon">
+                    <use xlink:href="/themes/custom/programiz/assets/feather-sprite.svg#check-small"></use>
+                  </svg>
+                </span>
+                C++ Abstract Class and Pure Virtual Function
+              </a>
+            </li>
+                  </ul>
+      </li>
+          <li>
+        <h3>STL - Vector, Queue &amp; Stack</h3>
+        <ul>
+                      <li>
+              <a href="/cpp-programming/standard-template-library" title="C++ Standard Template Library">
+                <span class="progress-list__single__icon-wrap">
+                  <svg class="programiz-icon progress-list__single__icon">
+                    <use xlink:href="/themes/custom/programiz/assets/feather-sprite.svg#check-small"></use>
+                  </svg>
+                </span>
+                C++ Standard Template Library
+              </a>
+            </li>
+                      <li>
+              <a href="/cpp-programming/stl-containers" title="C++ STL Containers">
+                <span class="progress-list__single__icon-wrap">
+                  <svg class="programiz-icon progress-list__single__icon">
+                    <use xlink:href="/themes/custom/programiz/assets/feather-sprite.svg#check-small"></use>
+                  </svg>
+                </span>
+                C++ STL Containers
+              </a>
+            </li>
+                      <li>
+              <a href="/cpp-programming/std-array" title="C++ std::array">
+                <span class="progress-list__single__icon-wrap">
+                  <svg class="programiz-icon progress-list__single__icon">
+                    <use xlink:href="/themes/custom/programiz/assets/feather-sprite.svg#check-small"></use>
+                  </svg>
+                </span>
+                C++ std::array
+              </a>
+            </li>
+                      <li>
+              <a href="/cpp-programming/vectors" title="C++ Vectors">
+                <span class="progress-list__single__icon-wrap">
+                  <svg class="programiz-icon progress-list__single__icon">
+                    <use xlink:href="/themes/custom/programiz/assets/feather-sprite.svg#check-small"></use>
+                  </svg>
+                </span>
+                C++ Vectors
+              </a>
+            </li>
+                      <li>
+              <a href="/cpp-programming/list" title="C++ List">
+                <span class="progress-list__single__icon-wrap">
+                  <svg class="programiz-icon progress-list__single__icon">
+                    <use xlink:href="/themes/custom/programiz/assets/feather-sprite.svg#check-small"></use>
+                  </svg>
+                </span>
+                C++ List
+              </a>
+            </li>
+                      <li>
+              <a href="/cpp-programming/forward-list" title="C++ Forward List">
+                <span class="progress-list__single__icon-wrap">
+                  <svg class="programiz-icon progress-list__single__icon">
+                    <use xlink:href="/themes/custom/programiz/assets/feather-sprite.svg#check-small"></use>
+                  </svg>
+                </span>
+                C++ Forward List
+              </a>
+            </li>
+                      <li>
+              <a href="/cpp-programming/queue" title="C++ Queue">
+                <span class="progress-list__single__icon-wrap">
+                  <svg class="programiz-icon progress-list__single__icon">
+                    <use xlink:href="/themes/custom/programiz/assets/feather-sprite.svg#check-small"></use>
+                  </svg>
+                </span>
+                C++ Queue
+              </a>
+            </li>
+                      <li>
+              <a href="/cpp-programming/deque" title="C++ Deque">
+                <span class="progress-list__single__icon-wrap">
+                  <svg class="programiz-icon progress-list__single__icon">
+                    <use xlink:href="/themes/custom/programiz/assets/feather-sprite.svg#check-small"></use>
+                  </svg>
+                </span>
+                C++ Deque
+              </a>
+            </li>
+                      <li>
+              <a href="/dsa/priority-queue" title="C++ Priority Queue">
+                <span class="progress-list__single__icon-wrap">
+                  <svg class="programiz-icon progress-list__single__icon">
+                    <use xlink:href="/themes/custom/programiz/assets/feather-sprite.svg#check-small"></use>
+                  </svg>
+                </span>
+                C++ Priority Queue
+              </a>
+            </li>
+                      <li>
+              <a href="/cpp-programming/stack" title="C++ Stack">
+                <span class="progress-list__single__icon-wrap">
+                  <svg class="programiz-icon progress-list__single__icon">
+                    <use xlink:href="/themes/custom/programiz/assets/feather-sprite.svg#check-small"></use>
+                  </svg>
+                </span>
+                C++ Stack
+              </a>
+            </li>
+                  </ul>
+      </li>
+          <li>
+        <h3>STL - Map &amp; Set</h3>
+        <ul>
+                      <li>
+              <a href="/cpp-programming/map" title="C++ Map">
+                <span class="progress-list__single__icon-wrap">
+                  <svg class="programiz-icon progress-list__single__icon">
+                    <use xlink:href="/themes/custom/programiz/assets/feather-sprite.svg#check-small"></use>
+                  </svg>
+                </span>
+                C++ Map
+              </a>
+            </li>
+                      <li>
+              <a href="/cpp-programming/set" title="C++ Set">
+                <span class="progress-list__single__icon-wrap">
+                  <svg class="programiz-icon progress-list__single__icon">
+                    <use xlink:href="/themes/custom/programiz/assets/feather-sprite.svg#check-small"></use>
+                  </svg>
+                </span>
+                C++ Set
+              </a>
+            </li>
+                      <li>
+              <a href="/cpp-programming/multimap" title="C++ Multimap">
+                <span class="progress-list__single__icon-wrap">
+                  <svg class="programiz-icon progress-list__single__icon">
+                    <use xlink:href="/themes/custom/programiz/assets/feather-sprite.svg#check-small"></use>
+                  </svg>
+                </span>
+                C++ Multimap
+              </a>
+            </li>
+                      <li>
+              <a href="/cpp-programming/multiset" title="C++ Multiset">
+                <span class="progress-list__single__icon-wrap">
+                  <svg class="programiz-icon progress-list__single__icon">
+                    <use xlink:href="/themes/custom/programiz/assets/feather-sprite.svg#check-small"></use>
+                  </svg>
+                </span>
+                C++ Multiset
+              </a>
+            </li>
+                      <li>
+              <a href="/cpp-programming/unordered-map" title="C++ Unordered Map">
+                <span class="progress-list__single__icon-wrap">
+                  <svg class="programiz-icon progress-list__single__icon">
+                    <use xlink:href="/themes/custom/programiz/assets/feather-sprite.svg#check-small"></use>
+                  </svg>
+                </span>
+                C++ Unordered Map
+              </a>
+            </li>
+                      <li>
+              <a href="/cpp-programming/unordered-set" title="C++ Unordered Set">
+                <span class="progress-list__single__icon-wrap">
+                  <svg class="programiz-icon progress-list__single__icon">
+                    <use xlink:href="/themes/custom/programiz/assets/feather-sprite.svg#check-small"></use>
+                  </svg>
+                </span>
+                C++ Unordered Set
+              </a>
+            </li>
+                      <li>
+              <a href="/cpp-programming/unordered-multiset" title="C++ Unordered Multiset">
+                <span class="progress-list__single__icon-wrap">
+                  <svg class="programiz-icon progress-list__single__icon">
+                    <use xlink:href="/themes/custom/programiz/assets/feather-sprite.svg#check-small"></use>
+                  </svg>
+                </span>
+                C++ Unordered Multiset
+              </a>
+            </li>
+                      <li>
+              <a href="/cpp-programming/unordered-multimap" title="C++ Unordered Multimap">
+                <span class="progress-list__single__icon-wrap">
+                  <svg class="programiz-icon progress-list__single__icon">
+                    <use xlink:href="/themes/custom/programiz/assets/feather-sprite.svg#check-small"></use>
+                  </svg>
+                </span>
+                C++ Unordered Multimap
+              </a>
+            </li>
+                  </ul>
+      </li>
+          <li>
+        <h3>STL - Iterators &amp; Algorithms</h3>
+        <ul>
+                      <li>
+              <a href="/cpp-programming/iterators" title="C++ Iterators">
+                <span class="progress-list__single__icon-wrap">
+                  <svg class="programiz-icon progress-list__single__icon">
+                    <use xlink:href="/themes/custom/programiz/assets/feather-sprite.svg#check-small"></use>
+                  </svg>
+                </span>
+                C++ Iterators
+              </a>
+            </li>
+                      <li>
+              <a href="/cpp-programming/algorithm" title="C++ Algorithm">
+                <span class="progress-list__single__icon-wrap">
+                  <svg class="programiz-icon progress-list__single__icon">
+                    <use xlink:href="/themes/custom/programiz/assets/feather-sprite.svg#check-small"></use>
+                  </svg>
+                </span>
+                C++ Algorithm
+              </a>
+            </li>
+                      <li>
+              <a href="/cpp-programming/functors" title="C++ Functor">
+                <span class="progress-list__single__icon-wrap">
+                  <svg class="programiz-icon progress-list__single__icon">
+                    <use xlink:href="/themes/custom/programiz/assets/feather-sprite.svg#check-small"></use>
+                  </svg>
+                </span>
+                C++ Functor
+              </a>
+            </li>
+                  </ul>
+      </li>
+          <li>
+        <h3>Additional Topics</h3>
+        <ul>
+                      <li>
+              <a href="/cpp-programming/exception-handling" title="C++ Exceptions Handling (With Examples)">
+                <span class="progress-list__single__icon-wrap">
+                  <svg class="programiz-icon progress-list__single__icon">
+                    <use xlink:href="/themes/custom/programiz/assets/feather-sprite.svg#check-small"></use>
+                  </svg>
+                </span>
+                C++ Exceptions Handling
+              </a>
+            </li>
+                      <li>
+              <a href="/cpp-programming/file-handling" title="C++ File Handling">
+                <span class="progress-list__single__icon-wrap">
+                  <svg class="programiz-icon progress-list__single__icon">
+                    <use xlink:href="/themes/custom/programiz/assets/feather-sprite.svg#check-small"></use>
+                  </svg>
+                </span>
+                C++ File Handling
+              </a>
+            </li>
+                      <li>
+              <a href="/cpp-programming/ranged-for-loop" title="C++ Ranged for Loop">
+                <span class="progress-list__single__icon-wrap">
+                  <svg class="programiz-icon progress-list__single__icon">
+                    <use xlink:href="/themes/custom/programiz/assets/feather-sprite.svg#check-small"></use>
+                  </svg>
+                </span>
+                C++ Ranged for Loop
+              </a>
+            </li>
+                      <li>
+              <a href="/cpp-programming/nested-loops" title="C++ Nested Loop">
+                <span class="progress-list__single__icon-wrap">
+                  <svg class="programiz-icon progress-list__single__icon">
+                    <use xlink:href="/themes/custom/programiz/assets/feather-sprite.svg#check-small"></use>
+                  </svg>
+                </span>
+                C++ Nested Loop
+              </a>
+            </li>
+                      <li>
+              <a href="/cpp-programming/function-template" title="C++ Function Template">
+                <span class="progress-list__single__icon-wrap">
+                  <svg class="programiz-icon progress-list__single__icon">
+                    <use xlink:href="/themes/custom/programiz/assets/feather-sprite.svg#check-small"></use>
+                  </svg>
+                </span>
+                C++ Function Template
+              </a>
+            </li>
+                      <li>
+              <a href="/cpp-programming/class-templates" title="C++ Class Templates">
+                <span class="progress-list__single__icon-wrap">
+                  <svg class="programiz-icon progress-list__single__icon">
+                    <use xlink:href="/themes/custom/programiz/assets/feather-sprite.svg#check-small"></use>
+                  </svg>
+                </span>
+                C++ Class Templates
+              </a>
+            </li>
+                      <li>
+              <a href="/cpp-programming/type-conversion" title="C++ Type Conversion">
+                <span class="progress-list__single__icon-wrap">
+                  <svg class="programiz-icon progress-list__single__icon">
+                    <use xlink:href="/themes/custom/programiz/assets/feather-sprite.svg#check-small"></use>
+                  </svg>
+                </span>
+                C++ Type Conversion
+              </a>
+            </li>
+                      <li>
+              <a href="/cpp-programming/type-conversion-operators" title="C++ Type Conversion Operators">
+                <span class="progress-list__single__icon-wrap">
+                  <svg class="programiz-icon progress-list__single__icon">
+                    <use xlink:href="/themes/custom/programiz/assets/feather-sprite.svg#check-small"></use>
+                  </svg>
+                </span>
+                C++ Type Conversion Operators
+              </a>
+            </li>
+                      <li>
+              <a href="/cpp-programming/operator-overloading" title="C++ Operator Overloading">
+                <span class="progress-list__single__icon-wrap">
+                  <svg class="programiz-icon progress-list__single__icon">
+                    <use xlink:href="/themes/custom/programiz/assets/feather-sprite.svg#check-small"></use>
+                  </svg>
+                </span>
+                C++ Operator Overloading
+              </a>
+            </li>
+                  </ul>
+      </li>
+          <li>
+        <h3>Advanced Topics</h3>
+        <ul>
+                      <li>
+              <a href="/cpp-programming/cpp-11" title="C++ 11">
+                <span class="progress-list__single__icon-wrap">
+                  <svg class="programiz-icon progress-list__single__icon">
+                    <use xlink:href="/themes/custom/programiz/assets/feather-sprite.svg#check-small"></use>
+                  </svg>
+                </span>
+                C++ 11
+              </a>
+            </li>
+                      <li>
+              <a href="/cpp-programming/lambda-expression" title="C++ Lambda">
+                <span class="progress-list__single__icon-wrap">
+                  <svg class="programiz-icon progress-list__single__icon">
+                    <use xlink:href="/themes/custom/programiz/assets/feather-sprite.svg#check-small"></use>
+                  </svg>
+                </span>
+                C++ Lambda
+              </a>
+            </li>
+                      <li>
+              <a href="/cpp-programming/namespaces" title="C++ Namespaces">
+                <span class="progress-list__single__icon-wrap">
+                  <svg class="programiz-icon progress-list__single__icon">
+                    <use xlink:href="/themes/custom/programiz/assets/feather-sprite.svg#check-small"></use>
+                  </svg>
+                </span>
+                C++ Namespaces
+              </a>
+            </li>
+                      <li>
+              <a href="/cpp-programming/preprocessor-macros" title="C++ Preprocessors and Macros">
+                <span class="progress-list__single__icon-wrap">
+                  <svg class="programiz-icon progress-list__single__icon">
+                    <use xlink:href="/themes/custom/programiz/assets/feather-sprite.svg#check-small"></use>
+                  </svg>
+                </span>
+                C++ Preprocessors and Macros
+              </a>
+            </li>
+                      <li>
+              <a href="/cpp-programming/storage-class" title="C++ Storage Class">
+                <span class="progress-list__single__icon-wrap">
+                  <svg class="programiz-icon progress-list__single__icon">
+                    <use xlink:href="/themes/custom/programiz/assets/feather-sprite.svg#check-small"></use>
+                  </svg>
+                </span>
+                C++ Storage Class
+              </a>
+            </li>
+                      <li>
+              <a href="/cpp-programming/bitwise-operators" title="C++ Bitwise Operators">
+                <span class="progress-list__single__icon-wrap">
+                  <svg class="programiz-icon progress-list__single__icon">
+                    <use xlink:href="/themes/custom/programiz/assets/feather-sprite.svg#check-small"></use>
+                  </svg>
+                </span>
+                C++ Bitwise Operators
+              </a>
+            </li>
+                      <li>
+              <a href="/cpp-programming/assertions" title="C++ Assert">
+                <span class="progress-list__single__icon-wrap">
+                  <svg class="programiz-icon progress-list__single__icon">
+                    <use xlink:href="/themes/custom/programiz/assets/feather-sprite.svg#check-small"></use>
+                  </svg>
+                </span>
+                C++ Assert
+              </a>
+            </li>
+                      <li>
+              <a href="/cpp-programming/buffer" title="C++ Buffers">
+                <span class="progress-list__single__icon-wrap">
+                  <svg class="programiz-icon progress-list__single__icon">
+                    <use xlink:href="/themes/custom/programiz/assets/feather-sprite.svg#check-small"></use>
+                  </svg>
+                </span>
+                C++ Buffers
+              </a>
+            </li>
+                      <li>
+              <a href="/cpp-programming/istream" title="C++ istream">
+                <span class="progress-list__single__icon-wrap">
+                  <svg class="programiz-icon progress-list__single__icon">
+                    <use xlink:href="/themes/custom/programiz/assets/feather-sprite.svg#check-small"></use>
+                  </svg>
+                </span>
+                C++ istream
+              </a>
+            </li>
+                      <li>
+              <a href="/cpp-programming/ostream" title="C++ ostream">
+                <span class="progress-list__single__icon-wrap">
+                  <svg class="programiz-icon progress-list__single__icon">
+                    <use xlink:href="/themes/custom/programiz/assets/feather-sprite.svg#check-small"></use>
+                  </svg>
+                </span>
+                C++ ostream
+              </a>
+            </li>
+                  </ul>
+      </li>
+      </ul>
+</div>
+
+  </div>
+<div id="block-programiz-topics-related-cpp">
+  
+    
+      <div class="views-element-container"><div class="views-sidebar js-view-dom-id-1caa8b02a1d3d7af0e11b9a2a6e251d1b2de433de71f992acad9a9b70e4576ec">
+  
+  
+  
+
+  
+  
+  
+
+  <div class="card-alt mb-10x d-block mobile-sidebar-tab"><h3 class="grouped-card-title">C++ Tutorials</h3><div class="list">
+  
+  <ul class="related-topic-list">
+
+          <li><div class="views-field views-field-title"><span class="field-content"><a href="/cpp-programming/vectors" hreflang="und">C++ Vectors</a></span></div></li>
+          <li><div class="views-field views-field-title"><span class="field-content"><a href="/cpp-programming/iterators" hreflang="und">C++ Iterators</a></span></div></li>
+          <li><div class="views-field views-field-title"><span class="field-content"><a href="/cpp-programming/pointers" hreflang="und">C++ Pointers</a></span></div></li>
+          <li><div class="views-field views-field-title"><span class="field-content"><a href="/cpp-programming/deque" hreflang="und">C++ Deque</a></span></div></li>
+          <li><div class="views-field views-field-title"><span class="field-content"><a href="/cpp-programming/constants" hreflang="und">C++ Constants</a></span></div></li>
+          <li><div class="views-field views-field-title"><span class="field-content"><a href="/cpp-programming/lambda-expression" hreflang="und">C++ Lambda</a></span></div></li>
+    
+  </ul>
+
+</div>
+</div>
+    
+
+  
+  
+
+  
+  
+</div>
+</div>
+
+  </div>
+<div id="block-programiz-static-delta188">
+  
+    
+      
+            <div><style>
+    .ad1 {display:none; }
+    @media(min-width: 992px) { .ad1 {display: block; width: 300px; min-height: 250px; margin: 32px 0; text-align: center; } }
+    </style>
+    <div class="ad1">
+    <div id="div-gpt-ad-Programizcom36792"></div>
+
+    <!-- <div id="div-gpt-ad-Programizcom39462" style="margin: 0px auto; text-align: center;"></div>  -->
+    </div></div>
+      
+  </div>
+<div id="block-programiz-static-delta189">
+  
+    
+      
+            <div><style>
+    .ad2 {display:none; }
+    @media(min-width: 992px) { .ad2 {display: block; max-width: 300px; height: 600px; margin: 32px auto 16px; text-align: center;} }
+    </style>
+    
+    <div class="ad2">
+    <div id="div-gpt-ad-Programizcom36787">
+    </div>
+    </div>
+    <div id="div-gpt-ad-Programizcom40396">
+    </div></div>
+      
+  </div>
+<div id="block-programiz-static-delta231">
+  
+    
+      
+            <div><div class="sticky-sidebar-advertisement ad3">
+
+<!-- <div id="div-gpt-ad-Programizcom38582" style="margin: 0 auto; text-align: center;"></div> -->
+<div id="div-gpt-ad-Programizcom39462" style="margin: 0 auto 4px; text-align: center;"></div>
+<div id="div-gpt-ad-Programizcom38583" style="margin: 4px auto; text-align: center;"></div>
+</div></div>
+      
+  </div>
+
+  </div>
+
+            </aside>
+          
+          <div class="right-bar">
+                            <div>
+    <div id="block-programiz-static-delta102">
+  
+    
+      
+            <div><style>
+    #programizcom47948 {display: none; }
+    #programizcom47949 {display: block;}
+    @media(min-width: 992px) { #programizcom47948 {display: block;} #programizcom47949 {display: none;}}
+</style>
+<!-- TAGNAME: PL Top Desktop 728x90 -->
+<div id="programizcom47948" class="content-top-ad" style="height:90px; width:728px; margin-bottom: 24px;">
+</div>
+
+<!-- TAGNAME: PL Top Mobile 300x250 -->
+<div id="programizcom47949" class="content-top-ad" style="min-height:250px; margin-bottom: 24px;">
+</div></div>
+      
+  </div>
+
+  </div>
+
+            
+            <div class="editor-contents">
+                                <div>
+    <div id="block-programiz-page-title">
+  
+    
+      
+  <h1>
+<span>C++ Memory Management</span>
+</h1>
+
+
+  </div>
+
+  </div>
+
+              
+                                <div>
+    <div data-drupal-messages-fallback class="hidden"></div><div id="block-programiz-content">
+  
+    
+      <div class="node clearfix">
+
+  
+    
+
+      <p class="editor-contents__short-description"> In this tutorial, we will learn to manage memory effectively in C++ using new and delete operations with the help of examples.</p>
+  
+  
+  <div class="editor-contents__body">
+    
+            <div><p id="introduction">C++ allows us to allocate the memory dynamically in run time. This is known as dynamic memory allocation.</p>
+
+<p>In other programming languages such as <a href="/java-programming">Java</a> and <a href="/python-programming">Python</a>, the compiler automatically manages the memories allocated to variables. But this is not the case in C++.</p>
+
+<p>In C++, we need to deallocate the dynamically allocated memory manually after we have no use for the variable.</p>
+
+<p>We can allocate and then deallocate memory dynamically using the <code>new</code> and <code>delete</code> operators respectively.</p>
+
+<hr>
+<h2 id="new-expression">C++ new Expression</h2>
+
+<p>We can use the <code>new</code> expression to allocate memory in run time. For example,</p>
+
+<pre>
+<code>// declare an int pointer
+int* point_var;
+
+// dynamically allocate memory
+// using the new keyword 
+point_var = new int;
+
+// assign value to allocated memory
+*point_var = 45;</code></pre>
+
+<p>Here, we have dynamically allocated memory for an <code>int</code> variable using the <code>new</code> expression.</p>
+
+<p>Notice that we have used the pointer <var>point_var</var> to allocate the memory dynamically. This is because the <code>new</code> expression returns the address of the memory location.</p>
+
+<p>We can also allocate memory and initialize the value in the same step as:</p>
+
+<pre>
+<code>// dynamically allocate memory
+// and assign value
+int* point_var = new int{45};</code></pre>
+
+<p>Using this syntax avoids uninitialized pointers. Uninitialized pointers may cause undefined behavior when dereferenced. So this is the preferred syntax.</p>
+
+<p>The syntax for using the <code>new</code> expression is:</p>
+
+<pre>
+<code>data_type* pointer_variable = new data_type{value};</code></pre>
+
+<hr>
+<h2 id="delete-expression">delete Expression</h2>
+
+<p>Once we no longer need to use a variable that we have declared dynamically, we can deallocate the memory occupied by the variable.</p>
+
+<p>For this, we can use the <code>delete</code> expression. It returns the memory back to the operating system. This is known as <strong>memory deallocation</strong>.</p>
+
+<p>The syntax for <code>delete</code> expression is:</p>
+
+<pre>
+<code>delete pointer_variable;</code></pre>
+
+<p><div id="block-inject-pubgalaxy_ad_middle" class="block-inject block-inject-pubgalaxy_ad_middle">
+            <div><style>
+    #div-gpt-ad-Programizcom37046 {display:none; width: 728px; height: 90px; }
+    #div-gpt-ad-Programizcom36796 {display: block;}
+    @media(min-width: 992px) { #div-gpt-ad-Programizcom37046 {display: block;} #div-gpt-ad-Programizcom36796 {display: none;}}
+    </style>
+    
+    <div id="div-gpt-ad-Programizcom37046" style="margin: 32px 0;">
+    </div>
+    
+    <div id="div-gpt-ad-Programizcom36796" style="margin: 32px 0; min-height: 250px;">
+    </div></div>
+      </div><div class="clearfix"></div><p>Let's look at an example.</p>
+
+<pre>
+<code>// dynamically allocate memory
+// and assign int variable 
+int* point_var = new int{45};
+
+// print the value stored in memory
+cout &lt;&lt; *point_var; // Output: 45
+
+// deallocate the memory
+delete point_var;
+
+// set pointer to nullptr
+point_var = nullptr;</code></pre>
+
+<p>Here, we have dynamically allocated memory for an <code>int</code> variable using the pointer <var>point_var</var>.</p>
+
+<p>After printing the contents of <var>point_var</var>, we deallocated the memory using <code>delete</code>.</p>
+
+<p>It is a good practice to set pointer to <code>nullptr</code> after deallocating the memory to avoid undefined behavior if the pointer is dereferenced. </p>
+
+<p class="note-tip"><strong>Note</strong>: Not deallocating memory properly can cause memory leaks which in turn causes the program to consume a large amount of memory. Proper use of the <code>delete</code> expression is essential to prevent memory leaks and ensure efficient memory management.</p>
+
+<hr>
+<h2 id="example1">Example 1: C++ Dynamic Memory Allocation</h2>
+
+<pre class="cpp-exec">
+<code>#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+
+    // dynamically allocate memory
+    int* point_int = new int{45};
+    float* point_float = new float{45.45f};
+
+    cout &lt;&lt; *point_int &lt;&lt; endl;
+    cout &lt;&lt; *point_float &lt;&lt; endl;
+
+    // deallocate the memory
+    // set pointers to nullptr
+    delete point_int;
+
+    delete point_float;
+    
+    return 0;
+}</code></pre>
+
+<p><strong>Output</strong></p>
+
+<pre>
+<samp>45
+45.45</samp></pre>
+
+<p>In this program, we dynamically allocated memory to two variables of <code>int</code> and <code>float</code> types.</p>
+
+<p>After assigning values to them and printing them, we finally deallocate the memories using the <code>delete</code> expression.</p>
+
+<div class="note-tip">
+<p><strong>Note</strong>: Dynamic memory allocation can make memory management more efficient, especially for arrays, where many times we may not know the size of the array until runtime.</p>
+
+</div>
+<hr>
+<h2 id="example2">Example 2: C++ new and delete Expression for Arrays</h2>
+
+<pre class="cpp-exec">
+<code>// C++ program to store GPA of n number of students and display it
+// where n is the number of students entered by the user
+
+#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+
+    int num;
+    cout &lt;&lt; "Enter total number of students: ";
+    cin &gt;&gt; num;
+    float* ptr;
+    
+    // memory allocation of num number of floats
+    ptr = new float[num];
+    
+    cout &lt;&lt; "Enter GPA of students." &lt;&lt; endl;
+    for (int i = 0; i &lt; num; ++i) {
+    cout &lt;&lt; "Student" &lt;&lt; i + 1 &lt;&lt; ": ";
+    cin &gt;&gt; *(ptr + i);
+    }
+    
+    cout &lt;&lt; "\nDisplaying GPA of students." &lt;&lt; endl;
+    for (int i = 0; i &lt; num; ++i) {
+    cout &lt;&lt; "Student" &lt;&lt; i + 1 &lt;&lt; ": " &lt;&lt; *(ptr + i) &lt;&lt; endl;
+    }
+    
+    // ptr memory is released
+    delete[] ptr;
+    ptr = nullptr;
+    
+    return 0;
+}</code></pre>
+
+<p><strong>Output</strong></p>
+
+<pre>
+<samp>Enter total number of students: 4
+Enter GPA of students.
+Student1: 3.6
+Student2: 3.1
+Student3: 3.9
+Student4: 2.9
+
+Displaying GPA of students.
+Student1: 3.6
+Student2: 3.1
+Student3: 3.9
+Student4: 2.9</samp></pre>
+
+<p>In this program, we have asked the user to enter the number of students and store it in the <var>num</var> variable.</p>
+
+<p>Then, we have allocated the memory dynamically for the <code>float</code> array using <var>new</var>.</p>
+
+<p>We enter data into the array (and later print them) using pointer notation.</p>
+
+<p>After we no longer needed the array, we deallocated the array memory using the code:</p>
+
+<pre>
+<code>delete[] ptr;.</code></pre>
+
+<p>Notice the use of <code>[]</code> after <code>delete</code>. We use the square brackets <code>[]</code> in order to denote that the memory deallocation is that of an array.</p>
+
+<hr>
+<h2 id="example3">Example 3: C++ new and delete Expression for Objects</h2>
+
+<pre class="cpp-exec">
+<code>#include &lt;iostream&gt;
+using namespace std;
+
+class Student {
+    private:
+    int age;
+    
+    public:
+    
+    // constructor initializes age to 12
+    Student() : age(12) {}
+    
+    void get_age() {
+      cout &lt;&lt; "Age = " &lt;&lt; age &lt;&lt; endl;
+    }
+};
+
+int main() {
+
+    // dynamically declare student object
+    Student* ptr = new Student();
+    
+    // call get_age() function
+    ptr-&gt;get_age();
+    
+    // ptr memory is released
+    delete ptr;
+    
+    return 0;
+}</code></pre>
+
+<p><strong>Output</strong></p>
+
+<pre>
+<samp>Age = 12</samp></pre>
+
+<p>In this program, we have created a <code>Student</code> class that has a private variable <var>age</var>.</p>
+
+<p>We have initialized <var>age</var> to <code>12</code> in the <a href="/cpp-programming/constructors#default-constructor">default constructor</a> <code>Student()</code> and printed its value with the function <code>get_age()</code>.</p>
+
+<p>In <code>main()</code>, we have created a <code>Student</code> object using the <code>new</code> expression and use the pointer <var>ptr</var> to point to its address.</p>
+
+<p>The moment the object is created, the <code>Student()</code> constructor initializes <var>age</var> to <code>12</code>.</p>
+
+<p>We then call the <code>get_age()</code> function using the code:</p>
+
+<pre>
+<code>ptr-&gt;get_age();</code></pre>
+
+<p>Notice the arrow operator <code>-&gt;</code>. This operator is used to access class members using pointers.</p>
+
+<hr>
+<h2 id="why">Why Use Dynamic Memory Allocation?</h2>
+
+<p>Dynamic memory allocation has several advantages, such as:</p>
+
+<ul>
+	<li><strong>Flexibility</strong>: Dynamic memory allocation allows us to allocate memory as needed during runtime. This flexibility is useful when the size of data structures is not known at compile time or when the size changes during program execution.</li>
+</ul>
+
+<ul>
+	<li><strong>Data Structures</strong>: Data structures such as linked lists, trees, graphs, and resizable arrays (vectors in C++) often need to allocate memory dynamically to accommodate varying amounts of data.</li>
+</ul>
+
+<ul>
+	<li><strong>Resource Management</strong>: We can allocate memory when needed and deallocate it when it's no longer required. This leads to better resource utilization.</li>
+</ul>
+
+<ul>
+	<li><strong>Dynamic Arrays</strong>: In languages like C++, static arrays have fixed sizes determined at compile time. Dynamic memory allocation allows us to create arrays whose size can be determined during runtime.</li>
+</ul>
+
+<hr>
+<p><strong>Read More:</strong></p>
+
+<ul>
+	<li><a href="/cpp-programming/vectors">C++ std::vector</a></li>
+</ul>
+
+</div>
+      <section class="vote-share-wrapper">
+  <div class="share-wrapper">
+    <span>Share on:</span>
+    <div class="share-buttons-container">
+      <div class="social-button-individual">
+        <a class="social-icon__link" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fwww.programiz.com%2Fcpp-programming%2Fmemory-management">
+          <img src="/modules/custom/programiz_rate_share/images/facebook.svg" alt="Share on Facebook" width="32" height="32">
+        </a>
+      </div>
+      <div class="social-button-individual">
+        <a class="social-icon__link" href="https://twitter.com/intent/tweet?text=Check+this+amazing+article%3A+C%2B%2B+Memory+Management&amp;via=programiz&amp;url=https%3A%2F%2Fwww.programiz.com%2Fcpp-programming%2Fmemory-management">
+          <img src="/modules/custom/programiz_rate_share/images/twitter.svg" alt="Share on X (Twitter)" width="32" height="32">
+        </a>
+      </div>
+      <div class="social-button-individual">
+        <a class="social-icon__link" href="https://api.whatsapp.com//send?text=Check%20this%20amazing%20article%20on%20C%2B%2B%20Memory%20Management%3A%20https%3A%2F%2Fwww.programiz.com%2Fcpp-programming%2Fmemory-management">
+          <img src="/modules/custom/programiz_rate_share/images/whatsapp.svg" alt="Share on WhatsApp" width="32" height="32">
+        </a>
+      </div>
+      <div class="social-button-individual">
+        <a class="social-icon__link" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fwww.programiz.com%2Fcpp-programming%2Fmemory-management">
+          <img src="/modules/custom/programiz_rate_share/images/linkedin.svg" alt="Share on LinkedIn" width="32" height="32">
+        </a>
+      </div>
+    </div>
+  </div>
+  <div class="vote-wrapper">
+    <span>Did you find this article helpful?</span>
+    <div class="vote-container" data-nid="254">
+      <div class="vote-up" role="button" tabindex="0" aria-label="Like this article">
+        <svg width="36" height="36" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M18 36C27.9411 36 36 27.9411 36 18C36 8.05887 27.9411 0 18 0C8.05887 0 0 8.05887 0 18C0 27.9411 8.05887 36 18 36Z" fill="#FFCC4D"/>
+          <path d="M18.0005 21.0014C14.3775 21.0014 11.9735 20.5794 9.00049 20.0014C8.32149 19.8704 7.00049 20.0014 7.00049 22.0014C7.00049 26.0014 11.5955 31.0014 18.0005 31.0014C24.4045 31.0014 29.0005 26.0014 29.0005 22.0014C29.0005 20.0014 27.6795 19.8694 27.0005 20.0014C24.0275 20.5794 21.6235 21.0014 18.0005 21.0014Z" fill="#664500"/>
+          <path d="M9.00049 22C9.00049 22 12.0005 23 18.0005 23C24.0005 23 27.0005 22 27.0005 22C27.0005 22 25.0005 26 18.0005 26C11.0005 26 9.00049 22 9.00049 22Z" fill="white"/>
+          <path d="M12.0017 17C13.3824 17 14.5017 15.433 14.5017 13.5C14.5017 11.567 13.3824 10 12.0017 10C10.621 10 9.50171 11.567 9.50171 13.5C9.50171 15.433 10.621 17 12.0017 17Z" fill="#664500"/>
+          <path d="M24.0002 17C25.381 17 26.5002 15.433 26.5002 13.5C26.5002 11.567 25.381 10 24.0002 10C22.6195 10 21.5002 11.567 21.5002 13.5C21.5002 15.433 22.6195 17 24.0002 17Z" fill="#664500"/>
+        </svg>
+      </div>
+      <div class="vote-down" role="button" tabindex="0" aria-label="Dislike this article">
+        <svg width="36" height="36" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M18 36C27.9411 36 36 27.9411 36 18C36 8.05887 27.9411 0 18 0C8.05887 0 0 8.05887 0 18C0 27.9411 8.05887 36 18 36Z" fill="#FFCC4D"/>
+          <path d="M25.4849 27.3751C25.4399 27.1961 24.3169 22.9961 17.9999 22.9961C11.6819 22.9961 10.5599 27.1961 10.5149 27.3751C10.4599 27.5921 10.5579 27.8171 10.7519 27.9291C10.9469 28.0401 11.1909 28.0071 11.3519 27.8521C11.3709 27.8331 13.3059 25.9961 17.9999 25.9961C22.6939 25.9961 24.6299 27.8331 24.6479 27.8511C24.7439 27.9461 24.8719 27.9961 24.9999 27.9961C25.0839 27.9961 25.1689 27.9751 25.2459 27.9321C25.4419 27.8201 25.5399 27.5931 25.4849 27.3751Z" fill="#664500"/>
+          <path d="M12.0024 17C13.3832 17 14.5024 15.433 14.5024 13.5C14.5024 11.567 13.3832 10 12.0024 10C10.6217 10 9.50244 11.567 9.50244 13.5C9.50244 15.433 10.6217 17 12.0024 17Z" fill="#664500"/>
+          <path d="M24.0005 17C25.3812 17 26.5005 15.433 26.5005 13.5C26.5005 11.567 25.3812 10 24.0005 10C22.6198 10 21.5005 11.567 21.5005 13.5C21.5005 15.433 22.6198 17 24.0005 17Z" fill="#664500"/>
+        </svg>
+      </div>
+    </div>
+  </div>
+  <div class="page-feedback-form" style="display: none;">
+          <div id="webform-submission-article-dislike-feedback-node-254-form-ajax-content" tabindex="-1"><div id="webform-submission-article-dislike-feedback-node-254-form-ajax" class="webform-ajax-form-wrapper" data-effect="fade" data-progress-type="throbber"><form class="webform-submission-form webform-submission-add-form webform-submission-article-dislike-feedback-form webform-submission-article-dislike-feedback-add-form webform-submission-article-dislike-feedback-node-254-form webform-submission-article-dislike-feedback-node-254-add-form" data-drupal-selector="webform-submission-article-dislike-feedback-node-254-add-form" action="/cpp-programming/memory-management" method="post" id="webform-submission-article-dislike-feedback-node-254-add-form" accept-charset="UTF-8">
+  
+  <input data-drupal-selector="edit-url" type="hidden" name="url" value="https://www.programiz.com/cpp-programming/memory-management" />
+<div id="edit-page-feedback-header" class="js-webform-type-webform-markup webform-type-webform-markup js-form-item form-item form-type-webform-markup js-form-type-webform-markup form-item-page-feedback-header js-form-item-page-feedback-header form-no-label">
+        Sorry about that.
+How can we improve it?
+
+        </div>
+<div class="js-webform-type-textarea webform-type-textarea js-form-item form-item form-type-textarea js-form-type-textarea form-item-dislike-feedback js-form-item-dislike-feedback form-no-label">
+      <label for="edit-dislike-feedback" class="visually-hidden js-form-required form-required">Feedback</label>
+        <div>
+  <textarea class="form__control form__control--textarea form-textarea required resize-vertical" data-drupal-selector="edit-dislike-feedback" id="edit-dislike-feedback" name="dislike_feedback" rows="5" cols="60" placeholder="Enter your message..." required="required"></textarea>
+</div>
+
+        </div>
+
+
+                      <div  data-drupal-selector="edit-captcha" class="captcha captcha-type-challenge--cloudflare-turnstile" data-nosnippet>
+                    <div class="captcha__element">
+            <input data-drupal-selector="edit-captcha-sid" type="hidden" name="captcha_sid" value="94571" />
+<input data-drupal-selector="edit-captcha-token" type="hidden" name="captcha_token" value="HzFgYW4DXv8jJRbb05A7A_kS3_wKo3plGiRengKOyiQ" />
+<input data-drupal-selector="edit-captcha-response" type="hidden" name="captcha_response" value="Cloudflare Turnstile" />
+<div class="cf-turnstile" data-sitekey="0x4AAAAAAEPdFot9oRkTSD5L" data-theme="light" data-drupal-selector="edit-turnstile-widget"></div>
+<input data-drupal-selector="edit-captcha-cacheable" type="hidden" name="captcha_cacheable" value="1" />
+
+          </div>
+                            </div>
+            <div data-drupal-selector="edit-actions" class="form-actions webform-actions js-form-wrapper form-wrapper" id="edit-actions"><input class="webform-button--submit btn btn-submit-feedback btn--block-sp button button--primary js-form-submit form-submit" data-drupal-selector="edit-actions-submit" data-disable-refocus="true" type="submit" id="edit-actions-submit" name="op" value="Submit Feedback" />
+
+</div>
+<input autocomplete="off" data-drupal-selector="form-b2zm9b-rckax7wed-zvhmkxvf1rm0vadwiwygkdgree" type="hidden" name="form_build_id" value="form-b2zM9b-rCkAx7WED_zVhmkxvf1RM0vADwIwYGKDGreE" />
+<input data-drupal-selector="edit-webform-submission-article-dislike-feedback-node-254-add-form" type="hidden" name="form_id" value="webform_submission_article_dislike_feedback_node_254_add_form" />
+
+
+  
+</form>
+</div></div>
+      </div>
+</section>
+
+  </div>
+
+      <div class="toc-trigger"><button type="button" class="btn align-items-center btn--toc" aria-label="Show table of contents">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M5.3335 4H14.0002" stroke="#25265E" stroke-opacity="0.8" stroke-width="1.33333" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M5.3335 8H14.0002" stroke="#25265E" stroke-opacity="0.8" stroke-width="1.33333" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M5.3335 12H14.0002" stroke="#25265E" stroke-opacity="0.8" stroke-width="1.33333" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M2.6665 4H1.99984" stroke="#25265E" stroke-opacity="0.8" stroke-width="1.33333" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M2.6665 8H1.99984" stroke="#25265E" stroke-opacity="0.8" stroke-width="1.33333" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M2.6665 12H1.99984" stroke="#25265E" stroke-opacity="0.8" stroke-width="1.33333" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+</button>
+</div>
+    <div class='tutorial-toc'><div class='tutorial-toc__inner'><h3 class='tutorial-toc__title'>Table of Contents
+      <button type='button' class='btn btn--clear align-items-center' aria-label='Close table of contents'>
+      <svg class='programiz-icon'>
+        <use xlink:href='/themes/custom/programiz/assets/feather-sprite.svg#x'/>
+      </svg>
+      </button></h3><div class='tutorial-toc__links'><ul>
+	<li><a href="#introduction">Introduction</a></li>
+	<li><a href="#new-expression">C++ new Expression</a></li>
+	<li><a href="#delete-expression">delete Expression</a></li>
+	<li><a href="#example1">Example 1: C++ Dynamic Memory Allocation</a></li>
+	<li><a href="#example2">Example 2: C++ new and delete Expression for Arrays</a></li>
+	<li><a href="#example3">Example 3: C++ new and delete Expression for Objects</a></li>
+	<li><a href="#why">Why Use Dynamic Memory Allocation?</a></li>
+</ul></div></div></div>
+  
+</div>
+
+  </div>
+
+  </div>
+
+                          </div>
+
+                          <div class="block">
+                  <div>
+    <div id="block-programiz-static-delta192">
+  
+    
+      
+            <div><style>
+    #div-gpt-ad-Programizcom36790 {display:none; }
+    #div-gpt-ad-Programizcom36794 {display: block; }
+    @media(min-width: 992px) { #div-gpt-ad-Programizcom36790 {display: block;} #div-gpt-ad-Programizcom36794 {display: none; }}
+    </style>
+    
+    <div id="div-gpt-ad-Programizcom36790" style=" margin: 32px 0 32px; height: 90px; width: 728px;">
+    </div>
+    
+    <div id="div-gpt-ad-Programizcom36794" style="margin: 32px 0 32px; min-height: 250px;">
+    </div></div>
+      
+  </div>
+<div id="block-programiz-topics-cpp-195">
+  
+    
+      <div class="pagination-area">
+      <div class="pagination-area__btn pagination-area__btn--prev">
+      <a href="/cpp-programming/pointers-function" title="C++ Call by Reference: Using Pointers" class="btn pagination-btn d-flex align-items-center justify-content-end">
+        <div class="btn__labels text-right">
+          <div class="btn__sub-label">Previous Tutorial:</div>
+          <div class="btn__label">C++ Call by Reference: Using Pointers</div>
+        </div>
+      </a>
+    </div>
+  
+      <div class="pagination-area__btn pagination-area__btn--next">
+      <a href="/cpp-programming/structure" title="C++ Structures" class="btn btn--primary pagination-btn d-flex align-items-center justify-content-end">
+        <div class="btn__labels text-right">
+          <div class="btn__sub-label">Next Tutorial:</div>
+          <div class="btn__label">C++ Structures</div>
+        </div>
+        <svg class="programiz-icon">
+          <use xlink:href="/themes/custom/programiz/assets/feather-sprite.svg#arrow-right" />
+        </svg>
+      </a>
+    </div>
+  </div>
+
+  </div>
+<div id="block-programiz-static-delta218">
+  
+    
+      
+            <div><style>
+    #div-gpt-ad-Programizcom37110, #div-gpt-ad-Programizcom37111 {display:none;}
+    @media(min-width: 1631px) { #div-gpt-ad-Programizcom37111 {display: block;} }
+    @media(min-width: 1911px) { #div-gpt-ad-Programizcom37110 {display: block;} #div-gpt-ad-Programizcom37111 {display: none;} }
+</style>
+
+<div id="PG_ad_r1">	
+    <div id="div-gpt-ad-Programizcom37110" class="pub-ad">
+      <script>
+		  googletag.cmd.push(function() { googletag.display('div-gpt-ad-Programizcom37110'); });
+		</script>
+    </div>
+    
+    <div id="div-gpt-ad-Programizcom37111" class="pub-ad">
+      <script>
+		googletag.cmd.push(function() { googletag.display('div-gpt-ad-Programizcom37111'); });
+	  </script>
+    </div>
+</div></div>
+      
+  </div>
+
+  </div>
+
+              </div>
+                      </div>
+        </div>
+      </div>
+
+                <div>
+    <div id="block-programiz-static-delta288">
+  
+    
+      
+            <div><!-- TAGNAME: 970x250 Desktop -->
+<div id="programizcom50174" style="margin: 20px 0;">
+</div></div>
+      
+  </div>
+<div id="block-programiz-similarterms">
+  
+    
+      <div class="views-element-container"><div class="above-bottom-recommended-articles js-view-dom-id-c4f26b5f0bf66d78bf8d03e71395d34bac161593fce4684189e3f9011ae65b3d">
+  
+  
+  
+
+  
+  
+  
+
+  <div class="row"><div class="col-sm-12"><h3 class="grouped-card-title">Related Tutorials</h3></div><div class="col-md-6 col-lg-3"><a href="/cpp-programming/for-loop"> <div class="card card--even-spaced card--examples card--examples--blue card--examples--1"><p class="card__title">C++ Tutorial</p><p class="card__description">C++ for Loop</p></div></a></div><div class="col-md-6 col-lg-3"><a href="/cpp-programming/polymorphism"> <div class="card card--even-spaced card--examples card--examples--blue card--examples--2"><p class="card__title">C++ Tutorial</p><p class="card__description">C++ Polymorphism</p></div></a></div><div class="col-md-6 col-lg-3"><a href="/cpp-programming/cpp-11"> <div class="card card--even-spaced card--examples card--examples--blue card--examples--3"><p class="card__title">C++ Tutorial</p><p class="card__description">C++ 11</p></div></a></div><div class="col-md-6 col-lg-3"><a href="/cpp-programming/pointers-function"> <div class="card card--even-spaced card--examples card--examples--blue card--examples--4"><p class="card__title">C++ Tutorial</p><p class="card__description">C++ Pass by Reference</p></div></a></div></div></div>
+    
+
+  
+  
+
+  
+  
+</div>
+</div>
+
+  </div>
+
+  </div>
+
+      
+            
+    </div>
+  </div>
+
+      <footer class="footer">
+        <div>
+    <div id="block-programiz-static-delta214">
+  
+    
+      
+            <div><style>
+  .footer__columns {
+    width: 100%;
+    display: flex;
+    flex-direction: row;
+    gap: 12px 24px;
+    justify-content: space-between;
+    flex-wrap: wrap;
+  }
+
+  .footer__columns__item {
+    flex-grow: 1;
+  }
+
+  .footer__link-area .footer__link-area__title {
+    font-size: 22px;
+    line-height: 30px;
+    font-weight: 600;
+    margin-bottom: 20px;
+  }
+
+  .footer__links__nodes .link-node {
+    font-weight: 500;
+  }
+
+  .footer__end {
+    margin-top: 24px;
+  }
+
+  .footer__end .copyright-text {
+    font-weight: 500;
+  }
+
+  /* Media query */
+  @media (min-width: 992px) {
+    .footer__end {
+      margin-top: 48px;
+    }
+  }
+</style>
+
+<div class="container">
+  <div class="footer__columns">
+
+    <div class="footer__column__item">
+      <div class="footer__link-area">
+        <h2 class="footer__link-area__title">Online Compilers</h2>
+
+        <ul class="footer__links">
+          <li class="footer__links__nodes">
+            <a class="link-node" href="/python-programming/online-compiler" title="Python Compiler">Online Python</a>
+          </li>
+        
+          <li class="footer__links__nodes">
+            <a class="link-node" href="/javascript/online-compiler" title="JavaScript Editor">Online JavaScript</a>
+          </li>
+
+          <li class="footer__links__nodes">
+            <a class="link-node" href="/sql/online-compiler" title="SQL Editor">Online SQL</a>
+          </li>
+
+          <li class="footer__links__nodes">
+            <a class="link-node" href="/c-programming/online-compiler" title="C Compiler">Online C</a>
+          </li>
+
+          <li class="footer__links__nodes">
+            <a class="link-node" href="/cpp-programming/online-compiler" title="C++ Compiler">Online C++</a>
+          </li>
+
+          <li class="footer__links__nodes">
+            <a class="link-node" href="/java-programming/online-compiler" title="Java Compiler">Online Java</a>
+          </li>
+
+          <li class="footer__links__nodes">
+            <a class="link-node" href="/csharp-programming/online-compiler" title="C# Compiler">Online C#</a>
+          </li>
+
+          <li class="footer__links__nodes">
+            <a class="link-node" href="/r/online-compiler" title="R Compiler">Online R</a>
+          </li>
+
+          <li class="footer__links__nodes">
+            <a class="link-node" href="/html/online-compiler" title="HTML/CSS Editor">Online HTML/CSS</a>
+          </li>
+
+          <li class="footer__links__nodes">
+            <a class="link-node" href="/typescript/online-compiler" title="TypeScript Editor">Online TypeScript</a>
+          </li>
+
+          <li class="footer__links__nodes">
+            <a class="link-node" href="/kotlin/online-compiler" title="Kotlin Compiler">Online Kotlin</a>
+          </li>
+
+          <li class="footer__links__nodes">
+            <a class="link-node" href="/golang/online-compiler" title="Go Compiler">Online Go</a>
+          </li>
+
+          <li class="footer__links__nodes">
+            <a class="link-node" href="/php/online-compiler" title="PHP Compiler">Online PHP</a>
+          </li>
+
+          <li class="footer__links__nodes">
+            <a class="link-node" href="/swift/online-compiler" title="Swift Compiler">Online Swift</a>
+          </li>
+
+          <li class="footer__links__nodes">
+            <a class="link-node" href="/rust/online-compiler" title="Rust Compiler">Online Rust</a>
+          </li>
+
+          <li class="footer__links__nodes">
+            <a class="link-node" href="/dart/online-compiler" title="Dart Compiler">Online Dart</a>
+          </li>
+
+          <li class="footer__links__nodes">
+            <a class="link-node" href="/scala/online-compiler" title="Scala Compiler">Online Scala</a>
+          </li>
+
+          <li class="footer__links__nodes">
+            <a class="link-node" href="/ruby/online-compiler" title="Ruby Compiler">Online Ruby</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer__column__item">
+      <div class="footer__link-area">
+        <h2 class="footer__link-area__title">Tutorials</h2>
+
+        <ul class="footer__links">
+          <li class="footer__links__nodes">
+            <a class="link-node" href="/python-programming" title="Python Tutorials">Learn Python</a>
+          </li>
+
+          <li class="footer__links__nodes">
+            <a class="link-node" href="/sql" title="SQL Tutorials">Learn SQL</a>
+          </li>
+
+          <li class="footer__links__nodes">
+            <a class="link-node" href="/r" title="R Tutorials">Learn R</a>
+          </li>
+
+          <li class="footer__links__nodes">
+            <a class="link-node" href="/html" title="HTML Tutorials">Learn HTML</a>
+          </li>
+
+          <li class="footer__links__nodes">
+            <a class="link-node" href="/css" title="CSS Tutorials">Learn CSS</a>
+          </li>
+
+          <li class="footer__links__nodes">
+            <a class="link-node" href="/javascript" title="JavaScript Tutorials">Learn JavaScript</a>
+          </li>
+
+          <li class="footer__links__nodes">
+            <a class="link-node" href="/typescript" title="TypeScript Tutorials">Learn TypeScript</a>
+          </li>
+
+          <li class="footer__links__nodes">
+            <a class="link-node" href="/java-programming" title="Java Tutorials">Learn Java</a>
+          </li>
+
+          <li class="footer__links__nodes">
+            <a class="link-node" href="/c-programming" title="C Tutorials">Learn C</a>
+          </li>
+
+          <li class="footer__links__nodes">
+            <a class="link-node" href="/cpp-programming" title="C++ Tutorials">Learn C++</a>
+          </li>
+
+          <li class="footer__links__nodes">
+            <a class="link-node" href="/dsa" title="Data Structures and Algorithms">Learn DSA</a>
+          </li>
+
+          <li class="footer__links__nodes">
+            <a class="link-node" href="/csharp-programming" title="C# Tutorials">Learn C#</a>
+          </li>
+
+          <li class="footer__links__nodes">
+            <a class="link-node" href="/golang" title="Go Tutorials">Learn Go</a>
+          </li>
+
+          <li class="footer__links__nodes">
+            <a class="link-node" href="/kotlin-programming" title="Kotlin Tutorials">Learn Kotlin</a>
+          </li>
+
+          <li class="footer__links__nodes">
+            <a class="link-node" href="/swift-programming" title="Swift Tutorials">Learn Swift</a>
+          </li>
+
+          <li class="footer__links__nodes">
+            <a class="link-node" href="/rust" title="Rust Tutorials">Learn Rust</a>
+          </li>
+
+          <li class="footer__links__nodes">
+            <a class="link-node" href="/ruby" title="Ruby Tutorials">Learn Ruby</a>
+          </li>
+
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer__column__item">
+      <div class="footer__link-area">
+        <h2 class="footer__link-area__title">Examples</h2>
+
+        <ul class="footer__links">
+          <li class="footer__links__nodes">
+            <a class="link-node" href="/python-programming/examples" title="Python Examples">Python Examples</a>
+          </li>
+
+          <li class="footer__links__nodes">
+            <a class="link-node" href="/r/examples" title="R Examples">R Examples</a>
+          </li>
+
+          <li class="footer__links__nodes">
+            <a class="link-node" href="/javascript/examples" title="JavaScript Examples">JavaScript Examples</a>
+          </li>
+
+          <li class="footer__links__nodes">
+            <a class="link-node" href="/java-programming/examples" title="Java Examples">Java Examples</a>
+          </li>
+
+          <li class="footer__links__nodes">
+            <a class="link-node" href="/c-programming/examples" title="C Examples">C Examples</a>
+          </li>
+
+          <li class="footer__links__nodes">
+            <a class="link-node" href="/cpp-programming/examples" title="C++ Examples">C++ Examples</a>
+          </li>
+
+          <li class="footer__links__nodes">
+            <a class="link-node" href="/kotlin-programming/examples" title="Kotlin Examples">Kotlin Examples</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer__column__item">
+      <div class="footer__link-area">
+        <h2 class="footer__link-area__title">Company</h2>
+
+        <ul class="footer__links">
+          <li class="footer__links__nodes">
+            <a class="link-node" id="unic-gdpr" onclick="__tcfapi(&quot;openunic&quot;);return false;" style="display:none;cursor:pointer;">Change Ad Consent</a>
+          </li>
+          <li class="footer__links__nodes">
+            <a class="link-node" id="unic-ccpa" onclick="window.__uspapi('openunic')" style="display:none;cursor:pointer;">Do not sell my data</a>
+          </li>
+          <li class="footer__links__nodes">
+            <a class="link-node" href="/about-us" title="About us">About</a>
+          </li>
+          <li class="footer__links__nodes">
+            <a class="link-node" href="/contact" title="Contact us">Contact</a>
+          </li>
+          <li class="footer__links__nodes">
+            <a title="Programiz on Youtube" href="https://www.youtube.com/channel/UCREFp3D_n8JfcDonlm7Mpyw" class="link-node">Youtube</a>
+          </li>
+          <li class="footer__links__nodes">
+            <a title="Careers" href="/careers" class="link-node">Careers</a>
+          </li>
+          <li class="footer__links__nodes">
+            <a class="link-node" href="/advertise" title="Advertise with us">Advertising</a>
+          </li>
+          <li class="footer__links__nodes">
+            <a class="link-node" href="/privacy-policy" title="Privacy Policy">Privacy Policy</a>
+          </li>
+          <li class="footer__links__nodes">
+            <a class="link-node" href="/terms-of-use" title="Terms &amp; Conditions">Terms &amp; Conditions</a>
+          </li>
+
+      </ul></div>
+    </div>
+  </div>
+
+  <div class="footer__end">
+    <p class="copyright-text">© Parewa Labs Pvt. Ltd. All rights reserved.</p>
+
+    <div class="social-icons">
+      <a class="social-icons__links" href="https://www.facebook.com/programizindia/" title="Programiz on Facebook">
+        <svg class="programiz-icon programiz-icon--small">
+          <use xlink:href="/themes/custom/programiz/assets/feather-sprite.svg#facebook" xmlns:xlink="http://www.w3.org/1999/xlink" />
+        </svg>
+      </a>
+      <a class="social-icons__links" href="https://www.linkedin.com/company/programiz" title="Programiz on Linkedin">
+        <svg class="programiz-icon programiz-icon--small">
+          <use xlink:href="/themes/custom/programiz/assets/feather-sprite.svg#linkedin" xmlns:xlink="http://www.w3.org/1999/xlink" />
+        </svg>
+      </a>
+      <a class="social-icons__links" href="https://twitter.com/programiz" title="Programiz on Twitter">
+        <svg class="programiz-icon programiz-icon--small">
+          <use xlink:href="/themes/custom/programiz/assets/feather-sprite.svg#twitter" xmlns:xlink="http://www.w3.org/1999/xlink" />
+        </svg>
+      </a>
+    </div>
+  </div>
+</div></div>
+      
+  </div>
+<div id="block-programiz-static-delta237">
+  
+    
+      
+            <div><noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-TKXT7MH" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript></div>
+      
+  </div>
+<div id="block-programiz-static-delta287">
+  
+    
+      
+            <div><!-- Change the ad setting link. We usually recomend putting them in the footer of your website -->
+<!-- Change Consent Option FundingChoices -->
+
+<div id="fluid-privacy-opt-out-link" onmouseover="this.style.color='rgb(25, 103, 210)'; this.style.cursor='pointer'" onmouseout="this.style.color='#CCCCCC'; this.style.cursor='auto'"></div>
+<script>
+  const privacyOptOutLink = document.getElementById("fluid-privacy-opt-out-link");
+  window.googlefc = window.googlefc || { callbackQueue: [] };
+  window.googlefc.ccpa = window.googlefc.ccpa || {}
+  window.googlefc.callbackQueue.push(
+    {
+      "CONSENT_API_READY": () => {
+        if (!privacyOptOutLink) {
+          return;
+        }
+        privacyOptOutLink.addEventListener("click", () => googlefc.showRevocationMessage());
+        !!window.__tcfapi && window.__tcfapi("addEventListener", 2, (tcData, success) => {
+          if (success && tcData.gdprApplies) {
+            privacyOptOutLink.innerText = "Change GDPR Consent";
+            return;
+          }
+          if (googlefc.ccpa.InitialCcpaStatusEnum() === googlefc.ccpa.InitialCcpaStatusEnum.NOT_OPTED_OUT) {
+            window.googlefc.ccpa.overrideDnsLink = true;
+            privacyOptOutLink.innerText = "Don't sell or share my personal info";
+            privacyOptOutLink.addEventListener("click", () => googlefc.ccpa.openConfirmationDialog((optedOut) => {
+              if (optedOut) {
+                privacyOptOutLink.style.display = "none";
+              }
+            }));
+            return
+          }
+        });
+      }
+    });
+</script></div>
+      
+  </div>
+
+  </div>
+
+    </footer>
+  </main>
+
+  </div>
+
+    
+    <script src="/core/assets/vendor/jquery/jquery.min.js?v=4.0.0"></script>
+<script src="/sites/default/files/js/js_uOfQpN6h-uKPcNbQZXZlIUTXnT_Ynh_1Rq62uk8xVTY.js?scope=footer&amp;delta=1&amp;language=en&amp;theme=programiz&amp;include=eJxljmsKwzAMgy8UkiMFd6huihNvjssep1_Lysq6P7L8gZAuakilOayRxPm2wJ5xVKuBVVmQnTjxKuc_0kyPX1jD1ZSNanklFh1IDpCNHLlPtNYdNvhirXsRpK8LdwzbgLTfT9EZQlDRPFb0Tvwf2uQN_EtV4g"></script>
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js?onload=turnstileOnloadCallback&amp;render=explicit" defer async></script>
+<script src="/sites/default/files/js/js_k1qnreRHjAkvtX7GvezhdJgOpaB8I2G57iqEueO9Xak.js?scope=footer&amp;delta=3&amp;language=en&amp;theme=programiz&amp;include=eJxljmsKwzAMgy8UkiMFd6huihNvjssep1_Lysq6P7L8gZAuakilOayRxPm2wJ5xVKuBVVmQnTjxKuc_0kyPX1jD1ZSNanklFh1IDpCNHLlPtNYdNvhirXsRpK8LdwzbgLTfT9EZQlDRPFb0Tvwf2uQN_EtV4g"></script>
+
+  <script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a51a873de9a2e312',t:'MTc5MzE5NjY3MQ=='};var a=document.createElement('script');a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>

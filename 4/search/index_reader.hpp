@@ -1,0 +1,79 @@
+#pragma once
+#include "binformat.hpp"
+#include "dynarray.hpp"
+#include <cstdint>
+#include <cstdio>
+#include <cstring>
+#include <string>
+
+class IndexReader {
+public:
+    IndexReader() : data_(nullptr), size_(0) {}
+    ~IndexReader() { clear(); }
+
+    bool load(const char* path) {
+        clear();
+        FILE* f = std::fopen(path, "rb");
+        if (!f) return false;
+        std::fseek(f, 0, SEEK_END);
+        long sz = std::ftell(f);
+        std::fseek(f, 0, SEEK_SET);
+        if (sz < (long)sizeof(BidxHeader)) { std::fclose(f); return false; }
+        data_ = new char[(size_t)sz];
+        size_ = (size_t)sz;
+        if (std::fread(data_, 1, size_, f) != size_) { std::fclose(f); clear(); return false; }
+        std::fclose(f);
+        hdr_ = *(BidxHeader*)data_;
+        if (std::memcmp(hdr_.magic, "BIDX", 4) != 0) { clear(); return false; }
+        return true;
+    }
+
+    void clear() {
+        delete[] data_;
+        data_ = nullptr;
+        size_ = 0;
+    }
+
+    uint32_t n_docs() const { return hdr_.n_docs; }
+    uint32_t n_terms() const { return hdr_.n_terms; }
+
+    const char* str(uint32_t off) const {
+        const char* base = data_ + hdr_.strings_offset;
+        if (hdr_.strings_offset + off >= size_) return "";
+        return base + off;
+    }
+
+    const DocRec* doc(uint32_t id) const {
+        if (id >= hdr_.n_docs) return nullptr;
+        return (const DocRec*)(data_ + hdr_.docs_offset) + id;
+    }
+
+    // binary search терма; вернуть индекс или -1
+    int find_term(const char* term) const {
+        const TermRec* tr = (const TermRec*)(data_ + hdr_.terms_offset);
+        int lo = 0, hi = (int)hdr_.n_terms - 1;
+        while (lo <= hi) {
+            int mid = lo + (hi - lo) / 2;
+            const char* s = str(tr[mid].term_off);
+            int c = std::strcmp(term, s);
+            if (c == 0) return mid;
+            if (c < 0) hi = mid - 1;
+            else lo = mid + 1;
+        }
+        return -1;
+    }
+
+    void get_postings(int term_idx, DynArray<uint32_t>& out) const {
+        out.clear();
+        if (term_idx < 0 || (uint32_t)term_idx >= hdr_.n_terms) return;
+        const TermRec* tr = (const TermRec*)(data_ + hdr_.terms_offset) + term_idx;
+        const uint32_t* p = (const uint32_t*)(data_ + hdr_.postings_offset + tr->postings_rel);
+        out.reserve(tr->df);
+        for (uint32_t i = 0; i < tr->df; ++i) out.push_back(p[i]);
+    }
+
+private:
+    char* data_;
+    size_t size_;
+    BidxHeader hdr_{};
+};

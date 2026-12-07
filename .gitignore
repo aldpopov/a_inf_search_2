@@ -1,0 +1,7 @@
+/.idea
+/.pytest_cache
+/.venv
+/__pycache__
+/reports
+/c_doc_2
+/3/corpus/docs/*.txt

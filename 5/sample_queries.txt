@@ -1,0 +1,10 @@
+binary search
+binary && search
+(tree || graph) && !heap
+python || java
+algorithm && !sort
+(stack || queue) && memory
+compiler && (lexer || parser)
+operating && system
+database || sql
+!heap && tree
