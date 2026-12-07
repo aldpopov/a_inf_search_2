@@ -7,3 +7,5 @@
 /3/corpus/docs/*.txt
 /3/corpus/texts.txt
 /4/results/index.bidx
+/3/results/stem_freq.tsv
+/3/results/term_freq.tsv
