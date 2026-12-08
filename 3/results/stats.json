@@ -4,11 +4,11 @@
   "token_count": 122583793,
   "avg_token_length": 4.58269,
   "unique_terms": 940577,
-  "unique_stems": 854206,
-  "elapsed_ms": 32744.3,
-  "speed_kb_per_sec": 22936.7,
-  "zipf_c": 30971718.862370662,
-  "zipf_s": 1.124190582127732,
+  "unique_stems": 853537,
+  "elapsed_ms": 27698.8,
+  "speed_kb_per_sec": 27114.7,
+  "zipf_c": 30971718.862370882,
+  "zipf_s": 1.1241905821277314,
   "top10": [
     {
       "term": "the",

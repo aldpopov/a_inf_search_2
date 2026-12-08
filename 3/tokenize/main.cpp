@@ -1,6 +1,7 @@
 #include "tokenizer.hpp"
 #include "porter.hpp"
 #include "hashtable.hpp"
+#include "sort.hpp"
 
 #include <chrono>
 #include <cstdio>
@@ -9,8 +10,11 @@
 #include <iostream>
 #include <string>
 #include <vector>
-#include <algorithm>
+#include <utility>
 #include <sys/stat.h>
+
+// ЛР3 — токенизация: STL (string/vector) разрешён заданием.
+// Частоты — своя hashtable; сортировка вывода — свой quick_sort.
 
 static bool read_file(const std::string& path, std::string& out) {
     std::ifstream in(path, std::ios::binary);
@@ -76,8 +80,9 @@ int main(int argc, char** argv) {
         tok.tokenize(doc, tokens, st);
         for (const auto& t : tokens) {
             raw_freq.increment(t.c_str(), t.size());
-            std::string s = porter_stem(t);
-            stem_freq.increment(s.c_str(), s.size());
+            char stem[256];
+            porter_stem_buf(t.c_str(), stem, sizeof(stem));
+            stem_freq.increment(stem, std::strlen(stem));
         }
     }
 
@@ -87,14 +92,14 @@ int main(int argc, char** argv) {
     double kb = text.size() / 1024.0;
     double speed = (sec > 0) ? (kb / sec) : 0.0;
 
-    // dump frequencies
     std::vector<std::pair<std::string, uint64_t>> items;
     raw_freq.collect(items);
-    std::sort(items.begin(), items.end(),
-              [](const auto& a, const auto& b) {
-                  if (a.second != b.second) return a.second > b.second;
-                  return a.first < b.first;
-              });
+    quick_sort(items.data(), items.size(),
+               [](const std::pair<std::string, uint64_t>& a,
+                  const std::pair<std::string, uint64_t>& b) {
+                   if (a.second != b.second) return a.second > b.second;
+                   return a.first < b.first;
+               });
 
     {
         std::ofstream f(outdir + "/term_freq.tsv");
@@ -106,11 +111,12 @@ int main(int argc, char** argv) {
 
     std::vector<std::pair<std::string, uint64_t>> stems;
     stem_freq.collect(stems);
-    std::sort(stems.begin(), stems.end(),
-              [](const auto& a, const auto& b) {
-                  if (a.second != b.second) return a.second > b.second;
-                  return a.first < b.first;
-              });
+    quick_sort(stems.data(), stems.size(),
+               [](const std::pair<std::string, uint64_t>& a,
+                  const std::pair<std::string, uint64_t>& b) {
+                   if (a.second != b.second) return a.second > b.second;
+                   return a.first < b.first;
+               });
     {
         std::ofstream f(outdir + "/stem_freq.tsv");
         f << "stem\tfreq\trank\n";
@@ -119,7 +125,9 @@ int main(int argc, char** argv) {
         }
     }
 
-    double avg_len = st.token_count ? (double)st.total_token_chars / (double)st.token_count : 0.0;
+    double avg_len = st.token_count
+        ? (double)st.total_token_chars / (double)st.token_count
+        : 0.0;
 
     {
         std::ofstream f(outdir + "/stats.json");
@@ -135,10 +143,9 @@ int main(int argc, char** argv) {
         f << "}\n";
     }
 
-    // sample bad tokens for report
     {
         std::ofstream f(outdir + "/sample_tokens.txt");
-        size_t n = std::min<size_t>(50, items.size());
+        size_t n = items.size() < 50 ? items.size() : 50;
         for (size_t i = 0; i < n; ++i) {
             f << items[i].first << '\t' << items[i].second << '\n';
         }
