@@ -5,118 +5,159 @@
 #include "strpool.hpp"
 #include "sort.hpp"
 #include "binformat.hpp"
+#include "ownstr.hpp"
+#include "offmap.hpp"
 
 #include <cstdio>
 #include <cstring>
-#include <chrono>
+#include <cstdlib>
+#include <ctime>
 #include <string>
-#include <fstream>
-#include <iostream>
 #include <vector>
 
+// STL (string/vector) — только на границе Tokenizer (допустимо по заданию).
+
 struct DocMeta {
-    std::string id, url, source, title, path;
+    OwnStr id, url, source, title, path;
 };
 
-static bool read_all(const std::string& path, std::string& out) {
-    std::ifstream in(path, std::ios::binary);
-    if (!in) return false;
-    in.seekg(0, std::ios::end);
-    auto sz = in.tellg();
-    in.seekg(0, std::ios::beg);
-    out.resize((size_t)sz);
-    if (sz) in.read(&out[0], sz);
+static bool read_all(const char* path, DynArray<char>& out) {
+    FILE* f = std::fopen(path, "rb");
+    if (!f) return false;
+    if (std::fseek(f, 0, SEEK_END) != 0) { std::fclose(f); return false; }
+    long sz = std::ftell(f);
+    if (sz < 0) { std::fclose(f); return false; }
+    if (std::fseek(f, 0, SEEK_SET) != 0) { std::fclose(f); return false; }
+    out.resize((size_t)sz + 1);
+    if (sz && std::fread(out.data(), 1, (size_t)sz, f) != (size_t)sz) {
+        std::fclose(f);
+        return false;
+    }
+    out[(size_t)sz] = '\0';
+    std::fclose(f);
     return true;
 }
 
-static std::string json_get_string(const std::string& line, const char* key) {
-    std::string pat = std::string("\"") + key + "\":";
-    size_t p = line.find(pat);
-    if (p == std::string::npos) return "";
-    p += pat.size();
-    while (p < line.size() && line[p] == ' ') ++p;
-    if (p >= line.size() || line[p] != '"') return "";
+static void json_get_string(const char* line, const char* key, OwnStr& out) {
+    char pat[128];
+    std::snprintf(pat, sizeof(pat), "\"%s\":", key);
+    const char* p = std::strstr(line, pat);
+    if (!p) { out.assign(""); return; }
+    p += std::strlen(pat);
+    while (*p == ' ') ++p;
+    if (*p != '"') { out.assign(""); return; }
     ++p;
-    std::string r;
-    while (p < line.size() && line[p] != '"') {
-        if (line[p] == '\\' && p + 1 < line.size()) { r.push_back(line[p + 1]); p += 2; }
-        else r.push_back(line[p++]);
+    char buf[4096];
+    size_t n = 0;
+    while (*p && *p != '"' && n + 1 < sizeof(buf)) {
+        if (*p == '\\' && p[1]) {
+            buf[n++] = p[1];
+            p += 2;
+        } else {
+            buf[n++] = *p++;
+        }
     }
-    return r;
+    buf[n] = '\0';
+    out.assign(buf, n);
 }
 
-static bool load_meta(const std::string& corpus_dir, DynArray<DocMeta>& docs) {
-    std::ifstream in(corpus_dir + "/meta.jsonl");
-    if (!in) { std::cerr << "Cannot open meta.jsonl\n"; return false; }
-    std::string line;
-    while (std::getline(in, line)) {
-        if (line.empty()) continue;
-        DocMeta m;
-        m.id = json_get_string(line, "id");
-        m.url = json_get_string(line, "url");
-        m.source = json_get_string(line, "source");
-        m.title = json_get_string(line, "title");
-        if (m.id.empty()) continue;
-        m.path = corpus_dir + "/docs/" + m.id + ".txt";
-        docs.push_back(m);
+static bool load_meta(const char* corpus_dir, DynArray<DocMeta>& docs) {
+    char meta_path[1024];
+    std::snprintf(meta_path, sizeof(meta_path), "%s/meta.jsonl", corpus_dir);
+    FILE* in = std::fopen(meta_path, "r");
+    if (!in) {
+        std::fprintf(stderr, "Cannot open meta.jsonl\n");
+        return false;
     }
+    char line[8192];
+    while (std::fgets(line, sizeof(line), in)) {
+        size_t len = std::strlen(line);
+        while (len && (line[len - 1] == '\n' || line[len - 1] == '\r'))
+            line[--len] = '\0';
+        if (!line[0]) continue;
+
+        DocMeta m;
+        json_get_string(line, "id", m.id);
+        json_get_string(line, "url", m.url);
+        json_get_string(line, "source", m.source);
+        json_get_string(line, "title", m.title);
+        if (m.id.empty()) continue;
+
+        char pathbuf[1200];
+        std::snprintf(pathbuf, sizeof(pathbuf), "%s/docs/%s.txt", corpus_dir, m.id.c_str());
+        m.path.assign(pathbuf);
+        docs.push_back(static_cast<DocMeta&&>(m));
+    }
+    std::fclose(in);
     return !docs.empty();
 }
 
 struct TermAcc {
     uint32_t term_off;
     DynArray<uint32_t> postings;
+    TermAcc() : term_off(0) {}
 };
+
+static double now_ms() {
+    timespec ts{};
+    clock_gettime(CLOCK_MONOTONIC, &ts);
+    return ts.tv_sec * 1000.0 + ts.tv_nsec / 1e6;
+}
 
 int main(int argc, char** argv) {
     if (argc < 3) {
-        std::cerr << "Usage: " << argv[0] << " <corpus_dir> <out.bidx> [stats.json]\n";
+        std::fprintf(stderr, "Usage: %s <corpus_dir> <out.bidx> [stats.json]\n", argv[0]);
         return 1;
     }
-    const std::string corpus = argv[1];
-    const std::string out_path = argv[2];
-    const std::string stats_path = (argc >= 4) ? argv[3] : "";
+    const char* corpus = argv[1];
+    const char* out_path = argv[2];
+    const char* stats_path = (argc >= 4) ? argv[3] : nullptr;
 
     DynArray<DocMeta> metas;
     if (!load_meta(corpus, metas)) return 1;
 
     StringPool pool;
-    StrU32HashMap term_map(1u << 18); // key=pool.c_str -> index+1 in terms
+    U32U32HashMap term_map(1u << 18);
     DynArray<TermAcc> terms;
     DynArray<DocRec> doc_recs;
     doc_recs.resize(metas.size());
 
     Tokenizer tokenizer;
     TokenStats tokst{};
-    std::vector<std::string> tokens;
+    std::vector<std::string> tokens; // STL только здесь (токенизация)
     tokens.reserve(8192);
 
     uint64_t input_bytes = 0;
-    auto t0 = std::chrono::steady_clock::now();
+    double t0 = now_ms();
 
     for (uint32_t di = 0; di < (uint32_t)metas.size(); ++di) {
-        std::string text;
-        if (!read_all(metas[di].path, text)) text = metas[di].title;
-        input_bytes += text.size();
+        DynArray<char> textbuf;
+        if (!read_all(metas[di].path.c_str(), textbuf)) {
+            textbuf.resize(std::strlen(metas[di].title.c_str()) + 1);
+            std::memcpy(textbuf.data(), metas[di].title.c_str(), textbuf.size());
+        }
+        input_bytes += textbuf.size() ? (textbuf.size() - 1) : 0;
 
         doc_recs[di].title_off = pool.intern(metas[di].title.c_str());
         doc_recs[di].url_off = pool.intern(metas[di].url.c_str());
         doc_recs[di].source_off = pool.intern(metas[di].source.c_str());
         doc_recs[di].reserved = 0;
 
+        // Граница токенизации: STL string/vector допустимы.
+        std::string text(textbuf.data());
         tokenizer.tokenize(text, tokens, tokst);
 
-        StrU32HashMap seen(2048);
-        for (const auto& tok : tokens) {
-            std::string stem = porter_stem(tok);
-            uint32_t toff = pool.intern(stem.c_str(), stem.size());
-            const char* key = pool.get(toff);
+        U32U32HashMap seen(2048);
+        for (size_t ti = 0; ti < tokens.size(); ++ti) {
+            char stem[256];
+            porter_stem_buf(tokens[ti].c_str(), stem, sizeof(stem));
+            uint32_t toff = pool.intern(stem, std::strlen(stem));
 
-            uint32_t* saw = seen.find_or_insert(key);
+            uint32_t* saw = seen.find_or_insert(toff);
             if (*saw) continue;
             *saw = 1;
 
-            uint32_t* tip = term_map.find_or_insert(key);
+            uint32_t* tip = term_map.find_or_insert(toff);
             if (*tip == 0) {
                 TermAcc ta;
                 ta.term_off = toff;
@@ -126,26 +167,21 @@ int main(int argc, char** argv) {
             terms[*tip - 1].postings.push_back(di);
         }
         if ((di + 1) % 100 == 0) {
-            std::cerr << "indexed " << (di + 1) << "/" << metas.size()
-                      << " terms=" << terms.size() << "\r";
+            std::fprintf(stderr, "indexed %u/%zu terms=%zu\r",
+                         di + 1, metas.size(), terms.size());
         }
     }
-    std::cerr << "\n";
+    std::fprintf(stderr, "\n");
 
-    // Сортировка doc_id в каждом постинге + сортировка словаря по строке терма
     for (size_t i = 0; i < terms.size(); ++i) {
         auto& p = terms[i].postings;
         quick_sort(p.data(), p.size(),
                    [](const uint32_t& a, const uint32_t& b) { return a < b; });
-        // уникализация (на всякий случай)
         size_t w = 0;
         for (size_t r = 0; r < p.size(); ++r) {
-            if (w == 0 || p[r] != p[w - 1]) p[w++] = p[r];
-        }
-        // truncate
-        while (p.size() > w) {
-            // DynArray не имеет pop; пересоберём
-            break;
+            if (w == 0 || p[r] != p[w - 1]) {
+                p[w++] = p[r];
+            }
         }
         if (w < p.size()) {
             DynArray<uint32_t> np;
@@ -162,9 +198,11 @@ int main(int argc, char** argv) {
         return std::strcmp(pool.get(terms[a].term_off), pool.get(terms[b].term_off)) < 0;
     });
 
-    // Запись файла
-    FILE* f = std::fopen(out_path.c_str(), "wb");
-    if (!f) { std::cerr << "Cannot write " << out_path << "\n"; return 1; }
+    FILE* f = std::fopen(out_path, "wb");
+    if (!f) {
+        std::fprintf(stderr, "Cannot write %s\n", out_path);
+        return 1;
+    }
 
     BidxHeader hdr{};
     std::memcpy(hdr.magic, "BIDX", 4);
@@ -173,13 +211,11 @@ int main(int argc, char** argv) {
     hdr.flags = BIDX_FLAG_STEMMED;
     hdr.n_docs = (uint32_t)metas.size();
     hdr.n_terms = (uint32_t)terms.size();
-    // placeholder
     std::fwrite(&hdr, 1, sizeof(hdr), f);
 
     hdr.docs_offset = (uint64_t)std::ftell(f);
     std::fwrite(doc_recs.data(), sizeof(DocRec), doc_recs.size(), f);
 
-    // terms + postings: сначала посчитаем postings
     DynArray<TermRec> term_recs;
     term_recs.resize(terms.size());
     DynArray<uint32_t> all_postings;
@@ -204,16 +240,13 @@ int main(int argc, char** argv) {
     hdr.strings_offset = (uint64_t)std::ftell(f);
     std::fwrite(pool.data(), 1, pool.bytes_size(), f);
 
-    // переписать заголовок
     std::fseek(f, 0, SEEK_SET);
     std::fwrite(&hdr, 1, sizeof(hdr), f);
     std::fclose(f);
 
-    auto t1 = std::chrono::steady_clock::now();
-    double sec = std::chrono::duration<double>(t1 - t0).count();
-    double ms = sec * 1000.0;
+    double ms = now_ms() - t0;
+    double sec = ms / 1000.0;
 
-    // статистика термов
     uint64_t term_chars = 0;
     for (size_t i = 0; i < terms.size(); ++i)
         term_chars += std::strlen(pool.get(terms[i].term_off));
@@ -222,28 +255,31 @@ int main(int argc, char** argv) {
     double per_doc_ms = metas.empty() ? 0.0 : ms / (double)metas.size();
     double kb_per_sec = sec > 0 ? kb / sec : 0.0;
 
-    std::cout << "docs=" << metas.size()
-              << " terms=" << terms.size()
-              << " avg_term_len=" << avg_term_len
-              << " input_bytes=" << input_bytes
-              << " time_ms=" << ms
-              << " per_doc_ms=" << per_doc_ms
-              << " speed_kb_s=" << kb_per_sec << "\n";
+    std::printf("docs=%zu terms=%zu avg_term_len=%f input_bytes=%llu time_ms=%f per_doc_ms=%f speed_kb_s=%f\n",
+                metas.size(), terms.size(), avg_term_len,
+                (unsigned long long)input_bytes, ms, per_doc_ms, kb_per_sec);
 
-    if (!stats_path.empty()) {
-        std::ofstream sf(stats_path);
-        sf << "{\n"
-           << "  \"documents\": " << metas.size() << ",\n"
-           << "  \"terms\": " << terms.size() << ",\n"
-           << "  \"avg_term_length\": " << avg_term_len << ",\n"
-           << "  \"input_bytes\": " << input_bytes << ",\n"
-           << "  \"elapsed_ms\": " << ms << ",\n"
-           << "  \"ms_per_document\": " << per_doc_ms << ",\n"
-           << "  \"speed_kb_per_sec\": " << kb_per_sec << ",\n"
-           << "  \"index_path\": \"" << out_path << "\",\n"
-           << "  \"flags_stemmed\": true,\n"
-           << "  \"sort\": \"quicksort\"\n"
-           << "}\n";
+    if (stats_path) {
+        FILE* sf = std::fopen(stats_path, "w");
+        if (sf) {
+            std::fprintf(sf,
+                "{\n"
+                "  \"documents\": %zu,\n"
+                "  \"terms\": %zu,\n"
+                "  \"avg_term_length\": %.6f,\n"
+                "  \"input_bytes\": %llu,\n"
+                "  \"elapsed_ms\": %.6f,\n"
+                "  \"ms_per_document\": %.6f,\n"
+                "  \"speed_kb_per_sec\": %.6f,\n"
+                "  \"index_path\": \"%s\",\n"
+                "  \"flags_stemmed\": true,\n"
+                "  \"sort\": \"quicksort\"\n"
+                "}\n",
+                metas.size(), terms.size(), avg_term_len,
+                (unsigned long long)input_bytes, ms, per_doc_ms, kb_per_sec,
+                out_path);
+            std::fclose(sf);
+        }
     }
     return 0;
 }
