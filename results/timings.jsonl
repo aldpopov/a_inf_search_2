@@ -5,3 +5,10 @@
 {"ts": 1796745384, "q": "tree || graph", "total": 19917, "time_ms": 0.151, "page": 1}
 {"ts": 1796746539, "q": "tree || graph", "total": 19917, "time_ms": 0.608, "page": 1}
 {"ts": 1796746564, "q": "tree || graph", "total": 24, "time_ms": 0.019, "page": 1}
+{"ts": 1796750010, "q": "tree || graph", "total": 21705, "time_ms": 0.254, "page": 1}
+{"ts": 1796750015, "q": "tree || graph", "total": 21705, "time_ms": 0.265, "page": 2}
+{"ts": 1796750033, "q": "tree", "total": 19924, "time_ms": 0.062, "page": 1}
+{"ts": 1796750039, "q": "graph", "total": 18953, "time_ms": 0.064, "page": 1}
+{"ts": 1796750055, "q": "tree", "total": 19924, "time_ms": 0.06, "page": 1}
+{"ts": 1796750059, "q": "tree || graph", "total": 21705, "time_ms": 0.259, "page": 1}
+{"ts": 1796750065, "q": "tree", "total": 19924, "time_ms": 0.06, "page": 1}

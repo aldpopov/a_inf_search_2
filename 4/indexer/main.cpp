@@ -6,6 +6,7 @@
 #include "sort.hpp"
 #include "binformat.hpp"
 #include "ownstr.hpp"
+#include "offmap.hpp"
 
 #include <cstdio>
 #include <cstring>
@@ -116,7 +117,7 @@ int main(int argc, char** argv) {
     if (!load_meta(corpus, metas)) return 1;
 
     StringPool pool;
-    StrU32HashMap term_map(1u << 18);
+    U32U32HashMap term_map(1u << 18);
     DynArray<TermAcc> terms;
     DynArray<DocRec> doc_recs;
     doc_recs.resize(metas.size());
@@ -146,18 +147,17 @@ int main(int argc, char** argv) {
         std::string text(textbuf.data());
         tokenizer.tokenize(text, tokens, tokst);
 
-        StrU32HashMap seen(2048);
+        U32U32HashMap seen(2048);
         for (size_t ti = 0; ti < tokens.size(); ++ti) {
             char stem[256];
             porter_stem_buf(tokens[ti].c_str(), stem, sizeof(stem));
             uint32_t toff = pool.intern(stem, std::strlen(stem));
-            const char* key = pool.get(toff);
 
-            uint32_t* saw = seen.find_or_insert(key);
+            uint32_t* saw = seen.find_or_insert(toff);
             if (*saw) continue;
             *saw = 1;
 
-            uint32_t* tip = term_map.find_or_insert(key);
+            uint32_t* tip = term_map.find_or_insert(toff);
             if (*tip == 0) {
                 TermAcc ta;
                 ta.term_off = toff;

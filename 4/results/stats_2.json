@@ -1,12 +1,12 @@
 {
   "documents": 42965,
-  "terms": 1198858,
-  "avg_term_length": 8.003528,
+  "terms": 853537,
+  "avg_term_length": 8.532572,
   "input_bytes": 768338644,
-  "elapsed_ms": 163560.919800,
-  "ms_per_document": 3.806841,
-  "speed_kb_per_sec": 4587.469354,
-  "index_path": "4/results/index_2.bidx",
+  "elapsed_ms": 156905.490100,
+  "ms_per_document": 3.651937,
+  "speed_kb_per_sec": 4782.055150,
+  "index_path": "./4/results/index_2.bidx",
   "flags_stemmed": true,
   "sort": "quicksort"
 }
