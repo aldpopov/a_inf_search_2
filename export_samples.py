@@ -1,5 +1,3 @@
-# export_samples.py
-"""Сохраняет по N документов с КАЖДОГО источника в data/samples/ (.html + .txt)."""
 import sys, os, yaml, re
 from urllib.parse import urlsplit
 from pymongo import MongoClient
@@ -19,7 +17,6 @@ def main():
 
     os.makedirs("data/samples", exist_ok=True)
 
-    # 1) узнаём список источников, которые реально есть в базе
     sources = [s["_id"] for s in db.documents.aggregate([
         {"$group": {"_id": "$source"}}
     ])]

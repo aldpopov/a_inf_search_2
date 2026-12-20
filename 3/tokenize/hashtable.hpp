@@ -1,6 +1,4 @@
 #pragma once
-// Собственная хэш-таблица string -> uint64_t (цепочки).
-// Без std::unordered_map / std::map. STL: только string/vector для токенов снаружи.
 
 #include <cstdint>
 #include <cstring>
@@ -45,7 +43,6 @@ public:
         size_ = 0;
     }
 
-    // Увеличить счётчик на 1; вернуть новое значение.
     uint64_t increment(const char* key, size_t len) {
         maybe_rehash();
         size_t h = hash(key, len) % n_buckets_;
@@ -77,7 +74,6 @@ public:
 
     size_t size() const { return size_; }
 
-    // Собрать все пары (для сортировки частот снаружи).
     void collect(std::vector<std::pair<std::string, uint64_t>>& out) const {
         out.clear();
         out.reserve(size_);
@@ -90,7 +86,6 @@ public:
 
 private:
     static size_t hash(const char* s, size_t n) {
-        // FNV-1a 64-bit
         uint64_t h = 14695981039346656037ULL;
         for (size_t i = 0; i < n; ++i) {
             h ^= (unsigned char)s[i];

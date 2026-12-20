@@ -1,5 +1,4 @@
 #!/usr/bin/env python3
-"""Веб-обвязка ЛР5: главная + выдача по 50."""
 import argparse
 import json
 import subprocess

@@ -5,8 +5,6 @@
 #include <cctype>
 #include <cstring>
 
-// Синтаксис ЛР5: пробел/&& = AND, || = OR, ! = NOT, скобки.
-// Без STL: постинги и лексемы — DynArray / char[].
 
 enum QKind { QK_TERM, QK_AND, QK_OR, QK_NOT, QK_LP, QK_RP, QK_END };
 

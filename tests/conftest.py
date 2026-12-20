@@ -7,10 +7,8 @@ import yaml
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from pymongo import MongoClient
 
-# ---------- фейковый сайт ----------
 
 class FakeSite:
-    """Держит в памяти HTML страниц и robots.txt; отдаёт по HTTP."""
     def __init__(self):
         self.pages = {}
         self.robots = "User-agent: *\nAllow: /\n"
@@ -46,7 +44,7 @@ class FakeSite:
                 self.wfile.write(body)
 
             def log_message(self, *args):
-                pass  # не засорять вывод pytest
+                pass
 
         return Handler
 
@@ -70,26 +68,21 @@ def fake_site():
     site.stop()
 
 
-# ---------- тестовая Mongo ----------
 
 @pytest.fixture
 def test_db():
     client = MongoClient("mongodb://localhost:27017")
     db = client["cs_corpus_test"]
-    # чистим перед тестом
     for c in ("documents", "frontier", "sources_state"):
         db[c].delete_many({})
     yield db
-    # чистим после
     for c in ("documents", "frontier", "sources_state"):
         db[c].delete_many({})
 
 
-# ---------- тестовый конфиг ----------
 
 @pytest.fixture
 def make_config(tmp_path, fake_site):
-    """Возвращает функцию: make_config(sources, delay=0.01) -> путь к yaml."""
     site, base = fake_site
 
     def _make(sources, delay=0.01):

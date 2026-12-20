@@ -24,7 +24,7 @@ test_lab3_tokenize: test_lab3_tokenize.cpp
 	$(CXX) $(CXXFLAGS) $(GTEST_CFLAGS) -o $@ $< $(GTEST_LIBS)
 
 test_lab4_index: test_lab4_index.cpp
-	$(CXX) $(CXXFLAGS) $(GTEST_CFLAGS) -o $@ $< $(GTEST_LIBS)
+	$(CXX) $(CXXFLAGS) $(GTEST_CFLAGS) -I../common -o $@ $< ../common/porter.cpp $(GTEST_LIBS)
 
 test_lab5_search: test_lab5_search.cpp
 	$(CXX) $(CXXFLAGS) $(GTEST_CFLAGS) -o $@ $< $(GTEST_LIBS)

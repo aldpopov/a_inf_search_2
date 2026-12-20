@@ -46,8 +46,8 @@ def test_recrawl_does_not_bump_version_when_unchanged(test_db, fake_site):
     doc2 = test_db.documents.find_one({"url": base + "/a"})
     assert doc2["version"] == 1
     assert doc2["content_hash"] == doc["content_hash"]
-    assert doc2["crawled_at"] > 0      # crawled_at обновился
-    assert doc2["content_updated_at"] == 0   # content_updated_at НЕ обновился
+    assert doc2["crawled_at"] > 0
+    assert doc2["content_updated_at"] == 0
 
 
 def test_recrawl_bumps_version_when_changed(test_db, fake_site):
@@ -64,7 +64,6 @@ def test_recrawl_bumps_version_when_changed(test_db, fake_site):
     _store_doc(test_db, base + "/a", html_v1)
     doc = test_db.documents.find_one({"url": base + "/a"})
 
-    # меняем страницу на сервере
     site.add("/a", html_v2)
     recrawl_document(test_db, _make_session(), doc, cfg)
 
@@ -78,7 +77,6 @@ def test_recrawl_bumps_version_when_changed(test_db, fake_site):
 def test_recrawl_does_not_update_on_http_error(test_db, fake_site):
     site, base = fake_site
     html = "<html><body><article><h1>T</h1><p>x</p></article></body></html>"
-    # страницы /missing нет — 404
     source_cfg = {"name": "test", "type": "sitemap",
                   "sitemap_index_url": base + "/robots.txt",
                   "content_selector": "article", "min_words": 1}

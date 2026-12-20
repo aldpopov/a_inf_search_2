@@ -10,3 +10,9 @@
 /4/results/index_2.bidx
 /3/results/stem_freq.tsv
 /3/results/term_freq.tsv
+/tests/__pycache__/
+/tests/coms.txt
+/4/indexer_nostem/
+/4/results/index_nostem.bidx
+/4/results/stats_nostem.json
+/5/search_nostem/

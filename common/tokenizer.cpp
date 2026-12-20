@@ -24,7 +24,6 @@ void Tokenizer::tokenize(const std::string& text, std::vector<std::string>& out,
 
     auto flush = [&]() {
         if (buf.empty()) return;
-        // отбросить одиночные знаки, которые могли проскочить — уже не должны
         out.push_back(buf);
         st.token_count += 1;
         st.total_token_chars += buf.size();
@@ -34,10 +33,8 @@ void Tokenizer::tokenize(const std::string& text, std::vector<std::string>& out,
     while (i < n) {
         unsigned char c = (unsigned char)text[i];
 
-        // начало потенциального токена: буква или цифра
         if (is_alnum(c)) {
             buf.clear();
-            // число или слово
             bool saw_digit = is_ascii_digit(c);
             bool saw_alpha = is_ascii_alpha(c);
             buf.push_back(to_lower(c));
@@ -52,15 +49,12 @@ void Tokenizer::tokenize(const std::string& text, std::vector<std::string>& out,
                     ++i;
                     continue;
                 }
-                // внутренний апостроф / дефис: только если дальше буква/цифра
                 if ((d == '\'' || d == '-') && i + 1 < n && is_alnum((unsigned char)text[i + 1])) {
-                    // для чисто числовых не берём дефис как часть (кроме 3.14 обрабатываем отдельно)
                     if (!saw_alpha && d == '-') break;
                     buf.push_back((char)d);
                     ++i;
                     continue;
                 }
-                // десятичная точка внутри числа: digit '.' digit
                 if (d == '.' && saw_digit && !saw_alpha && i + 1 < n &&
                     is_ascii_digit((unsigned char)text[i + 1])) {
                     buf.push_back('.');
@@ -69,11 +63,10 @@ void Tokenizer::tokenize(const std::string& text, std::vector<std::string>& out,
                 }
                 break;
             }
-            // убрать хвостовые ' или -
             while (!buf.empty() && (buf.back() == '\'' || buf.back() == '-')) buf.pop_back();
             if (!buf.empty()) flush();
             continue;
         }
-        ++i; // разделитель
+        ++i;
     }
 }

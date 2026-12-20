@@ -2,7 +2,6 @@
 #include <cstdint>
 #include <cstring>
 
-// Hash map: uint32_t key -> uint32_t value. Без STL, без указателей в StringPool.
 class U32U32HashMap {
 public:
     struct Entry {
@@ -38,7 +37,6 @@ public:
         size_ = 0;
     }
 
-    // Найти или вставить value=0; вернуть указатель на value.
     uint32_t* find_or_insert(uint32_t key) {
         maybe_rehash();
         size_t h = key % n_buckets_;

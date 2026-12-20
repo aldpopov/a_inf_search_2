@@ -26,5 +26,4 @@ def test_drops_fragment():
 
 
 def test_keeps_ref_removed():
-    # 'ref' в TRACKING_PARAMS — должен убираться
     assert normalize_url("https://example.com/a?ref=abc") == "https://example.com/a"

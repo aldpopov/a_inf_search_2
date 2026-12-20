@@ -9,6 +9,7 @@
 #include <sys/stat.h>
 #include <unistd.h>
 #include <vector>
+#include "../common/porter.hpp"
 
 namespace {
 
@@ -18,7 +19,6 @@ std::string repo_root() {
     std::string cwd = buf;
     if (cwd.size() >= 5 && cwd.substr(cwd.size() - 5) == "tests")
         return cwd.substr(0, cwd.size() - 5);
-    // на случай запуска из корня репо
     if (access((cwd + "/4/indexer/build_index").c_str(), X_OK) == 0)
         return cwd;
     return cwd + "/..";
@@ -37,7 +37,6 @@ bool exists_dir(const std::string& p) {
     return ::stat(p.c_str(), &st) == 0 && S_ISDIR(st.st_mode);
 }
 
-// Рекурсивное создание каталогов (как mkdir -p).
 bool mkdir_p(const std::string& path) {
     if (path.empty() || path == "/") return true;
     if (exists_dir(path)) return true;
@@ -114,7 +113,6 @@ double json_num(const std::string& js, const std::string& key) {
     return std::strtod(js.c_str() + p, nullptr);
 }
 
-// Создаёт corpus/meta.jsonl + corpus/docs/*.txt. Возвращает путь к corpus/.
 std::string make_corpus(const std::string& root) {
     const std::string corpus = root + "/corpus";
     const std::string docs = corpus + "/docs";
@@ -146,7 +144,7 @@ std::string make_corpus(const std::string& root) {
             meta << "{\"id\":\"" << it.id << "\",\"url\":\"" << it.url
                  << "\",\"source\":\"src\",\"title\":\"" << it.title << "\"}\n";
         }
-    } // close+flush meta before indexer
+    }
 
     return corpus;
 }
@@ -181,7 +179,7 @@ std::string search_query(const std::string& bidx, const std::string& q) {
     return out;
 }
 
-} // namespace
+}
 
 TEST(Lab4CLI, BinariesExist) {
     ASSERT_TRUE(exists_file(indexer_bin())) << indexer_bin();
@@ -225,13 +223,22 @@ TEST(Lab4CLI, MissingTermZeroHits) {
     EXPECT_NE(out.find("HITS 0"), std::string::npos);
 }
 
+TEST(PorterUnit, BasicWords) {
+    char buf[256];
+    porter_stem_buf("connecting", buf, sizeof(buf));
+    EXPECT_STREQ(buf, "connect");
+    porter_stem_buf("connection", buf, sizeof(buf));
+    EXPECT_STREQ(buf, "connect");
+    porter_stem_buf("university", buf, sizeof(buf));
+    EXPECT_STREQ(buf, "univers");
+}
+
 TEST(Lab4CLI, ReindexOverwrite) {
     auto r1 = build_index();
     ASSERT_EQ(r1.code, 0) << r1.log;
     ASSERT_TRUE(exists_file(r1.bidx));
     const auto sz1 = read_file(r1.bidx).size();
 
-    // Второй корпус рядом, затем перезапись ТОГО ЖЕ .bidx
     const std::string corpus2 = make_corpus(r1.dir + "/corp2");
     ASSERT_FALSE(corpus2.empty());
     ASSERT_TRUE(exists_file(corpus2 + "/meta.jsonl"));

@@ -3,10 +3,10 @@
 
 #pragma pack(push, 1)
 struct BidxHeader {
-    char magic[4];       // BIDX
-    uint16_t ver_major;  // 1
-    uint16_t ver_minor;  // 0
-    uint32_t flags;      // bit0 = stemmed
+    char magic[4];
+    uint16_t ver_major;
+    uint16_t ver_minor;
+    uint32_t flags;     
     uint32_t n_docs;
     uint32_t n_terms;
     uint64_t docs_offset;

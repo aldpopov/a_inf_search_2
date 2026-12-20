@@ -3,7 +3,6 @@
 #include <cstdint>
 #include <cstring>
 
-// Пул строк + открытая адресация offset по содержимому (без STL).
 class StringPool {
 public:
     struct Slot {

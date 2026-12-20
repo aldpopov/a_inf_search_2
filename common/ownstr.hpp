@@ -2,7 +2,6 @@
 #include <cstring>
 #include <cstdlib>
 
-// Владеющая NUL-строка без std::string (для индексатора/меты).
 class OwnStr {
 public:
     OwnStr() : p_(nullptr) {}
