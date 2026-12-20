@@ -3,11 +3,10 @@
 #include <cstdint>
 #include <cstring>
 
-// string (в пуле / внешний ключ) -> u32 value. Цепочки, FNV-1a. Без STL-map.
 class StrU32HashMap {
 public:
     struct Entry {
-        const char* key; // не владеем, либо ключ в string pool
+        const char* key;
         uint32_t value;
         Entry* next;
     };
@@ -35,7 +34,6 @@ public:
         size_ = 0;
     }
 
-    // Найти или вставить value=0; вернуть указатель на value.
     uint32_t* find_or_insert(const char* key) {
         maybe_rehash();
         size_t h = hash(key) % n_buckets_;

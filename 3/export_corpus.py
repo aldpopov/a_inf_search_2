@@ -1,5 +1,4 @@
 #!/usr/bin/env python3
-"""Экспорт корпуса из MongoDB для токенизации (ЛР3)."""
 import argparse
 import json
 import os

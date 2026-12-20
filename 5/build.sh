@@ -7,11 +7,10 @@ copy_if_missing() {
   if [[ ! -f "$dst" && -f "$src" ]]; then cp "$src" "$dst"; fi
 }
 
-# токенизатор
 for f in tokenizer.hpp tokenizer.cpp porter.hpp porter.cpp; do
   copy_if_missing "$ROOT/../3/tokenizer/$f" "$ROOT/search/$f"
 done
-# общие hpp из ЛР4
+
 for f in dynarray.hpp sort.hpp binformat.hpp; do
   copy_if_missing "$ROOT/../4/indexer/$f" "$ROOT/search/$f"
   copy_if_missing "$ROOT/../4/search/$f" "$ROOT/search/$f"

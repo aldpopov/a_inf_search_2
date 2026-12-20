@@ -4,7 +4,6 @@
 #include <cstdlib>
 #include <new>
 
-// Динамический массив без std::vector (для индексных структур).
 template <typename T>
 class DynArray {
 public:
