@@ -43,10 +43,17 @@ doc_id = индекс записи 0..n_docs-1.
 
 Поиск терма: binary search по strcmp строк в pool.
 
-## Postings — с postings_offset
+## Postings
 
-Конкатенация списков. Для терма с df: df штук u32 doc_id, **по возрастанию**.
-(Позже: чередование с позициями при flags.)
+### Uncompressed (flags bit1 = 0)
+df × u32 doc_id ascending.
+
+### Gap + LEB128 (flags bit1 = BIDX_FLAG_GAP_VARINT = 2)
+For doc ids d0 < d1 < … < d_{df-1}:
+  encode varint(d0), varint(d1-d0), varint(d2-d1), …
+LEB128: each byte 7 data bits + high bit continuation.
+TermRec.reserved = length in bytes of this term's compressed block.
+TermRec.postings_rel = offset of block from postings_offset.
 
 ## String pool — с strings_offset
 

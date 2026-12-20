@@ -7,6 +7,7 @@
 #include "binformat.hpp"
 #include "ownstr.hpp"
 #include "offmap.hpp"
+#include "varint.hpp"
 
 #include <cstdio>
 #include <cstring>
@@ -206,7 +207,7 @@ int main(int argc, char** argv) {
     std::memcpy(hdr.magic, "BIDX", 4);
     hdr.ver_major = 1;
     hdr.ver_minor = 0;
-    hdr.flags = BIDX_FLAG_STEMMED;
+    hdr.flags = BIDX_FLAG_STEMMED | BIDX_FLAG_GAP_VARINT;
     hdr.n_docs = (uint32_t)metas.size();
     hdr.n_terms = (uint32_t)terms.size();
     std::fwrite(&hdr, 1, sizeof(hdr), f);
@@ -216,24 +217,33 @@ int main(int argc, char** argv) {
 
     DynArray<TermRec> term_recs;
     term_recs.resize(terms.size());
-    DynArray<uint32_t> all_postings;
+    DynArray<uint8_t> all_bytes;
+    uint64_t raw_postings_bytes = 0;
+    uint64_t compressed_postings_bytes = 0;
+
     for (size_t oi = 0; oi < order.size(); ++oi) {
         TermAcc& ta = terms[order[oi]];
         TermRec& tr = term_recs[oi];
         tr.term_off = ta.term_off;
         tr.df = (uint32_t)ta.postings.size();
-        tr.postings_rel = (uint32_t)(all_postings.size() * sizeof(uint32_t));
-        tr.reserved = 0;
-        for (size_t k = 0; k < ta.postings.size(); ++k)
-            all_postings.push_back(ta.postings[k]);
+        tr.postings_rel = (uint32_t)all_bytes.size();
+
+        raw_postings_bytes += (uint64_t)tr.df * 4u;
+
+        DynArray<uint8_t> block;
+        encode_postings_gaps(ta.postings.data(), ta.postings.size(), block);
+        tr.reserved = (uint32_t)block.size(); // длина сжатого блока
+        compressed_postings_bytes += block.size();
+        for (size_t b = 0; b < block.size(); ++b)
+            all_bytes.push_back(block[b]);
     }
 
     hdr.terms_offset = (uint64_t)std::ftell(f);
     std::fwrite(term_recs.data(), sizeof(TermRec), term_recs.size(), f);
 
     hdr.postings_offset = (uint64_t)std::ftell(f);
-    if (!all_postings.empty())
-        std::fwrite(all_postings.data(), sizeof(uint32_t), all_postings.size(), f);
+    if (!all_bytes.empty())
+        std::fwrite(all_bytes.data(), 1, all_bytes.size(), f);
 
     hdr.strings_offset = (uint64_t)std::ftell(f);
     std::fwrite(pool.data(), 1, pool.bytes_size(), f);
@@ -252,12 +262,18 @@ int main(int argc, char** argv) {
     double kb = input_bytes / 1024.0;
     double per_doc_ms = metas.empty() ? 0.0 : ms / (double)metas.size();
     double kb_per_sec = sec > 0 ? kb / sec : 0.0;
+    double postings_ratio = (raw_postings_bytes > 0)
+        ? (double)compressed_postings_bytes / (double)raw_postings_bytes
+        : 0.0;
 
-    std::printf("docs=%zu terms=%zu avg_term_len=%f input_bytes=%llu time_ms=%f per_doc_ms=%f speed_kb_s=%f\n",
+    std::printf("docs=%zu terms=%zu avg_term_len=%f input_bytes=%llu time_ms=%f per_doc_ms=%f speed_kb_s=%f\n postings_raw=%llu postings_comp=%llu ratio=%.4f time_ms=%.3f\n",
                 metas.size(), terms.size(), avg_term_len,
-                (unsigned long long)input_bytes, ms, per_doc_ms, kb_per_sec);
+                (unsigned long long)input_bytes, ms, per_doc_ms, kb_per_sec,
+                (unsigned long long)raw_postings_bytes,
+                (unsigned long long)compressed_postings_bytes,
+                postings_ratio, ms);
 
-    if (stats_path) {
+    /*if (stats_path) {
         FILE* sf = std::fopen(stats_path, "w");
         if (sf) {
             std::fprintf(sf,
@@ -276,6 +292,36 @@ int main(int argc, char** argv) {
                 metas.size(), terms.size(), avg_term_len,
                 (unsigned long long)input_bytes, ms, per_doc_ms, kb_per_sec,
                 out_path);
+            std::fclose(sf);
+        }
+    }*/
+
+    if (stats_path) {
+        FILE* sf = std::fopen(stats_path, "w");
+        if (sf) {
+            std::fprintf(sf,
+                "{\n"
+                "  \"documents\": %zu,\n"
+                "  \"terms\": %zu,\n"
+                "  \"avg_term_length\": %.6f,\n"
+                "  \"input_bytes\": %llu,\n"
+                "  \"elapsed_ms\": %.6f,\n"
+                "  \"ms_per_document\": %.6f,\n"
+                "  \"speed_kb_per_sec\": %.6f,\n"
+                "  \"index_path\": \"%s\",\n"
+                "  \"flags_stemmed\": true,\n"
+                "  \"flags_gap_varint\": true,\n"
+                "  \"postings_raw_bytes\": %llu,\n"
+                "  \"postings_compressed_bytes\": %llu,\n"
+                "  \"postings_ratio\": %.6f,\n"
+                "  \"sort\": \"quicksort\"\n"
+                "}\n",
+                metas.size(), terms.size(), avg_term_len,
+                (unsigned long long)input_bytes, ms, per_doc_ms, kb_per_sec,
+                out_path,
+                (unsigned long long)raw_postings_bytes,
+                (unsigned long long)compressed_postings_bytes,
+                postings_ratio);
             std::fclose(sf);
         }
     }

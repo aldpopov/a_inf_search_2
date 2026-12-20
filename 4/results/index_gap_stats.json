@@ -1,0 +1,16 @@
+{
+  "documents": 42965,
+  "terms": 853537,
+  "avg_term_length": 8.532572,
+  "input_bytes": 768338644,
+  "elapsed_ms": 156336.296800,
+  "ms_per_document": 3.638690,
+  "speed_kb_per_sec": 4799.465782,
+  "index_path": "4/results/index_gap.bidx",
+  "flags_stemmed": true,
+  "flags_gap_varint": true,
+  "postings_raw_bytes": 99203644,
+  "postings_compressed_bytes": 28096581,
+  "postings_ratio": 0.283221,
+  "sort": "quicksort"
+}

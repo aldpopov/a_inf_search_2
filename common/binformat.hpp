@@ -6,7 +6,7 @@ struct BidxHeader {
     char magic[4];
     uint16_t ver_major;
     uint16_t ver_minor;
-    uint32_t flags;     
+    uint32_t flags;
     uint32_t n_docs;
     uint32_t n_terms;
     uint64_t docs_offset;
@@ -27,9 +27,10 @@ struct DocRec {
 struct TermRec {
     uint32_t term_off;
     uint32_t df;
-    uint32_t postings_rel;
-    uint32_t reserved;
+    uint32_t postings_rel; // offset from postings_offset
+    uint32_t reserved;     // when GAP_VARINT: byte length of compressed block
 };
 #pragma pack(pop)
 
-static const uint32_t BIDX_FLAG_STEMMED = 1u;
+static const uint32_t BIDX_FLAG_STEMMED    = 1u;
+static const uint32_t BIDX_FLAG_GAP_VARINT = 2u; // bit1: postings = gaps+LEB128

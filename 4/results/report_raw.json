@@ -1,0 +1,10 @@
+{
+  "compressed": false,
+  "n_docs": 42965,
+  "n_terms": 853537,
+  "buckets": [
+    {"name":"rare_df_1_5","terms":748229,"sum_df":1083999,"raw_bytes":4335996,"comp_bytes":4335996,"ratio":1.000000,"ms_per_decode":0.000009},
+    {"name":"mid_df_6_100","terms":89610,"sum_df":1870739,"raw_bytes":7482956,"comp_bytes":7482956,"ratio":1.000000,"ms_per_decode":0.000032},
+    {"name":"high_df_101p","terms":15698,"sum_df":21846173,"raw_bytes":87384692,"comp_bytes":87384692,"ratio":1.000000,"ms_per_decode":0.001217}
+  ]
+}
