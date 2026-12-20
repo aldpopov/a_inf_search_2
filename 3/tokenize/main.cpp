@@ -13,9 +13,6 @@
 #include <utility>
 #include <sys/stat.h>
 
-// ЛР3 — токенизация: STL (string/vector) разрешён заданием.
-// Частоты — своя hashtable; сортировка вывода — свой quick_sort.
-
 static bool read_file(const std::string& path, std::string& out) {
     std::ifstream in(path, std::ios::binary);
     if (!in) return false;

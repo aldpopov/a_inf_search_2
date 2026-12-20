@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Расчёт статистики корпуса по требованиям ДЗ №1."""
+
 import sys
 import yaml
 from pymongo import MongoClient

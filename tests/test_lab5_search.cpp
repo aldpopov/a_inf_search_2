@@ -193,7 +193,7 @@ std::string build_lab5_index() {
             meta << "{\"id\":\"" << it.id << "\",\"url\":\"" << it.url
                  << "\",\"source\":\"t\",\"title\":\"" << it.title << "\"}\n";
         }
-    } // flush+close BEFORE indexer
+    }
 
     const std::string bidx = dir + "/index.bidx";
     std::string log;
@@ -221,7 +221,7 @@ protected:
     }
 };
 
-} // namespace
+}
 
 TEST_F(Lab5SearchTest, ImplicitAndEqualsAmp) {
     auto a = search_q(g_bidx, "red car");

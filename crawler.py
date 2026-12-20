@@ -1,8 +1,5 @@
 #!/usr/bin/env python3
-"""
-Поисковый робот для сбора корпуса документов по теме Computer Science.
-Запуск: python crawler.py config.yaml
-"""
+
 import sys
 import time
 import hashlib
@@ -31,9 +28,6 @@ NOISE_SELECTORS = [
 ]
 
 _robots_cache = {}
-
-
-# ---------- normalization & robots ----------
 
 def normalize_url(url: str) -> str:
     parts = urlsplit(url.strip())
@@ -66,8 +60,6 @@ def allowed_by_robots(session, url, user_agent):
     except Exception:
         return True
 
-
-# ---------- text extraction ----------
 
 def _clean(soup):
     for tag in soup.find_all(NOISE_TAGS):
@@ -102,8 +94,6 @@ def extract_main_text(html, source_cfg):
     text = re.sub(r"\s+", " ", text).strip()
     return title, text
 
-
-# ---------- mongo helpers ----------
 
 def ensure_indexes(db):
     db.documents.create_index("url", unique=True)
@@ -156,8 +146,6 @@ def get_source_cfg(config, name):
             return s
     raise KeyError(name)
 
-
-# ---------- discovery ----------
 
 def discover_wikipedia(db, source_cfg, session):
     name = source_cfg["name"]
@@ -217,7 +205,7 @@ def _parse_sitemap_xml(content: bytes, ns: dict):
     except ET.ParseError:
         return "unknown", []
 
-    tag = root.tag.rsplit("}", 1)[-1]  # 'sitemapindex' | 'urlset' | ...
+    tag = root.tag.rsplit("}", 1)[-1]
     if tag == "sitemapindex":
         # <sitemap><loc>...</loc></sitemap>
         return "index", [el.text for el in root.findall(".//sm:sitemap/sm:loc", ns)]
@@ -264,7 +252,6 @@ def discover_sitemap(db, source_cfg, session):
         )
         return
 
-    # Случай 2: индексный sitemap — как раньше, обходим подкарты
     sub_sitemaps = locs or [source_cfg["sitemap_index_url"]]
     for sm_url in sub_sitemaps:
         if sm_url in processed:
@@ -361,8 +348,6 @@ def discovery_complete(db, config):
             return False
     return True
 
-
-# ---------- fetching & saving ----------
 
 def fetch_url(session, url, logic):
     last_exc = None
@@ -461,8 +446,6 @@ def recrawl_document(db, session, doc, config):
         logging.info("Content changed: %s", url)
     db.documents.update_one({"_id": doc["_id"]}, {"$set": update})
 
-
-# ---------- main loop ----------
 
 def run(db, config):
     requeue_stuck(db)

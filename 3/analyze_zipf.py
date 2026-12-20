@@ -1,5 +1,4 @@
 #!/usr/bin/env python3
-"""Построение графика Ципфа и аппроксимация f(r)=c/r^s."""
 import argparse
 import json
 from pathlib import Path
@@ -26,15 +25,13 @@ def load_freq_tsv(path: Path, max_rows=None):
 
 
 def fit_zipf(ranks, freqs, use_top=5000):
-    """Линейная регрессия в log-log: log f = log c - s log r."""
     n = min(use_top, len(ranks))
     r = ranks[:n].astype(float)
     f = freqs[:n]
-    # отбросить нули
     mask = (r > 0) & (f > 0)
     x = np.log(r[mask])
     y = np.log(f[mask])
-    A = np.vstack([np.ones_like(x), -x]).T  # y = logc - s x
+    A = np.vstack([np.ones_like(x), -x]).T
     coef, _, _, _ = np.linalg.lstsq(A, y, rcond=None)
     log_c, s = coef[0], coef[1]
     c = float(np.exp(log_c))
@@ -54,7 +51,6 @@ def main():
     c, s = fit_zipf(ranks, freqs)
     zipf_pred = c / np.power(ranks.astype(float), s)
 
-    # график
     plt.figure(figsize=(9, 6))
     plt.loglog(ranks, freqs, ".", markersize=2, alpha=0.5, label="empirical")
     plt.loglog(ranks, zipf_pred, "-", linewidth=2, label=f"Zipf: c/r^s, c={c:.2f}, s={s:.3f}")
@@ -75,7 +71,6 @@ def main():
     stats["top10"] = [{"term": terms[i], "freq": int(freqs[i])} for i in range(min(10, len(terms)))]
     (out / "stats.json").write_text(json.dumps(stats, ensure_ascii=False, indent=2), encoding="utf-8")
 
-    # краткий markdown-фрагмент для отчёта
     md = []
     md.append("## Автоматические результаты\n")
     md.append(f"- Документов: **{stats.get('documents')}**")

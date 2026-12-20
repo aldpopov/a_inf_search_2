@@ -12,3 +12,51 @@
 {"ts": 1796750055, "q": "tree", "total": 19924, "time_ms": 0.06, "page": 1}
 {"ts": 1796750059, "q": "tree || graph", "total": 21705, "time_ms": 0.259, "page": 1}
 {"ts": 1796750065, "q": "tree", "total": 19924, "time_ms": 0.06, "page": 1}
+{"ts": 1796762682, "q": "tree || graph", "total": 21705, "time_ms": 0.381, "page": 1}
+{"ts": 1796762686, "q": "tree || graph", "total": 21705, "time_ms": 0.27, "page": 2}
+{"ts": 1796762690, "q": "tree || graph", "total": 21705, "time_ms": 0.258, "page": 3}
+{"ts": 1796762716, "q": "(tree || graph) && !heap", "total": 21050, "time_ms": 0.73, "page": 1}
+{"ts": 1796762742, "q": "(tree || graph) && heap", "total": 655, "time_ms": 0.316, "page": 1}
+{"ts": 1796914851, "q": "tree", "total": 19924, "time_ms": 0.065, "page": 1}
+{"ts": 1796914859, "q": "graph", "total": 18953, "time_ms": 0.059, "page": 1}
+{"ts": 1796917834, "q": "tree || graph", "total": 21705, "time_ms": 0.256, "page": 1}
+{"ts": 1796917839, "q": "tree || graph", "total": 21705, "time_ms": 0.252, "page": 2}
+{"ts": 1796917959, "q": "(stack || queue) && memory", "total": 2336, "time_ms": 0.348, "page": 1}
+{"ts": 1796917964, "q": "(stack || queue) || memory", "total": 25022, "time_ms": 0.381, "page": 1}
+{"ts": 1796917970, "q": "(stack || queue)  memory", "total": 2336, "time_ms": 0.323, "page": 1}
+{"ts": 1796917982, "q": "tree ||graph", "total": 21705, "time_ms": 0.266, "page": 1}
+{"ts": 1796917987, "q": "tree || graph", "total": 21705, "time_ms": 0.269, "page": 1}
+{"ts": 1796919557, "q": "database || sql", "total": 6387, "time_ms": 0.203, "page": 1}
+{"ts": 1796919600, "q": "!heap && tree", "total": 19296, "time_ms": 0.602, "page": 1}
+{"ts": 1796919609, "q": "!heap & tree", "total": 19296, "time_ms": 0.64, "page": 1}
+{"ts": 1796919616, "q": "!heap * tree", "total": 19296, "time_ms": 0.555, "page": 1}
+{"ts": 1796919625, "q": "!heap  tree", "total": 19296, "time_ms": 0.576, "page": 1}
+{"ts": 1796919630, "q": "!heap * tree", "total": 19296, "time_ms": 0.567, "page": 1}
+{"ts": 1796919636, "q": "!heap + tree", "total": 19296, "time_ms": 0.592, "page": 1}
+{"ts": 1796919718, "q": "!heap (+) tree", "total": 0, "time_ms": 0.413, "page": 1}
+{"ts": 1796919725, "q": "!heap (+ tree)", "total": 19296, "time_ms": 0.565, "page": 1}
+{"ts": 1796919729, "q": "!heap + tree", "total": 19296, "time_ms": 0.547, "page": 1}
+{"ts": 1796921803, "q": "tree graph", "total": 17172, "time_ms": 0.294, "page": 1}
+{"ts": 1796921807, "q": "(tree graph)", "total": 17172, "time_ms": 0.252, "page": 1}
+{"ts": 1796921812, "q": "tree graph", "total": 17172, "time_ms": 0.244, "page": 1}
+{"ts": 1796921818, "q": "tree || graph", "total": 21705, "time_ms": 0.271, "page": 1}
+{"ts": 1796921821, "q": "tree && graph", "total": 17172, "time_ms": 0.254, "page": 1}
+{"ts": 1796921824, "q": "tree && graph", "total": 17172, "time_ms": 0.252, "page": 1}
+{"ts": 1796921829, "q": "tree || graph", "total": 21705, "time_ms": 0.267, "page": 1}
+{"ts": 1796921846, "q": "tree &| graph", "total": 0, "time_ms": 0.063, "page": 1}
+{"ts": 1796921852, "q": "tree && graph", "total": 17172, "time_ms": 0.251, "page": 1}
+{"ts": 1796921856, "q": "tree || graph", "total": 21705, "time_ms": 0.279, "page": 1}
+{"ts": 1796924435, "q": "tree || graph", "total": 21705, "time_ms": 0.288, "page": 1}
+{"ts": 1796927242, "q": "tree", "total": 19924, "time_ms": 0.075, "page": 1}
+{"ts": 1796927245, "q": "graph", "total": 18953, "time_ms": 0.068, "page": 1}
+{"ts": 1796927249, "q": "tree", "total": 19924, "time_ms": 0.065, "page": 1}
+{"ts": 1796927253, "q": "tree && graph", "total": 17172, "time_ms": 0.276, "page": 1}
+{"ts": 1796927271, "q": "tree || graph", "total": 21705, "time_ms": 0.305, "page": 1}
+{"ts": 1796927278, "q": "tree", "total": 19924, "time_ms": 0.062, "page": 1}
+{"ts": 1796927286, "q": "tree || graph", "total": 21705, "time_ms": 0.268, "page": 1}
+{"ts": 1796928473, "q": "tree || graph", "total": 21705, "time_ms": 0.264, "page": 1}
+{"ts": 1796929785, "q": "tree || graph", "total": 21705, "time_ms": 0.254, "page": 1}
+{"ts": 1796929795, "q": "tree  graph", "total": 17172, "time_ms": 0.282, "page": 1}
+{"ts": 1796929800, "q": "tree && graph", "total": 17172, "time_ms": 0.274, "page": 1}
+{"ts": 1796929812, "q": "(tree && graph) || binary", "total": 20167, "time_ms": 0.356, "page": 1}
+{"ts": 1797780834, "q": "tree || graph", "total": 21705, "time_ms": 0.254, "page": 1}

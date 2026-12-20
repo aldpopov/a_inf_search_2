@@ -11,7 +11,6 @@ bool cons_char(const char* b, int i) {
     }
 }
 
-// In-place Porter on mutable buffer b[0..n); returns new length.
 size_t stem_word_c(char* b, size_t n) {
     if (n <= 2) return n;
     int k = (int)n - 1;
@@ -76,13 +75,11 @@ size_t stem_word_c(char* b, size_t n) {
     };
     auto r_ = [&](const char* s) { if (m() > 0) setto_(s); };
 
-    // step 1a
     if (b[k] == 's') {
         if (ends_("sses")) k -= 2;
         else if (ends_("ies")) setto_("i");
         else if (k >= 1 && b[k - 1] != 's') k--;
     }
-    // step 1b
     if (ends_("eed")) {
         if (m() > 0) k--;
     } else if ((ends_("ed") || ends_("ing")) && vowelinstem()) {
@@ -103,11 +100,9 @@ size_t stem_word_c(char* b, size_t n) {
             setto_("e");
         }
     }
-    // step 1c
     j = k;
     if (ends_("y") && vowelinstem()) b[k] = 'i';
 
-    // step 2
     j = k;
     if (k >= 1) {
         switch (b[k - 1]) {
@@ -152,7 +147,6 @@ size_t stem_word_c(char* b, size_t n) {
     }
     b[k + 1] = '\0';
 
-    // step 3
     j = k;
     switch (b[k]) {
         case 'e':
@@ -173,7 +167,6 @@ size_t stem_word_c(char* b, size_t n) {
     }
     b[k + 1] = '\0';
 
-    // step 4
     j = k;
     if (k >= 1) {
         switch (b[k - 1]) {
@@ -229,7 +222,6 @@ size_t stem_word_c(char* b, size_t n) {
         }
     }
 
-    // step 5
     j = k;
     if (b[k] == 'e') {
         int a = m();
@@ -246,7 +238,7 @@ size_t stem_word_c(char* b, size_t n) {
     return (size_t)(k + 1);
 }
 
-} // namespace
+}
 
 size_t porter_stem_to(const char* in, size_t in_len, char* out, size_t out_cap) {
     if (!out || out_cap == 0) return 0;

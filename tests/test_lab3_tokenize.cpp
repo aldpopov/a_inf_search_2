@@ -12,11 +12,9 @@
 namespace {
 
 std::string repo_root() {
-    // tests/ -> ..
     char buf[4096];
     if (!getcwd(buf, sizeof(buf))) return "..";
     std::string cwd = buf;
-    // если запускаем из tests/
     if (cwd.size() >= 5 && cwd.substr(cwd.size() - 5) == "tests")
         return cwd.substr(0, cwd.size() - 5);
     return cwd + "/..";
@@ -66,7 +64,6 @@ int run_cmd(const std::string& cmd, std::string* out = nullptr) {
     return rc;
 }
 
-// очень простой JSON-number extractor: "key": number
 double json_num(const std::string& js, const std::string& key) {
     std::string pat = "\"" + key + "\"";
     size_t p = js.find(pat);
@@ -102,7 +99,7 @@ TokRun run_tokenize(const std::string& text) {
     return r;
 }
 
-} // namespace
+}
 
 TEST(Lab3CLI, BinaryExists) {
     ASSERT_TRUE(exists_file(tokenize_bin()))
@@ -128,11 +125,10 @@ TEST(Lab3CLI, LowercaseAndDocumentStats) {
 
     std::string tsv = read_file(r.dir + "/results/term_freq.tsv");
     EXPECT_NE(tsv.find("hello"), std::string::npos);
-    // строки данных не должны содержать заглавную HELLO как терм
     bool has_upper_hello = false;
     std::istringstream iss(tsv);
     std::string line;
-    std::getline(iss, line); // header
+    std::getline(iss, line);
     while (std::getline(iss, line)) {
         if (line.rfind("HELLO\t", 0) == 0) has_upper_hello = true;
     }
@@ -181,4 +177,37 @@ TEST(Lab3CLI, WritesFreqTables) {
     ASSERT_EQ(r.code, 0);
     EXPECT_TRUE(exists_file(r.dir + "/results/term_freq.tsv"));
     EXPECT_TRUE(exists_file(r.dir + "/results/stem_freq.tsv"));
+}
+
+TEST(Lab3CLI, DocumentOnlyPunctuation) {
+    auto r = run_tokenize(",.;!?()[]{}<>\"'`~@#$%^&*+=|\\/ \n<<<DOC_END>>>\n");
+    ASSERT_EQ(r.code, 0) << r.stdout_text;
+    
+    EXPECT_EQ(json_int(r.stats, "documents"), 1);
+    
+    EXPECT_EQ(json_int(r.stats, "token_count"), 0);
+    
+    EXPECT_EQ(json_int(r.stats, "unique_terms"), 0);
+    EXPECT_EQ(json_int(r.stats, "unique_stems"), 0);
+    
+    std::string tsv = read_file(r.dir + "/results/term_freq.tsv");
+    EXPECT_NE(tsv.find("term\tfreq\trank"), std::string::npos);
+    
+    std::istringstream iss(tsv);
+    std::string line;
+    std::getline(iss, line);
+    EXPECT_FALSE(std::getline(iss, line)) << "Ожидался пустой TSV, но есть: " << line;
+}
+
+TEST(Lab3CLI, VeryLongToken) {
+    std::string long_word(1000, 'a');
+    auto r = run_tokenize(long_word + "\n<<<DOC_END>>>\n");
+    ASSERT_EQ(r.code, 0) << r.stdout_text;
+    
+    EXPECT_EQ(json_int(r.stats, "documents"), 1);
+    
+    EXPECT_GE(json_int(r.stats, "token_count"), 1);
+    
+    std::string tsv = read_file(r.dir + "/results/term_freq.tsv");
+    EXPECT_NE(tsv.find(long_word), std::string::npos);
 }

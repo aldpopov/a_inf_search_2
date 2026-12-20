@@ -15,7 +15,6 @@
 #include <string>
 #include <vector>
 
-// STL (string/vector) — только на границе Tokenizer (допустимо по заданию).
 
 struct DocMeta {
     OwnStr id, url, source, title, path;
@@ -124,7 +123,7 @@ int main(int argc, char** argv) {
 
     Tokenizer tokenizer;
     TokenStats tokst{};
-    std::vector<std::string> tokens; // STL только здесь (токенизация)
+    std::vector<std::string> tokens;
     tokens.reserve(8192);
 
     uint64_t input_bytes = 0;
@@ -143,7 +142,6 @@ int main(int argc, char** argv) {
         doc_recs[di].source_off = pool.intern(metas[di].source.c_str());
         doc_recs[di].reserved = 0;
 
-        // Граница токенизации: STL string/vector допустимы.
         std::string text(textbuf.data());
         tokenizer.tokenize(text, tokens, tokst);
 
@@ -162,7 +160,7 @@ int main(int argc, char** argv) {
                 TermAcc ta;
                 ta.term_off = toff;
                 terms.push_back(static_cast<TermAcc&&>(ta));
-                *tip = (uint32_t)terms.size(); // 1-based
+                *tip = (uint32_t)terms.size();
             }
             terms[*tip - 1].postings.push_back(di);
         }

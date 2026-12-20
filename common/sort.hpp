@@ -1,7 +1,6 @@
 #pragma once
 #include <cstddef>
 
-// Собственный QuickSort (+ insertion для маленьких кусков).
 template <typename T, typename Less>
 void insertion_sort(T* a, size_t n, Less less) {
     for (size_t i = 1; i < n; ++i) {
@@ -28,7 +27,6 @@ void quick_sort_rec(T* a, size_t n, Less less) {
             ++i; if (j == 0) break; --j;
         }
         size_t left = i;
-        // recurse smaller side first
         if (left < n - left) {
             quick_sort_rec(a, left, less);
             a += left;

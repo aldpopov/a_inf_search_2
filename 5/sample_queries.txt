@@ -6,5 +6,10 @@ algorithm && !sort
 (stack || queue) && memory
 compiler && (lexer || parser)
 operating && system
-database || sql
 !heap && tree
+
+python3 web/app.py --index 4/results/index_2.bidx --search-bin 5/search/boolean_search --port 8080
+
+./5/search/boolean_search 4/results/index_2.bidx --query '(tree || graph) && !heap' --limit 10
+./5/search/boolean_search 4/results/index_2.bidx --query '!heap && tree' --limit 10
+./5/search/boolean_search 4/results/index_2.bidx --query 'compiler && (lexer || parser)' --limit 10
