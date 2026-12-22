@@ -1,6 +1,6 @@
 QUERY binary search
 MODE fuzzy
-TIME_MS 2.463
+TIME_MS 2.484
 HITS 24339
 DOC 1039	22.081966	Binary search	https://en.wikipedia.org/wiki/Binary_search
 DOC 2934	18.113438	Binary search tree	https://en.wikipedia.org/wiki/Binary_search_tree

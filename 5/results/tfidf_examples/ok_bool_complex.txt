@@ -1,6 +1,6 @@
 QUERY (tree || graph) && !heap
 MODE boolean
-TIME_MS 2.466
+TIME_MS 2.442
 HITS 21050
 DOC 25657	20.409477	Dual graph	https://en.wikipedia.org/wiki/Dual_graph
 DOC 17485	19.010811	Maximum Spanning Tree using Prim’s Algorithm	https://www.geeksforgeeks.org/dsa/maximum-spanning-tree-using-prims-algorithm

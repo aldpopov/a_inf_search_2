@@ -1,6 +1,6 @@
 QUERY the a of
 MODE fuzzy
-TIME_MS 6.538
+TIME_MS 6.517
 HITS 42965
 DOC 33436	24.395407	Masters of the Universe	https://en.wikipedia.org/wiki/He-Man_and_the_Masters_of_the_Universe%3A_Dragon_Pearl_of_Destruction
 DOC 22874	23.627060	Acorn Archimedes	https://en.wikipedia.org/wiki/Acorn_Archimedes

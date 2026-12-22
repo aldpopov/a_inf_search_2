@@ -1,6 +1,6 @@
 QUERY sort
 MODE fuzzy
-TIME_MS 1.419
+TIME_MS 1.906
 HITS 19224
 DOC 1205	12.502348	Sorting algorithm	https://en.wikipedia.org/wiki/Sorting_algorithm
 DOC 39277	11.976903	Strategy Design Pattern	https://www.geeksforgeeks.org/python/strategy-method-python-design-patterns

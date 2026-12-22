@@ -1,6 +1,6 @@
 QUERY java python
 MODE fuzzy
-TIME_MS 2.663
+TIME_MS 2.840
 HITS 21566
 DOC 19368	19.494698	List of open-source code libraries	https://en.wikipedia.org/wiki/List_of_open-source_code_libraries
 DOC 21928	16.648947	Java (software platform)	https://en.wikipedia.org/wiki/Java_%28software_platform%29

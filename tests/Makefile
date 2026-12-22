@@ -13,7 +13,7 @@ BIN5 := $(ROOT)/5/search/boolean_search
 
 .PHONY: all bins test clean
 
-all: test_lab3_tokenize test_lab4_index test_lab5_search test_lab_compress
+all: test_lab3_tokenize test_lab4_index test_lab5_search test_lab_compress test_lab_tfidf
 
 bins:
 	$(MAKE) -C $(ROOT)/3/tokenize
@@ -32,13 +32,17 @@ test_lab5_search: test_lab5_search.cpp
 test_lab_compress: test_lab_compress.cpp
 	$(CXX) $(CXXFLAGS) $(GTEST_CFLAGS) -I../common -o $@ $< $(GTEST_LIBS)
 
+test_lab_tfidf: test_lab_tfidf.cpp
+	$(CXX) $(CXXFLAGS) $(GTEST_CFLAGS) -I../common -o $@ $< $(GTEST_LIBS)
+
 test: bins all
 	@ok=0; \
 	./test_lab3_tokenize || ok=1; \
 	./test_lab4_index || ok=1; \
 	./test_lab5_search || ok=1; \
 	./test_lab_compress || ok=1; \
+	./test_lab_tfidf || ok=1; \
 	exit $$ok
 
 clean:
-	rm -f test_lab3_tokenize test_lab4_index test_lab5_search test_lab_compress
+	rm -f test_lab3_tokenize test_lab4_index test_lab5_search test_lab_compress test_lab_tfidf

@@ -1,6 +1,6 @@
 QUERY hash table collision
 MODE fuzzy
-TIME_MS 2.236
+TIME_MS 2.164
 HITS 22747
 DOC 1353	47.721382	Hash table	https://en.wikipedia.org/wiki/Hash_table
 DOC 8299	46.717590	Hashing Notes for GATE Exam [2024]	https://www.geeksforgeeks.org/dsa/hashing-notes-for-gate-exam
