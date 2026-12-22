@@ -1,0 +1,17 @@
+{
+  "documents": 42965,
+  "terms": 853537,
+  "avg_term_length": 8.532572,
+  "input_bytes": 768338644,
+  "elapsed_ms": 186339.436000,
+  "ms_per_document": 4.337005,
+  "speed_kb_per_sec": 4026.687657,
+  "index_path": "4/results/index_tfidf.bidx",
+  "flags_stemmed": true,
+  "flags_gap_varint": true,
+  "flags_tf": true,
+  "postings_raw_bytes": 198407288,
+  "postings_compressed_bytes": 52962112,
+  "postings_ratio": 0.266936,
+  "sort": "quicksort"
+}

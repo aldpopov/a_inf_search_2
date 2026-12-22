@@ -1,0 +1,15 @@
+QUERY the a of
+MODE fuzzy
+TIME_MS 6.538
+HITS 42965
+DOC 33436	24.395407	Masters of the Universe	https://en.wikipedia.org/wiki/He-Man_and_the_Masters_of_the_Universe%3A_Dragon_Pearl_of_Destruction
+DOC 22874	23.627060	Acorn Archimedes	https://en.wikipedia.org/wiki/Acorn_Archimedes
+DOC 26167	23.328327	Logistic map	https://en.wikipedia.org/wiki/Logistic_map
+DOC 23164	23.250404	File Allocation Table	https://en.wikipedia.org/wiki/DELWATCH_file_deletion_date
+DOC 23165	23.250404	File Allocation Table	https://en.wikipedia.org/wiki/DELWATCH_file_deletion_time
+DOC 23166	23.250404	File Allocation Table	https://en.wikipedia.org/wiki/DELWATCH_file_last_modification_date
+DOC 23167	23.250404	File Allocation Table	https://en.wikipedia.org/wiki/DELWATCH_file_last_modification_time
+DOC 23176	23.250404	File Allocation Table	https://en.wikipedia.org/wiki/EA_DATA._SF
+DOC 23178	23.250404	File Allocation Table	https://en.wikipedia.org/wiki/FAT_record_size
+DOC 23179	23.250404	File Allocation Table	https://en.wikipedia.org/wiki/FAT%2B
+END

@@ -7,16 +7,16 @@
 #include <cstdlib>
 #include <ctime>
 
-static void print_hits(IndexReader& idx, const DynArray<uint32_t>& hits,
+static void print_hits(IndexReader& idx, const DynArray<ScoredHit>& hits,
                        uint32_t offset, uint32_t limit) {
     uint32_t total = (uint32_t)hits.size();
     uint32_t begin = offset > total ? total : offset;
     uint32_t end = begin + limit;
     if (end > total) end = total;
     for (uint32_t i = begin; i < end; ++i) {
-        const DocRec* d = idx.doc(hits[i]);
+        const DocRec* d = idx.doc(hits[i].doc_id);
         if (!d) continue;
-        std::printf("DOC %u\t%s\t%s\n", hits[i],
+        std::printf("DOC %u\t%.6f\t%s\t%s\n", hits[i].doc_id, hits[i].score,
                     idx.str(d->title_off), idx.str(d->url_off));
     }
 }
@@ -29,12 +29,13 @@ static double now_ms() {
 
 static void run_one(IndexReader& idx, QueryEngine& eng, const char* q,
                     uint32_t offset, uint32_t limit) {
-    DynArray<uint32_t> hits;
+    DynArray<ScoredHit> hits;
     double t0 = now_ms();
-    bool ok = eng.eval(q, hits);
+    bool ok = eng.eval_ranked(q, hits);
     double ms = now_ms() - t0;
 
     std::printf("QUERY %s\n", q);
+    std::printf("MODE %s\n", eng.last_fuzzy ? "fuzzy" : "boolean");
     std::printf("TIME_MS %.3f\n", ms);
     if (!ok) {
         std::printf("HITS 0\nERROR %s\nEND\n", eng.err);
@@ -61,7 +62,8 @@ int main(int argc, char** argv) {
             "Usage:\n  %s <index.bidx> [queries.txt]\n"
             "  %s <index.bidx> --query '...' [--offset N] [--limit N]\n"
             "Queries: one per line from file or stdin.\n"
-            "Ops: space/&& = AND, || = OR, ! = NOT, parentheses.\n",
+            "Ops: space/&& = AND, || = OR, ! = NOT, parentheses.\n"
+            "space-only = fuzzy TF-IDF; &&/||/!/() = boolean + TF-IDF rank.\n",
             argv[0], argv[0]);
         return 1;
     }

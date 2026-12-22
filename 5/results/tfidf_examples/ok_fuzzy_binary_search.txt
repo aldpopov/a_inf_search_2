@@ -1,0 +1,15 @@
+QUERY binary search
+MODE fuzzy
+TIME_MS 2.463
+HITS 24339
+DOC 1039	22.081966	Binary search	https://en.wikipedia.org/wiki/Binary_search
+DOC 2934	18.113438	Binary search tree	https://en.wikipedia.org/wiki/Binary_search_tree
+DOC 8482	17.474445	Searching Interview Questions	https://www.geeksforgeeks.org/dsa/commonly-asked-data-structure-interview-questions-on-searching
+DOC 12985	17.474445	Searching Interview Questions	https://www.geeksforgeeks.org/dsa/top-50-searching-coding-problems-for-interviews
+DOC 1371	17.305359	Random binary tree	https://en.wikipedia.org/wiki/Random_binary_tree
+DOC 7823	17.124130	Exponential Search	https://www.geeksforgeeks.org/dsa/exponential-search
+DOC 7091	17.122734	Find position of an element in a sorted array of infinite numbers	https://www.geeksforgeeks.org/dsa/find-position-element-sorted-array-infinite-numbers
+DOC 8289	17.116623	Trees Notes for GATE Exam [2024]	https://www.geeksforgeeks.org/dsa/trees-notes-for-gate-exam
+DOC 2933	16.952568	Binary tree	https://en.wikipedia.org/wiki/Binary_tree
+DOC 12207	16.742119	Count binary searchable in an array	https://www.geeksforgeeks.org/dsa/count-of-elements-that-are-binary-searchable-in-the-given-array
+END

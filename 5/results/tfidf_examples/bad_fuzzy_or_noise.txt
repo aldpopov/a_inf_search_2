@@ -1,0 +1,15 @@
+QUERY java python
+MODE fuzzy
+TIME_MS 2.663
+HITS 21566
+DOC 19368	19.494698	List of open-source code libraries	https://en.wikipedia.org/wiki/List_of_open-source_code_libraries
+DOC 21928	16.648947	Java (software platform)	https://en.wikipedia.org/wiki/Java_%28software_platform%29
+DOC 2886	16.603718	Comparison of parser generators	https://en.wikipedia.org/wiki/Comparison_of_parser_generators
+DOC 2612	16.579512	Python (programming language)	https://en.wikipedia.org/wiki/Python_%28programming_language%29
+DOC 19400	16.277199	Comparison of programming languages (string functions)	https://en.wikipedia.org/wiki/Comparison_of_programming_languages_%28string_functions%29
+DOC 37195	15.730650	Comparison of C Sharp and Java	https://en.wikipedia.org/wiki/Comparison_of_C_Sharp_and_Java
+DOC 19408	15.479856	Exception handling (programming)	https://en.wikipedia.org/wiki/Exception_handling_%28programming%29
+DOC 37721	15.424709	List of tools for static code analysis	https://en.wikipedia.org/wiki/List_of_tools_for_static_code_analysis
+DOC 10514	15.371443	Introduction to Bitwise Algorithms	https://www.geeksforgeeks.org/dsa/introduction-to-bitwise-algorithms-data-structures-and-algorithms-tutorial
+DOC 18232	15.371443	Introduction to Bitwise Algorithms	https://www.geeksforgeeks.org/dsa/what-is-bit-manipulation
+END

@@ -1,0 +1,15 @@
+QUERY avl tree rotation
+MODE fuzzy
+TIME_MS 1.801
+HITS 21460
+DOC 1267	67.351212	AVL tree	https://en.wikipedia.org/wiki/AVL_tree
+DOC 18633	64.147079	Insertion, Searching and Deletion in AVL trees containing a parent node pointer	https://www.geeksforgeeks.org/dsa/avl-trees-containing-a-parent-node-pointer
+DOC 20614	63.786633	C++ Program to Implement AVL Tree	https://www.geeksforgeeks.org/cpp/cpp-program-to-implement-avl-tree
+DOC 20484	62.148010	Implementation of AVL Tree using graphics in C++	https://www.geeksforgeeks.org/cpp/implementation-of-avl-tree-using-graphics-in-cpp
+DOC 12593	61.862892	Weak AVL or Rank Balanced Trees	https://www.geeksforgeeks.org/dsa/weak-avl-or-rank-balanced-trees
+DOC 3685	60.055237	Count greater nodes in AVL tree	https://www.geeksforgeeks.org/dsa/count-greater-nodes-in-avl-tree
+DOC 2945	58.763042	WAVL tree	https://en.wikipedia.org/wiki/WAVL_tree
+DOC 10798	58.404869	Insertion in an AVL Tree	https://www.geeksforgeeks.org/dsa/insertion-in-an-avl-tree
+DOC 20417	58.404869	Insertion in an AVL Tree	https://www.geeksforgeeks.org/c/c-program-to-implement-avl-tree
+DOC 20697	56.849964	AVL Tree	https://www.programiz.com/dsa/avl-tree
+END

@@ -56,3 +56,39 @@ inline bool decode_postings_gaps(const uint8_t* p, const uint8_t* end, uint32_t 
     }
     return true;
 }
+
+// Постинги с TF: для каждого вхождения — varint(gap), varint(tf)
+inline void encode_postings_gaps_tf(const uint32_t* docs, const uint32_t* tfs, size_t n,
+                                    DynArray<uint8_t>& out) {
+    out.clear();
+    if (n == 0) return;
+    uint32_t prev = 0;
+    for (size_t i = 0; i < n; ++i) {
+        uint32_t d = docs[i];
+        uint32_t gap = (i == 0) ? d : (d - prev);
+        varint_encode_u32(gap, out);
+        varint_encode_u32(tfs[i] ? tfs[i] : 1u, out);
+        prev = d;
+    }
+}
+
+inline bool decode_postings_gaps_tf(const uint8_t* p, const uint8_t* end, uint32_t df,
+                                    DynArray<uint32_t>& docs,
+                                    DynArray<uint32_t>& tfs) {
+    docs.clear();
+    tfs.clear();
+    if (df == 0) return true;
+    docs.reserve(df);
+    tfs.reserve(df);
+    uint32_t prev = 0;
+    for (uint32_t i = 0; i < df; ++i) {
+        uint32_t gap = 0, tf = 0;
+        if (!varint_decode_u32(p, end, gap)) return false;
+        if (!varint_decode_u32(p, end, tf)) return false;
+        uint32_t d = (i == 0) ? gap : prev + gap;
+        docs.push_back(d);
+        tfs.push_back(tf ? tf : 1u);
+        prev = d;
+    }
+    return true;
+}

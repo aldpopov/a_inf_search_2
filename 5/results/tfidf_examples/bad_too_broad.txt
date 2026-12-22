@@ -1,0 +1,15 @@
+QUERY sort
+MODE fuzzy
+TIME_MS 1.419
+HITS 19224
+DOC 1205	12.502348	Sorting algorithm	https://en.wikipedia.org/wiki/Sorting_algorithm
+DOC 39277	11.976903	Strategy Design Pattern	https://www.geeksforgeeks.org/python/strategy-method-python-design-patterns
+DOC 11978	11.780379	MSD( Most Significant Digit ) Radix Sort	https://www.geeksforgeeks.org/dsa/msd-most-significant-digit-radix-sort
+DOC 383	11.527148	Merge sort	https://en.wikipedia.org/wiki/Merge_sort
+DOC 13950	11.390271	Different ways of sorting Dictionary by Values and Reverse sorting by values	https://www.geeksforgeeks.org/dsa/different-ways-of-sorting-dictionary-by-values-and-reverse-sorting-by-values
+DOC 3460	11.059548	Insertion Sort for Doubly Linked List	https://www.geeksforgeeks.org/dsa/insertion-sort-doubly-linked-list
+DOC 18334	11.016332	Comparison among Bubble Sort, Selection Sort and Insertion Sort	https://www.geeksforgeeks.org/dsa/comparison-among-bubble-sort-selection-sort-and-insertion-sort
+DOC 18105	11.005364	The Slowest Sorting Algorithms	https://www.geeksforgeeks.org/dsa/the-slowest-sorting-algorithms
+DOC 8484	10.868271	Sorting Interview Questions	https://www.geeksforgeeks.org/dsa/commonly-asked-data-structure-interview-questions-on-sorting
+DOC 16349	10.868271	Sorting Interview Questions	https://www.geeksforgeeks.org/dsa/top-sorting-interview-questions-and-problems
+END

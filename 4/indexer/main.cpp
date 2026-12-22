@@ -94,7 +94,8 @@ static bool load_meta(const char* corpus_dir, DynArray<DocMeta>& docs) {
 
 struct TermAcc {
     uint32_t term_off;
-    DynArray<uint32_t> postings;
+    DynArray<uint32_t> docs;
+    DynArray<uint32_t> tfs;
     TermAcc() : term_off(0) {}
 };
 
@@ -146,15 +147,32 @@ int main(int argc, char** argv) {
         std::string text(textbuf.data());
         tokenizer.tokenize(text, tokens, tokst);
 
-        U32U32HashMap seen(2048);
+        U32U32HashMap tf_local(2048);
+        uint32_t doc_tok_count = 0;
         for (size_t ti = 0; ti < tokens.size(); ++ti) {
             char stem[256];
             porter_stem_buf(tokens[ti].c_str(), stem, sizeof(stem));
             uint32_t toff = pool.intern(stem, std::strlen(stem));
+            uint32_t* c = tf_local.find_or_insert(toff);
+            if (*c == 0) {
+                // first time: ensure key exists; count starts at 0 then ++
+            }
+            (*c) += 1;
+            ++doc_tok_count;
+        }
+        doc_recs[di].reserved = doc_tok_count ? doc_tok_count : 1u;
 
-            uint32_t* saw = seen.find_or_insert(toff);
-            if (*saw) continue;
-            *saw = 1;
+        // перенос локальных tf в глобальный словарь
+        // Обход hashmap: используем уже известные ключи через повторный проход токенов
+        // Надёжнее — второй проход по уникальным из tf_local через повтор токенов:
+        U32U32HashMap emitted(2048);
+        for (size_t ti = 0; ti < tokens.size(); ++ti) {
+            char stem[256];
+            porter_stem_buf(tokens[ti].c_str(), stem, sizeof(stem));
+            uint32_t toff = pool.intern(stem, std::strlen(stem));
+            uint32_t* em = emitted.find_or_insert(toff);
+            if (*em) continue;
+            *em = 1;
 
             uint32_t* tip = term_map.find_or_insert(toff);
             if (*tip == 0) {
@@ -163,7 +181,9 @@ int main(int argc, char** argv) {
                 terms.push_back(static_cast<TermAcc&&>(ta));
                 *tip = (uint32_t)terms.size();
             }
-            terms[*tip - 1].postings.push_back(di);
+            uint32_t* tfp = tf_local.find_or_insert(toff);
+            terms[*tip - 1].docs.push_back(di);
+            terms[*tip - 1].tfs.push_back(*tfp);
         }
         if ((di + 1) % 100 == 0) {
             std::fprintf(stderr, "indexed %u/%zu terms=%zu\r",
@@ -173,21 +193,31 @@ int main(int argc, char** argv) {
     std::fprintf(stderr, "\n");
 
     for (size_t i = 0; i < terms.size(); ++i) {
-        auto& p = terms[i].postings;
-        quick_sort(p.data(), p.size(),
-                   [](const uint32_t& a, const uint32_t& b) { return a < b; });
-        size_t w = 0;
-        for (size_t r = 0; r < p.size(); ++r) {
-            if (w == 0 || p[r] != p[w - 1]) {
-                p[w++] = p[r];
+        auto& docs = terms[i].docs;
+        auto& tfs = terms[i].tfs;
+        // сортировка пар (doc,tf) по doc_id — индексы
+        DynArray<uint32_t> order_i;
+        order_i.resize(docs.size());
+        for (uint32_t k = 0; k < (uint32_t)docs.size(); ++k) order_i[k] = k;
+        quick_sort(order_i.data(), order_i.size(), [&](const uint32_t& a, const uint32_t& b) {
+            return docs[a] < docs[b];
+        });
+        DynArray<uint32_t> nd, nt;
+        nd.reserve(docs.size());
+        nt.reserve(docs.size());
+        for (size_t k = 0; k < order_i.size(); ++k) {
+            uint32_t d = docs[order_i[k]];
+            uint32_t t = tfs[order_i[k]];
+            if (!nd.empty() && nd[nd.size() - 1] == d) {
+                // слить tf (на всякий случай)
+                nt[nt.size() - 1] += t;
+            } else {
+                nd.push_back(d);
+                nt.push_back(t);
             }
         }
-        if (w < p.size()) {
-            DynArray<uint32_t> np;
-            np.reserve(w);
-            for (size_t k = 0; k < w; ++k) np.push_back(p[k]);
-            p = static_cast<DynArray<uint32_t>&&>(np);
-        }
+        docs = static_cast<DynArray<uint32_t>&&>(nd);
+        tfs = static_cast<DynArray<uint32_t>&&>(nt);
     }
 
     DynArray<uint32_t> order;
@@ -207,7 +237,7 @@ int main(int argc, char** argv) {
     std::memcpy(hdr.magic, "BIDX", 4);
     hdr.ver_major = 1;
     hdr.ver_minor = 0;
-    hdr.flags = BIDX_FLAG_STEMMED | BIDX_FLAG_GAP_VARINT;
+    hdr.flags = BIDX_FLAG_STEMMED | BIDX_FLAG_GAP_VARINT | BIDX_FLAG_TF;
     hdr.n_docs = (uint32_t)metas.size();
     hdr.n_terms = (uint32_t)terms.size();
     std::fwrite(&hdr, 1, sizeof(hdr), f);
@@ -225,14 +255,13 @@ int main(int argc, char** argv) {
         TermAcc& ta = terms[order[oi]];
         TermRec& tr = term_recs[oi];
         tr.term_off = ta.term_off;
-        tr.df = (uint32_t)ta.postings.size();
+        tr.df = (uint32_t)ta.docs.size();
         tr.postings_rel = (uint32_t)all_bytes.size();
-
-        raw_postings_bytes += (uint64_t)tr.df * 4u;
+        raw_postings_bytes += (uint64_t)tr.df * 8u; // doc_id + tf как «сырой» ориентир
 
         DynArray<uint8_t> block;
-        encode_postings_gaps(ta.postings.data(), ta.postings.size(), block);
-        tr.reserved = (uint32_t)block.size(); // длина сжатого блока
+        encode_postings_gaps_tf(ta.docs.data(), ta.tfs.data(), ta.docs.size(), block);
+        tr.reserved = (uint32_t)block.size();
         compressed_postings_bytes += block.size();
         for (size_t b = 0; b < block.size(); ++b)
             all_bytes.push_back(block[b]);
@@ -311,6 +340,7 @@ int main(int argc, char** argv) {
                 "  \"index_path\": \"%s\",\n"
                 "  \"flags_stemmed\": true,\n"
                 "  \"flags_gap_varint\": true,\n"
+                "  \"flags_tf\": true,\n"
                 "  \"postings_raw_bytes\": %llu,\n"
                 "  \"postings_compressed_bytes\": %llu,\n"
                 "  \"postings_ratio\": %.6f,\n"

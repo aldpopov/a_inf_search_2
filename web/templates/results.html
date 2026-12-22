@@ -39,7 +39,14 @@
 
   {% for h in hits %}
     <div class="hit">
-      <div><a href="{{ h.url }}" target="_blank" rel="noopener">{{ h.title or '(без заголовка)' }}</a></div>
+      <div>
+        <a href="{{ h.url }}" target="_blank" rel="noopener">{{ h.title or '(без заголовка)' }}</a>
+        {% if h.score is not none %}
+          <span style="color:#666; font-size:.9rem; margin-left:.5rem;">
+            score {{ '%.4f'|format(h.score) }}
+          </span>
+        {% endif %}
+      </div>
       <div class="url">{{ h.url }}</div>
     </div>
   {% else %}

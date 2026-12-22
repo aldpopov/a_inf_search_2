@@ -57,4 +57,14 @@ TermRec.postings_rel = offset of block from postings_offset.
 
 ## String pool — с strings_offset
 
+flags:
+  bit0 = STEM MED
+  bit1 = GAP_VARINT
+  bit2 = TF          # BIDX_FLAG_TF = 4
+
+DocRec.reserved:
+  при TF — длина документа (число токенов после стемминга), иначе 0.
+
+### Gap + LEB128 + TF (bit1 и bit2)
+
 UTF-8 C-строки с завершающим '\0'. Все *_off — байтовый сдвиг от начала pool.

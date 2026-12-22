@@ -42,9 +42,23 @@ def run_search(q: str, offset: int, limit: int):
             error = line[6:].strip()
         elif line.startswith("DOC "):
             parts = line[4:].split("\t")
-            if len(parts) >= 3:
+            # Новый формат: id \t score \t title \t url
+            # Старый (без TF-IDF): id \t title \t url  — на всякий случай оставляем совместимость
+            if len(parts) >= 4:
+                try:
+                    score = float(parts[1])
+                except ValueError:
+                    score = 0.0
                 hits.append({
                     "doc_id": parts[0].strip(),
+                    "score": score,
+                    "title": parts[2],
+                    "url": parts[3],
+                })
+            elif len(parts) >= 3:
+                hits.append({
+                    "doc_id": parts[0].strip(),
+                    "score": None,
                     "title": parts[1],
                     "url": parts[2],
                 })

@@ -1,0 +1,15 @@
+QUERY (tree || graph) && !heap
+MODE boolean
+TIME_MS 2.466
+HITS 21050
+DOC 25657	20.409477	Dual graph	https://en.wikipedia.org/wiki/Dual_graph
+DOC 17485	19.010811	Maximum Spanning Tree using Prim’s Algorithm	https://www.geeksforgeeks.org/dsa/maximum-spanning-tree-using-prims-algorithm
+DOC 24962	18.754269	Pseudoforest	https://en.wikipedia.org/wiki/Pseudoforest
+DOC 24927	18.426077	Apollonian network	https://en.wikipedia.org/wiki/Apollonian_network
+DOC 8285	18.224068	Graph Data Structure Notes for GATE Exam [2024]	https://www.geeksforgeeks.org/dsa/graphs-notes-for-gate-exam
+DOC 9333	18.166096	Number of Isosceles triangles in a binary tree	https://www.geeksforgeeks.org/dsa/number-of-isosceles-triangles-in-a-binary-tree
+DOC 1345	18.068287	SPQR tree	https://en.wikipedia.org/wiki/SPQR_tree
+DOC 25650	18.060581	Planar graph	https://en.wikipedia.org/wiki/Planar_graph
+DOC 5696	17.836586	Count the nodes in the given tree whose weight is prime	https://www.geeksforgeeks.org/dsa/count-the-nodes-in-the-given-tree-whose-weight-is-prime
+DOC 6559	17.779396	Finding if a node X is present in subtree of another node Y	https://www.geeksforgeeks.org/dsa/finding-if-a-node-x-is-present-in-subtree-of-another-node-y-or-vice-versa-for-q-queries
+END

@@ -1,0 +1,15 @@
+QUERY hash table collision
+MODE fuzzy
+TIME_MS 2.236
+HITS 22747
+DOC 1353	47.721382	Hash table	https://en.wikipedia.org/wiki/Hash_table
+DOC 8299	46.717590	Hashing Notes for GATE Exam [2024]	https://www.geeksforgeeks.org/dsa/hashing-notes-for-gate-exam
+DOC 8017	44.940819	Hashing Interview Questions	https://www.geeksforgeeks.org/dsa/top-20-hashing-technique-based-interview-questions
+DOC 8479	44.940819	Hashing Interview Questions	https://www.geeksforgeeks.org/dsa/commonly-asked-data-structure-interview-questions-on-hashing
+DOC 1052	44.638309	Hash function	https://en.wikipedia.org/wiki/Hash_function
+DOC 8251	43.894127	Hashing in Competitive Programming	https://www.geeksforgeeks.org/dsa/hashing-in-competitive-programming
+DOC 18733	42.115494	Hash Table Data Structure	https://www.geeksforgeeks.org/dsa/hash-table-data-structure
+DOC 1630	41.788544	Cryptographic hash function	https://en.wikipedia.org/wiki/Cryptographic_hash_function
+DOC 184	41.320480	SHA-1	https://en.wikipedia.org/wiki/SHA-1
+DOC 2855	41.118561	Hash collision	https://en.wikipedia.org/wiki/Hash_collision
+END

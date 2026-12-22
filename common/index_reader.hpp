@@ -45,6 +45,7 @@ public:
     bool postings_compressed() const {
         return (hdr_.flags & BIDX_FLAG_GAP_VARINT) != 0;
     }
+    bool has_tf() const { return (hdr_.flags & BIDX_FLAG_TF) != 0; }
 
     const char* str(uint32_t off) const {
         if (hdr_.strings_offset + off >= size_) return "";
@@ -54,6 +55,12 @@ public:
     const DocRec* doc(uint32_t id) const {
         if (id >= hdr_.n_docs) return nullptr;
         return reinterpret_cast<const DocRec*>(data_ + hdr_.docs_offset) + id;
+    }
+
+    uint32_t doc_len(uint32_t id) const {
+        const DocRec* d = doc(id);
+        if (!d) return 0;
+        return d->reserved ? d->reserved : 1u;
     }
 
     const TermRec* term_rec(uint32_t i) const {
@@ -75,28 +82,44 @@ public:
         return -1;
     }
 
+    // Только doc_id (для булевой алгебры).
     void get_postings(int term_idx, DynArray<uint32_t>& out) const {
-        out.clear();
+        DynArray<uint32_t> tfs;
+        get_postings_tf(term_idx, out, tfs);
+    }
+
+    // doc_id + tf. Если индекса без TF — tf=1.
+    void get_postings_tf(int term_idx, DynArray<uint32_t>& docs,
+                         DynArray<uint32_t>& tfs) const {
+        docs.clear();
+        tfs.clear();
         if (term_idx < 0 || (uint32_t)term_idx >= hdr_.n_terms) return;
         const TermRec& tr =
             reinterpret_cast<const TermRec*>(data_ + hdr_.terms_offset)[term_idx];
         const uint8_t* base = reinterpret_cast<const uint8_t*>(
             data_ + hdr_.postings_offset + tr.postings_rel);
+        size_t len = tr.reserved;
+        const uint8_t* end = base + (len ? len
+            : (size_ - (hdr_.postings_offset + tr.postings_rel)));
 
-        if (postings_compressed()) {
-            size_t len = tr.reserved;
-            if (len == 0 && tr.df > 0) {
-                // fallback: decode until df (if reserved not set)
-                // better always set reserved at index time
-            }
-            const uint8_t* end = base + (len ? len : (size_ - (hdr_.postings_offset + tr.postings_rel)));
-            decode_postings_gaps(base, end, tr.df, out);
+        if (postings_compressed() && has_tf()) {
+            decode_postings_gaps_tf(base, end, tr.df, docs, tfs);
             return;
         }
-
+        if (postings_compressed()) {
+            decode_postings_gaps(base, end, tr.df, docs);
+            tfs.reserve(docs.size());
+            for (size_t i = 0; i < docs.size(); ++i) tfs.push_back(1u);
+            return;
+        }
+        // uncompressed u32 doc_ids
         const uint32_t* p = reinterpret_cast<const uint32_t*>(base);
-        out.reserve(tr.df);
-        for (uint32_t i = 0; i < tr.df; ++i) out.push_back(p[i]);
+        docs.reserve(tr.df);
+        tfs.reserve(tr.df);
+        for (uint32_t i = 0; i < tr.df; ++i) {
+            docs.push_back(p[i]);
+            tfs.push_back(1u);
+        }
     }
 
 private:
